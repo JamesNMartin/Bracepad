@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Carrot: caret, said out loud</title>
+  <defs>
+    <linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB02E"/><stop offset=".55" stop-color="#FF822D"/><stop offset="1" stop-color="#E8541A"/></linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5BE08A"/><stop offset="1" stop-color="#12924F"/></linearGradient>
+  </defs>
+  <g transform="rotate(38 128 128)">
+    <path d="M124 78 C84 70 70 34 84 2 C108 14 124 40 128 78 Z" fill="url(#g)"/>
+    <path d="M132 78 C172 70 186 34 172 2 C148 14 132 40 128 78 Z" fill="url(#g)"/>
+    <path d="M128 82 C108 50 110 14 128 -14 C146 14 148 50 128 82 Z" fill="#8AF0AC"/>
+    <path d="M128 66 C164 58 190 76 186 112 C180 164 156 222 138 256 C133 265 123 265 118 256 C100 222 76 164 70 112 C66 76 92 58 128 66 Z" fill="url(#c)"/>
+    <path d="M76 126 H112 M166 152 H142 M96 184 H122" fill="none" stroke="#B93A0C" stroke-opacity=".65" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

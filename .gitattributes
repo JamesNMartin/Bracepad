@@ -1,0 +1,6 @@
+* text=auto
+
+# Kept byte for byte: the tests and the data files depend on their line endings.
+tests/**/fixtures/** -text
+src/Caret/Data/** -text
+licenses/** -text

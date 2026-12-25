@@ -1,0 +1,123 @@
+using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Text;
+using Caret.Core;
+using Microsoft.UI.Xaml.Controls;
+using static Caret.Core.Cmd;
+using static Caret.Core.Sci;
+namespace Caret;
+
+public sealed partial class MainWindow
+{
+    // ---- macros ------------------------------------------------------------------------------------------------
+    bool _recording; int _suppressRecord; List<MacroStep> _macro = []; public bool IsPlayingMacro { get; private set; } public List<MacroStep> CurrentMacro => _macro;
+    static readonly HashSet<int> TextMsgs = [SCI_REPLACESEL, SCI_ADDTEXT, SCI_INSERTTEXT, SCI_APPENDTEXT, SCI_SEARCHNEXT, SCI_SEARCHPREV];
+    void RegisterTools()
+    {
+        On(IDM_MACRO_STARTRECORDINGMACRO, () => { _macro = []; _recording = true; foreach (var v in Views) v.Ed.Send(SCI_STARTRECORD); Flash("Recording. Stop from the Macro menu or the toolbar."); }, null, () => !_recording && !Doc.ReadOnly); On(IDM_MACRO_STOPRECORDINGMACRO, () => { _recording = false; foreach (var v in Views) v.Ed.Send(SCI_STOPRECORD); Flash($"Recorded {_macro.Count} step{(_macro.Count == 1 ? "" : "s")}."); }, null, () => _recording);
+        On(IDM_MACRO_PLAYBACKRECORDEDMACRO, () => PlayMacro(_macro), null, () => !_recording && _macro.Count > 0 && !Doc.ReadOnly); On(IDM_MACRO_SAVECURRENTMACRO, async () => { if (await ShortcutWindow.AskAsync(this, "Save macro", "", default) is { } r) { App.Keys.Macros.Add(new() { Name = r.name, Key = r.key, Steps = [.. _macro] }); App.SaveKeys(); RebuildMenu(); } }, null, () => !_recording && _macro.Count > 0); On(IDM_MACRO_RUNMULTIMACRODLG, MultiMacroAsync, null, () => !_recording && (_macro.Count > 0 || App.Keys.Macros.Count > 0));
+        On(IDM_EXECUTE, () => new RunWindow(this).Show()); On(IDM_EXECUTE_VALIDATE_SHORTCUTSXML, async () => { if (!File.Exists(AppPaths.Shortcuts)) { await InfoAsync("shortcuts.xml", "The file doesn't exist yet; the default shortcuts are in use."); return; } try { new ShortcutMap(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "shortcuts.default.json"))).Load(AppPaths.Shortcuts); await InfoAsync("shortcuts.xml", "The file is valid."); } catch (Exception e) when (e is System.Xml.XmlException or FormatException) { await InfoAsync("shortcuts.xml", "The file is not valid.\n\n" + e.Message); } });
+        foreach (var (algo, g, f, c) in new[] { ("MD5", IDM_TOOL_MD5_GENERATE, IDM_TOOL_MD5_GENERATEFROMFILE, IDM_TOOL_MD5_GENERATEINTOCLIPBOARD), ("SHA-1", IDM_TOOL_SHA1_GENERATE, IDM_TOOL_SHA1_GENERATEFROMFILE, IDM_TOOL_SHA1_GENERATEINTOCLIPBOARD), ("SHA-256", IDM_TOOL_SHA256_GENERATE, IDM_TOOL_SHA256_GENERATEFROMFILE, IDM_TOOL_SHA256_GENERATEINTOCLIPBOARD), ("SHA-512", IDM_TOOL_SHA512_GENERATE, IDM_TOOL_SHA512_GENERATEFROMFILE, IDM_TOOL_SHA512_GENERATEINTOCLIPBOARD) })
+        { On(g, () => new HashWindow(this, algo, false).Show()); On(f, () => new HashWindow(this, algo, true).Show()); On(c, () => Clip(TextOps.Hash(algo, Ed.RangeBytes(Ed.SelStart, Ed.SelEnd))), null, () => Ed.HasSelection); }
+        On(IDM_SETTING_PREFERENCE, () => new PreferencesWindow(this).Show()); On(IDM_LANGSTYLE_CONFIG_DLG, () => new StyleWindow(this).Show()); On(IDM_SETTING_SHORTCUT_MAPPER, () => new ShortcutWindow(this, 0).Show()); On(IDM_SETTING_SHORTCUT_MAPPER_MACRO, () => new ShortcutWindow(this, 1).Show()); On(IDM_SETTING_SHORTCUT_MAPPER_RUN, () => new ShortcutWindow(this, 2).Show());
+        On(IDM_SETTING_EDITCONTEXTMENU, async () => { if (!File.Exists(AppPaths.ContextMenu)) File.WriteAllText(AppPaths.ContextMenu, DefaultContextMenu.Trim()); await OpenAsync([AppPaths.ContextMenu]); Flash("Save this file to change the right-click menu."); }); On(IDM_SETTING_IMPORTPLUGIN, ImportPluginAsync); On(IDM_SETTING_IMPORTSTYLETHEMES, async () => { int n = 0; foreach (var f in await PickOpenAsync(true, [".xml"])) try { if (new ThemeFile(f, "x").Globals.Count == 0) throw new InvalidDataException($"{System.IO.Path.GetFileName(f)} is not a theme."); Directory.CreateDirectory(AppPaths.Themes); var to = System.IO.Path.Combine(AppPaths.Themes, System.IO.Path.GetFileName(f)); if (File.Exists(to) && !await ConfirmAsync("Import", $"Replace the existing theme \"{System.IO.Path.GetFileNameWithoutExtension(f)}\"?", "Replace")) continue; File.Copy(f, to, true); n++; } catch (Exception e) when (e is IOException or System.Xml.XmlException or InvalidDataException) { await InfoAsync("Import", e.Message); } if (n > 0) { App.Themes.Reload(); Flash($"{n} theme{(n == 1 ? "" : "s")} imported. Choose it in the Style Configurator."); } });
+        On(IDM_SETTING_OPENPLUGINSDIR, () => { Directory.CreateDirectory(AppPaths.Plugins); Shell("explorer.exe", $"\"{AppPaths.Plugins}\""); }); On(IDM_SETTING_PLUGINADM, () => new PluginWindow(this).Show());
+        On(IDM_LANG_USER_DLG, () => new UdlWindow(this).Show()); On(IDM_LANG_OPENUDLDIR, () => { Directory.CreateDirectory(AppPaths.Udls); Shell("explorer.exe", $"\"{AppPaths.Udls}\""); }); On(IDM_LANG_UDLCOLLECTION_PROJECT_SITE, () => OpenUrl("https://github.com/notepad-plus-plus/userDefinedLanguages"));
+        On(IDM_CMDLINEARGUMENTS, () => InfoAsync("Command line arguments", CommandLine.HelpText)); On(IDM_HOMESWEETHOME, () => OpenUrl("https://notepad-plus-plus.org/")); On(IDM_PROJECTPAGE, () => OpenUrl("https://github.com/notepad-plus-plus/notepad-plus-plus/")); On(IDM_ONLINEDOCUMENT, () => OpenUrl("https://npp-user-manual.org/")); On(IDM_FORUM, () => OpenUrl("https://community.notepad-plus-plus.org/"));
+        On(IDM_UPDATE_NPP, () => CheckUpdateAsync(false)); On(IDM_CONFUPDATERPROXY, async () => { if (await PromptAsync("Updater proxy", "Proxy address, such as http://proxy:8080 (empty for none)", S.UpdateProxy, "OK", v => v == "" || Uri.TryCreate(v, UriKind.Absolute, out var u) && u.Scheme is "http" or "https" && v != "" ? null : "Enter an http or https address.") is { } p) { S.UpdateProxy = p; App.SaveSettings(); } }); On(IDM_DEBUGINFO, async () => { var t = DebugInfo(); if (await DialogAsync("Debug info", t, "Copy", null, "Close") == ContentDialogResult.Primary) Clip(t); }); On(IDM_ABOUT, AboutAsync);
+    }
+    string DebugInfo() => $"Caret {Version} ({RuntimeInformation.ProcessArchitecture})\nPath: {Environment.ProcessPath}\nCommand line: {string.Join(' ', Environment.GetCommandLineArgs().Skip(1))}\nAdministrator: {(IsAdmin ? "ON" : "OFF")}\nPortable mode: {(AppPaths.Portable ? "ON" : "OFF")}\nSettings folder: {AppPaths.Config}\nPeriodic backup: {(S.SnapshotBackup ? "ON" : "OFF")}\nTheme: {(IsDark ? "Dark" : "Light")}, backdrop {S.Backdrop}\nEditor theme: {App.Themes.CurrentName}\nScintilla: {ScintillaVersion}\n.NET: {RuntimeInformation.FrameworkDescription}\nOS: {RuntimeInformation.OSDescription}\nANSI code page: {Encodings.SystemAnsi.CodePage}\nPlugins:{(_plugins.Count == 0 ? " none" : string.Concat(_plugins.Select(p => $"\n    {p.Plugin.Name} ({p.Version})")))}";
+    public static string Version => typeof(App).Assembly.GetName().Version!.ToString(3); static string ScintillaVersion => "5.6.3 (WinUIEdit)";
+    Task AboutAsync() => InfoAsync("About Caret", $"Caret {Version}\nBuilt on .NET {Environment.Version} and WinUI 3.\n\nA rewrite of Notepad++ for the Windows App SDK. Language definitions, themes, translations and function-list rules come from Notepad++ by Don Ho and contributors. Editing is done by Scintilla and Lexilla by Neil Hodgson, through the WinUIEdit control by Breece Walker.\n\nCaret is free software under the GNU General Public License, version 3 or later. It comes with no warranty. Caret is not affiliated with the Notepad++ project.");
+
+    public unsafe void RecordMacro(int msg, long w, long l) { if (!_recording || _suppressRecord > 0) return; if (TextMsgs.Contains(msg) && l != 0) { var s = msg is SCI_ADDTEXT or SCI_APPENDTEXT ? Encoding.UTF8.GetString((byte*)l, (int)w) : Marshal.PtrToStringUTF8((nint)l) ?? ""; if (msg == SCI_REPLACESEL && _macro.Count > 0 && _macro[^1] is { Message: SCI_REPLACESEL } p && p.SParam.Length < 200 && s.Length < 3) _macro[^1] = p with { SParam = p.SParam + s }; else _macro.Add(new(1, msg, w, 0, s)); } else _macro.Add(new(0, msg, w, l, "")); }
+    public void RecordSearch(IEnumerable<MacroStep> s) { if (_recording) _macro.AddRange(s); }
+    public void WithoutRecording(Action a) { _suppressRecord++; try { a(); } finally { _suppressRecord--; } }
+    public void PlayMacro(IReadOnlyList<MacroStep> steps) => _ = App.Run(() => PlayAsync(steps));
+    async Task PlayAsync(IReadOnlyList<MacroStep> steps)
+    {
+        if (IsPlayingMacro || Doc.ReadOnly) return; IsPlayingMacro = true; string find = "", repl = ""; int mode = 0, flags = 0; var d = Doc; Ed.Send(SCI_BEGINUNDOACTION); bool open = true; try
+        {
+            foreach (var s in steps) switch (s.Type)
+                {
+                    case 0: Ed.Send(s.Message, s.WParam, s.LParam); break;
+                    case 1: { var b = Encoding.UTF8.GetBytes(s.SParam); if (s.Message is SCI_ADDTEXT or SCI_APPENDTEXT) Ed.SendBytes(s.Message, b.Length, b); else Ed.Send(s.Message, s.WParam, s.SParam); break; }
+                    case 2: if (s.WParam is > 41000 and < 42000 && open) { Ed.Send(SCI_ENDUNDOACTION); open = false; } if (_cmd.TryGetValue((int)s.WParam, out var c)) await c(); else if (_dynamic.TryGetValue((int)s.WParam, out var dy)) dy(); break;   // file commands may change the document, so the undo group ends first
+                    case 3:
+                        switch (s.Message)
+                        {
+                            case 1700: find = repl = ""; mode = flags = 0; break; case 1601: find = s.SParam; break; case 1602: repl = s.SParam; break; case 1625: mode = (int)s.LParam; break; case 1702: flags = (int)s.LParam; break;
+                            case 1701:
+                                var o = new FindOptions { Find = find, Replace = repl, Mode = (SearchMode)mode, WholeWord = (flags & 1) != 0 && mode != 2, MatchCase = (flags & 2) != 0, DotNewline = (flags & 1024) != 0 }; bool wrap = (flags & 256) != 0, back = (flags & 512) == 0, sel = (flags & 128) != 0;
+                                switch (s.LParam) { case 1: Find(o, back, wrap); break; case 1721: Find(o, true, wrap); break; case 1723: Find(o, false, wrap); break; case 1608: ReplaceOne(o, back, wrap); break; case 1609: ReplaceAll(o, sel, wrap, back); break; case 1614: Flash($"Count: {Count(o, sel):N0}"); break; case 1615: MarkAll(o, sel, (flags & 16) != 0, (flags & 4) != 0); break; case 1633: ClearMarks(); break; case 1641: FindAll(o, [Doc], sel); break; case 1636: FindAll(o, AllDocs, false); break; case 1635: foreach (var x in AllDocs.ToList()) ReplaceAllIn(x, o); break; default: Flash("Searches in files are not replayed by macros."); break; }
+                                break;
+                        }
+                        break;
+                }
+        }
+        finally { if (open && AllDocs.Contains(d)) With(d, e => e.Send(SCI_ENDUNDOACTION)); IsPlayingMacro = false; UpdateAll(); }
+    }
+    async Task MultiMacroAsync()
+    {
+        var names = new List<(string, List<MacroStep>)>(); if (_macro.Count > 0) names.Add(("Current recorded macro", _macro)); names.AddRange(App.Keys.Macros.Select(m => (m.Name, m.Steps))); int pick = 0, times = 1, how = 0; if (await DialogAsync("Run a macro multiple times", Ui_.Stack(12, Ui_.Combo("Macro to run", names.Select(n => n.Item1), 0, i => pick = i), Ui_.Radio(null, ["Run this many times", "Run until the end of the file"], 0, i => how = i), Ui_.Num("Times", 1, 1, 9999, v => times = (int)v)), "Run") != ContentDialogResult.Primary) return;
+        if (how == 0) { for (int i = 0; i < times; i++) await PlayAsync(names[pick].Item2); return; } for (int i = 0; i < 1_000_000; i++) { int left = Ed.LineCount - Ed.CurLine; long pos = Ed.Pos, len = Ed.Length; await PlayAsync(names[pick].Item2); int now = Ed.LineCount - Ed.CurLine; if (now >= left || Ed.Pos >= Ed.Length || Ed.Pos == pos && Ed.Length == len) break; }   // stops when a run no longer moves closer to the end
+    }
+
+    // ---- run ----------------------------------------------------------------------------------------------------
+    public string Expand(string s)
+    {
+        var e = Ed; int col = (int)e.Send(SCI_GETCOLUMN, e.Pos); var d = Doc; var name = d.IsUntitled ? d.UntitledName : System.IO.Path.GetFileName(d.Path); foreach (var (k, v) in new (string, Func<string>)[] { ("FULL_CURRENT_PATH", () => d.FullName), ("CURRENT_DIRECTORY", () => d.Directory ?? ""), ("FILE_NAME", () => name), ("NAME_PART", () => System.IO.Path.GetFileNameWithoutExtension(name)), ("EXT_PART", () => System.IO.Path.GetExtension(name)), ("CURRENT_WORD", () => e.HasSelection ? e.Selected : WordAtCaret()), ("CURRENT_LINE", () => e.CurLine.ToString()), ("CURRENT_COLUMN", () => col.ToString()), ("CURRENT_LINESTR", () => e.LineText(e.CurLine)), ("NPP_DIRECTORY", () => AppPaths.Exe.TrimEnd('\\')), ("NPP_FULL_FILE_PATH", () => Environment.ProcessPath!) }) if (s.Contains($"$({k})")) s = s.Replace($"$({k})", v()); return Environment.ExpandEnvironmentVariables(s);
+    }
+    public void RunCommandLine(string raw)
+    {
+        var s = Expand(raw).Trim(); if (s == "") return; string exe, args; if (s[0] == '"') { int q = s.IndexOf('"', 1); if (q < 0) q = s.Length; exe = s[1..q]; args = q + 1 < s.Length ? s[(q + 1)..].Trim() : ""; } else if (File.Exists(s) || Directory.Exists(s)) { exe = s; args = ""; } else { int sp = s.IndexOf(' '); exe = sp < 0 ? s : s[..sp]; args = sp < 0 ? "" : s[(sp + 1)..].Trim(); }
+        try { Outside.Start(new ProcessStartInfo(exe, args) { UseShellExecute = true, WorkingDirectory = Doc.Directory ?? "" }); } catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { _ = InfoAsync("Run", $"{s}\n\n{e.Message}"); }
+    }
+
+    // ---- notification area ----------------------------------------------------------------------------------------
+    Native.SubclassProc? _proc; bool _tray; const uint TrayMsg = 0x8001; Native.NOTIFYICONDATA Nid() => new() { cbSize = Marshal.SizeOf<Native.NOTIFYICONDATA>(), hWnd = Hwnd, uID = 1, uFlags = 7, uCallbackMessage = TrayMsg, hIcon = Native.LoadImageW(0, System.IO.Path.Combine(AppPaths.Exe, "Assets", "caret.ico"), 1, 0, 0, 0x50), szTip = "Caret", szInfo = "", szInfoTitle = "" };
+    void Hook() { if (_proc != null) return; _proc = (h, m, w, l, _, _) => { if (m == TrayMsg) { long ev = l & 0xFFFF; if (ev is 0x202 or 0x203) DispatcherQueue.TryEnqueue(RestoreFromTray); else if (ev == 0x205) DispatcherQueue.TryEnqueue(TrayMenu); } else if (m == 0x31D) { var cp = _clipboardChanged; if (cp != null) DispatcherQueue.TryEnqueue(() => cp()); } return Native.DefSubclassProc(h, m, w, l); }; Native.SetWindowSubclass(Hwnd, _proc, 1, 0); }
+    Action? _clipboardChanged; public void WatchClipboard(Action? a) { Hook(); if (_clipboardChanged == null && a != null) Native.AddClipboardFormatListener(Hwnd); else if (a == null && _clipboardChanged != null) Native.RemoveClipboardFormatListener(Hwnd); _clipboardChanged = a; }
+    void MinimizeToTray() { Hook(); if (!_tray) { var n = Nid(); _tray = Native.Shell_NotifyIconW(0, ref n); } if (_tray) AppWindow.Hide(); } void RemoveTray() { if (!_tray) return; var n = Nid(); Native.Shell_NotifyIconW(2, ref n); _tray = false; } void RestoreFromTray() { RemoveTray(); if (Presenter is { State: OverlappedState_ } p) p.Restore(); Show(); } const Microsoft.UI.Windowing.OverlappedPresenterState OverlappedState_ = Microsoft.UI.Windowing.OverlappedPresenterState.Minimized;
+    void TrayMenu()
+    {
+        nint m = Native.CreatePopupMenu(); foreach (var (id, t) in new[] { (1u, "Open Caret"), (2u, "New"), (3u, "New and paste"), (4u, "Open…"), (5u, "Find in Files…"), (0u, ""), (6u, "Exit") }) Native.AppendMenuW(m, id == 0 ? 0x800u : 0, id, t); Native.GetCursorPos(out var p); Native.SetForegroundWindow(Hwnd); int r = Native.TrackPopupMenu(m, 0x100, p.X, p.Y, 0, Hwnd, 0); Native.DestroyMenu(m); if (r == 0) return; if (r != 6) RestoreFromTray(); switch (r) { case 2: Execute(IDM_FILE_NEW); break; case 3: Execute(IDM_FILE_NEW); Execute(IDM_EDIT_PASTE); break; case 4: Execute(IDM_FILE_OPEN); break; case 5: Execute(IDM_SEARCH_FINDINFILES); break; case 6: RestoreFromTray(); Execute(IDM_FILE_EXIT); break; }
+    }
+
+    // ---- updates, ghost typing ---------------------------------------------------------------------------------------
+    /// <summary>The address in Preferences, or the one this copy was built with.</summary>
+    static string Feed => S.UpdateFeed != "" ? S.UpdateFeed : System.Reflection.CustomAttributeExtensions.GetCustomAttributes<System.Reflection.AssemblyMetadataAttribute>(typeof(App).Assembly).FirstOrDefault(a => a.Key == "UpdateFeed")?.Value ?? "";
+    async Task CheckUpdateAsync(bool quiet)
+    {
+        if (Feed == "") { if (await DialogAsync("Update Caret", "Caret has no update feed set, so it can't look for new versions. A feed is a web address that returns JSON such as {\"version\":\"1.2.0\",\"url\":\"https://…\"}.\n\nYou can set one in Preferences › MISC.", "Open Preferences", null, "Close") == ContentDialogResult.Primary) new PreferencesWindow(this, "MISC.").Show(); return; }
+        try
+        {
+            if (!Uri.TryCreate(Feed, UriKind.Absolute, out var feed) || feed.Scheme != "https") throw new InvalidDataException("The update feed has to be an https address."); using var h = new HttpClient(new HttpClientHandler { Proxy = S.UpdateProxy != "" ? new System.Net.WebProxy(S.UpdateProxy) : null, UseProxy = true }) { Timeout = TimeSpan.FromSeconds(15) }; h.DefaultRequestHeaders.UserAgent.ParseAdd("Caret"); using var j = System.Text.Json.JsonDocument.Parse(await h.GetStringAsync(feed)); var root = j.RootElement; bool git = root.TryGetProperty("tag_name", out _); var v = System.Version.Parse(root.GetProperty(git ? "tag_name" : "version").GetString()!.TrimStart('v')); var url = root.GetProperty(git ? "html_url" : "url").GetString()!;
+            if (v <= System.Version.Parse(Version)) { if (!quiet) await InfoAsync("Update Caret", $"Caret {Version} is the latest version."); } else if (await ConfirmAsync("Update Caret", $"Caret {v} is available; you have {Version}. Open the download page?", "Open")) { if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https") OpenUrl(url); else await InfoAsync("Update Caret", "The feed gave an address that isn't https, so it was not opened."); }
+        }
+        catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or KeyNotFoundException or FormatException or ArgumentException or InvalidDataException or InvalidOperationException) { if (!quiet) await InfoAsync("Update Caret", "The update check failed.\n\n" + e.Message); else App.Log(e.Message); }
+    }
+    void GhostType(CommandLine a)
+    {
+        string? t = a.GhostText ?? a.GhostUdl; if (a.GhostFile != null) { if (!File.Exists(a.GhostFile)) return; t = File.ReadAllText(a.GhostFile); } if (t == null) return; var d = NewDoc(); if (a.Language != null && App.Languages.ByName(a.Language) is { } l) SetLanguage(d, l); int i = 0; var timer = DispatcherQueue.CreateTimer(); timer.Interval = TimeSpan.FromMilliseconds(a.GhostSpeed switch { 1 => 120, 3 => 12, _ => 45 }); timer.Tick += (_, _) => { if (i >= t.Length || !AllDocs.Contains(d)) { timer.Stop(); return; } int n = char.IsHighSurrogate(t[i]) && i + 1 < t.Length ? 2 : 1; var s = t.Substring(i, n); i += n; With(d, e => { var b = Encoding.UTF8.GetBytes(s); e.SendBytes(SCI_ADDTEXT, b.Length, b); e.Send(SCI_SCROLLCARET); }); }; timer.Start();
+    }
+
+    // ---- moving from Notepad++ -----------------------------------------------------------------------------
+    public async Task ImportNppAsync(CaretWindow over)
+    {
+        var dir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Notepad++"); bool found = File.Exists(System.IO.Path.Combine(dir, "config.xml"));
+        var r = await over.DialogAsync("Import from Notepad++", (found ? $"Found Notepad++ settings in {dir}." : "Choose the folder that holds Notepad++'s config.xml.") + "\n\nCaret's own preferences are replaced where Notepad++ has a matching one. Notepad++'s files are only read.", found ? "Import" : "Choose folder…", found ? "Choose folder…" : null); if (r == ContentDialogResult.None) return;
+        if (!found || r == ContentDialogResult.Secondary) { if (await PickFolderAsync() is not { } f) return; dir = f; }
+        await over.InfoAsync("Import from Notepad++", ImportNpp(dir)); if (over is PreferencesWindow p && !p.IsClosed) p.Close();
+    }
+    /// <summary>Imports a Notepad++ settings folder and returns what to tell the user.</summary>
+    internal string ImportNpp(string dir)
+    {
+        try
+        {
+            var cfg = System.IO.Path.Combine(dir, "config.xml"); if (!File.Exists(cfg)) return "That folder has no config.xml."; var x = System.Xml.Linq.XDocument.Load(cfg); int n = NppImport.Apply(x, S); var files = NppImport.CopyFiles(dir, AppPaths.Config); S.Save(AppPaths.Settings);
+            App.LoadKeys(); App.LoadUdls(); App.LoadFunctions(); App.Themes.Reload(); RebuildMenu(); AppearanceChanged(); return $"{n} preferences and {files.Count} file{(files.Count == 1 ? "" : "s")} were imported.";
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException or System.Xml.XmlException) { return "The import stopped: " + e.Message; }
+    }
+}

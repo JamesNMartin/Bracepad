@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Braces: a caret between braces</title>
+  <defs>
+    <linearGradient id="a" gradientUnits="userSpaceOnUse" x1="20" y1="24" x2="90" y2="232"><stop offset="0" stop-color="#FF7AB8"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="236" y1="24" x2="166" y2="232"><stop offset="0" stop-color="#FF7AB8"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient>
+    <linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD84D"/><stop offset="1" stop-color="#FF9A3D"/></linearGradient>
+  </defs>
+  <path d="M84 28 C54 28 50 44 50 66 V96 C50 114 40 128 20 128 C40 128 50 142 50 160 V190 C50 212 54 228 84 228" fill="none" stroke="url(#a)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M172 28 C202 28 206 44 206 66 V96 C206 114 216 128 236 128 C216 128 206 142 206 160 V190 C206 212 202 228 172 228" fill="none" stroke="url(#b)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M96 148 L128 104 L160 148" fill="none" stroke="url(#c)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
+    <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
+    <RootNamespace>Caret</RootNamespace>
+    <AssemblyName>Caret</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Platforms>x64;ARM64</Platforms>
+    <PlatformTarget Condition="'$(Platform)'=='AnyCPU' or '$(Platform)'==''">x64</PlatformTarget>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)'=='' and '$(Platform)'=='ARM64'">win-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)'==''">win-x64</RuntimeIdentifier>
+    <SelfContained>false</SelfContained>
+    <UseWinUI>true</UseWinUI>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <!-- Without this, dotnet publish leaves out Caret.pri, the compiled XAML and the resource index. -->
+    <EnableMsixTooling>true</EnableMsixTooling>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- Which drawing in art/icons is the app's icon: braces, carrot, keycap, page or ribbon. -->
+    <CaretIcon Condition="'$(CaretIcon)' == ''">braces</CaretIcon>
+    <ApplicationIcon>..\..\art\icons\$(CaretIcon).ico</ApplicationIcon>
+    <!-- One output folder, whether Visual Studio (x64) or "dotnet build" (AnyCPU) builds it. -->
+    <OutputPath>bin\$(Configuration)\</OutputPath>
+    <!-- CA1416: Windows only by design. CsWinRT1032 matters only for trimmed or AOT builds, which Caret isn't. -->
+    <NoWarn>$(NoWarn);CA1416;CsWinRT1032</NoWarn>
+    <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(UpdateFeed)' != ''">
+    <AssemblyMetadata Include="UpdateFeed" Value="$(UpdateFeed)" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Caret.UiTests" />
+    <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" />
+    <PackageReference Include="WinUIEdit" Version="0.0.5-prerelease" />
+    <!-- Only the native Lexilla.dll is used from this package (all lexers); no managed/WinForms code. -->
+    <PackageReference Include="Scintilla5.NET" Version="7.1.1" ExcludeAssets="all" GeneratePathProperty="true" />
+    <None Include="$(PkgScintilla5_NET)\runtimes\$(RuntimeIdentifier)\native\Lexilla.dll" Link="Lexilla.dll" CopyToOutputDirectory="PreserveNewest" />
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" />
+    <Content Include="Data\**" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\art\icons\$(CaretIcon).png" Link="Assets\caret.png" CopyToOutputDirectory="Always" />
+    <Content Include="..\..\art\icons\$(CaretIcon).ico" Link="Assets\caret.ico" CopyToOutputDirectory="Always" />
+    <ProjectReference Include="..\Caret.Core\Caret.Core.csproj" />
+    <ProjectReference Include="..\Caret.PluginApi\Caret.PluginApi.csproj" />
+    <ProjectReference Include="..\Caret.Plugins\Caret.Plugins.csproj" />
+  </ItemGroup>
+</Project>

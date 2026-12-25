@@ -1,0 +1,1141 @@
+[
+{
+"name": "normal",
+"short": "Normal text",
+"desc": "Normal text file",
+"type": "L_TEXT",
+"lexer": "null",
+"menu": 46016,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "php",
+"short": "PHP",
+"desc": "PHP Hypertext Preprocessor file",
+"type": "L_PHP",
+"lexer": "phpscript",
+"menu": 46008,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "c",
+"short": "C",
+"desc": "C source file",
+"type": "L_C",
+"lexer": "cpp",
+"menu": 46002,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "cpp",
+"short": "C++",
+"desc": "C++ source file",
+"type": "L_CPP",
+"lexer": "cpp",
+"menu": 46003,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "cs",
+"short": "C#",
+"desc": "C# source file",
+"type": "L_CS",
+"lexer": "cpp",
+"menu": 46023,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "objc",
+"short": "Objective-C",
+"desc": "Objective-C source file",
+"type": "L_OBJC",
+"lexer": "objc",
+"menu": 46014,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "java",
+"short": "Java",
+"desc": "Java source file",
+"type": "L_JAVA",
+"lexer": "cpp",
+"menu": 46004,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "rc",
+"short": "RC",
+"desc": "Windows Resource file",
+"type": "L_RC",
+"lexer": "cpp",
+"menu": 46017,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "html",
+"short": "HTML",
+"desc": "Hyper Text Markup Language file",
+"type": "L_HTML",
+"lexer": "hypertext",
+"menu": 46005,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "xml",
+"short": "XML",
+"desc": "eXtensible Markup Language file",
+"type": "L_XML",
+"lexer": "xml",
+"menu": 46006,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "makefile",
+"short": "Makefile",
+"desc": "Makefile",
+"type": "L_MAKEFILE",
+"lexer": "makefile",
+"menu": 46018,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "pascal",
+"short": "Pascal",
+"desc": "Pascal source file",
+"type": "L_PASCAL",
+"lexer": "pascal",
+"menu": 46011,
+"lists": 1,
+"sub": null,
+"props": {
+"fold.preprocessor": "1"
+}
+},
+{
+"name": "batch",
+"short": "Batch",
+"desc": "Batch file",
+"type": "L_BATCH",
+"lexer": "batch",
+"menu": 46022,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "ini",
+"short": "ini",
+"desc": "MS ini file",
+"type": "L_INI",
+"lexer": "props",
+"menu": 46019,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "nfo",
+"short": "NFO",
+"desc": "MSDOS Style/ASCII Art",
+"type": "L_ASCII",
+"lexer": "null",
+"menu": 46015,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "udf",
+"short": "udf",
+"desc": "User Defined language file",
+"type": "L_USER",
+"lexer": "user",
+"menu": 46180,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "asp",
+"short": "ASP",
+"desc": "Active Server Pages script file",
+"type": "L_ASP",
+"lexer": "hypertext",
+"menu": 46009,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "sql",
+"short": "SQL",
+"desc": "Structured Query Language file",
+"type": "L_SQL",
+"lexer": "sql",
+"menu": 46020,
+"lists": 19,
+"sub": null,
+"props": null
+},
+{
+"name": "vb",
+"short": "Visual Basic",
+"desc": "Visual Basic file",
+"type": "L_VB",
+"lexer": "vb",
+"menu": 46021,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "javascript",
+"short": "Embedded JS",
+"desc": "Embedded JavaScript",
+"type": "L_JS_EMBEDDED",
+"lexer": "cpp",
+"menu": 0,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "css",
+"short": "CSS",
+"desc": "Cascade Style Sheets File",
+"type": "L_CSS",
+"lexer": "css",
+"menu": 46010,
+"lists": 83,
+"sub": null,
+"props": null
+},
+{
+"name": "perl",
+"short": "Perl",
+"desc": "Perl source file",
+"type": "L_PERL",
+"lexer": "perl",
+"menu": 46013,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "python",
+"short": "Python",
+"desc": "Python file",
+"type": "L_PYTHON",
+"lexer": "python",
+"menu": 46012,
+"lists": 3,
+"sub": [
+11,
+8
+],
+"props": {
+"fold.quotes.python": "1",
+"lexer.python.decorator.attributes": "1",
+"lexer.python.identifier.attributes": "1"
+}
+},
+{
+"name": "lua",
+"short": "Lua",
+"desc": "Lua source File",
+"type": "L_LUA",
+"lexer": "lua",
+"menu": 46024,
+"lists": 255,
+"sub": [
+11,
+4
+],
+"props": null
+},
+{
+"name": "tex",
+"short": "TeX",
+"desc": "TeX file",
+"type": "L_TEX",
+"lexer": "tex",
+"menu": 46025,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "fortran",
+"short": "Fortran free form",
+"desc": "Fortran free form source file",
+"type": "L_FORTRAN",
+"lexer": "fortran",
+"menu": 46026,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "bash",
+"short": "Shell",
+"desc": "Unix script file",
+"type": "L_BASH",
+"lexer": "bash",
+"menu": 46027,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "actionscript",
+"short": "ActionScript",
+"desc": "Flash ActionScript file",
+"type": "L_FLASH",
+"lexer": "cpp",
+"menu": 46028,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "nsis",
+"short": "NSIS",
+"desc": "Nullsoft Scriptable Install System script file",
+"type": "L_NSIS",
+"lexer": "nsis",
+"menu": 46029,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "tcl",
+"short": "TCL",
+"desc": "Tool Command Language file",
+"type": "L_TCL",
+"lexer": "tcl",
+"menu": 46030,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "lisp",
+"short": "Lisp",
+"desc": "List Processing language file",
+"type": "L_LISP",
+"lexer": "lisp",
+"menu": 46031,
+"lists": 3,
+"sub": null,
+"props": null
+},
+{
+"name": "scheme",
+"short": "Scheme",
+"desc": "Scheme file",
+"type": "L_SCHEME",
+"lexer": "lisp",
+"menu": 46032,
+"lists": 3,
+"sub": null,
+"props": null
+},
+{
+"name": "asm",
+"short": "Assembly",
+"desc": "Assembly language source file",
+"type": "L_ASM",
+"lexer": "asm",
+"menu": 46033,
+"lists": 255,
+"sub": null,
+"props": {
+"fold.asm.syntax.based": "1",
+"fold.asm.comment.multiline": "1",
+"fold.asm.comment.explicit": "1"
+}
+},
+{
+"name": "diff",
+"short": "Diff",
+"desc": "Diff file",
+"type": "L_DIFF",
+"lexer": "diff",
+"menu": 46034,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "props",
+"short": "Properties file",
+"desc": "Properties file",
+"type": "L_PROPS",
+"lexer": "props",
+"menu": 46035,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "postscript",
+"short": "PostScript",
+"desc": "PostScript file",
+"type": "L_PS",
+"lexer": "ps",
+"menu": 46036,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "ruby",
+"short": "Ruby",
+"desc": "Ruby file",
+"type": "L_RUBY",
+"lexer": "ruby",
+"menu": 46037,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "smalltalk",
+"short": "Smalltalk",
+"desc": "Smalltalk file",
+"type": "L_SMALLTALK",
+"lexer": "smalltalk",
+"menu": 46038,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "vhdl",
+"short": "VHDL",
+"desc": "VHSIC Hardware Description Language file",
+"type": "L_VHDL",
+"lexer": "vhdl",
+"menu": 46039,
+"lists": 127,
+"sub": null,
+"props": null
+},
+{
+"name": "kix",
+"short": "KiXtart",
+"desc": "KiXtart file",
+"type": "L_KIX",
+"lexer": "kix",
+"menu": 46041,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "autoit",
+"short": "AutoIt",
+"desc": "AutoIt",
+"type": "L_AU3",
+"lexer": "au3",
+"menu": 46044,
+"lists": 127,
+"sub": null,
+"props": {
+"fold.preprocessor": "1"
+}
+},
+{
+"name": "caml",
+"short": "CAML",
+"desc": "Categorical Abstract Machine Language",
+"type": "L_CAML",
+"lexer": "caml",
+"menu": 46040,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "ada",
+"short": "Ada",
+"desc": "Ada file",
+"type": "L_ADA",
+"lexer": "ada",
+"menu": 46042,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "verilog",
+"short": "Verilog",
+"desc": "Verilog file",
+"type": "L_VERILOG",
+"lexer": "verilog",
+"menu": 46043,
+"lists": 3,
+"sub": null,
+"props": {
+"fold.preprocessor": "1"
+}
+},
+{
+"name": "matlab",
+"short": "MATLAB",
+"desc": "MATrix LABoratory",
+"type": "L_MATLAB",
+"lexer": "matlab",
+"menu": 46045,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "haskell",
+"short": "Haskell",
+"desc": "Haskell",
+"type": "L_HASKELL",
+"lexer": "haskell",
+"menu": 46046,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "inno",
+"short": "Inno Setup",
+"desc": "Inno Setup script",
+"type": "L_INNO",
+"lexer": "inno",
+"menu": 46047,
+"lists": 63,
+"sub": null,
+"props": null
+},
+{
+"name": "searchResult",
+"short": "Internal Search",
+"desc": "Internal Search",
+"type": "L_SEARCHRESULT",
+"lexer": "searchResult",
+"menu": 0,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "cmake",
+"short": "CMake",
+"desc": "CMake file",
+"type": "L_CMAKE",
+"lexer": "cmake",
+"menu": 46048,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "yaml",
+"short": "YAML",
+"desc": "YAML Ain't Markup Language",
+"type": "L_YAML",
+"lexer": "yaml",
+"menu": 46049,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "cobol",
+"short": "COBOL",
+"desc": "COmmon Business Oriented Language",
+"type": "L_COBOL",
+"lexer": "COBOL",
+"menu": 46050,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "gui4cli",
+"short": "Gui4Cli",
+"desc": "Gui4Cli file",
+"type": "L_GUI4CLI",
+"lexer": "gui4cli",
+"menu": 46052,
+"lists": 31,
+"sub": null,
+"props": null
+},
+{
+"name": "d",
+"short": "D",
+"desc": "D programming language",
+"type": "L_D",
+"lexer": "d",
+"menu": 46051,
+"lists": 127,
+"sub": null,
+"props": null
+},
+{
+"name": "powershell",
+"short": "PowerShell",
+"desc": "Windows PowerShell",
+"type": "L_POWERSHELL",
+"lexer": "powershell",
+"menu": 46053,
+"lists": 63,
+"sub": null,
+"props": null
+},
+{
+"name": "r",
+"short": "R",
+"desc": "R programming language",
+"type": "L_R",
+"lexer": "r",
+"menu": 46054,
+"lists": 7,
+"sub": [
+9,
+8
+],
+"props": {
+"lexer.r.escape.sequence": "1"
+}
+},
+{
+"name": "jsp",
+"short": "JSP",
+"desc": "JavaServer Pages script file",
+"type": "L_JSP",
+"lexer": "hypertext",
+"menu": 46055,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "coffeescript",
+"short": "CoffeeScript",
+"desc": "CoffeeScript file",
+"type": "L_COFFEESCRIPT",
+"lexer": "coffeescript",
+"menu": 46056,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "json",
+"short": "json",
+"desc": "JSON file",
+"type": "L_JSON",
+"lexer": "json",
+"menu": 46057,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "javascript.js",
+"short": "JavaScript",
+"desc": "JavaScript file",
+"type": "L_JAVASCRIPT",
+"lexer": "cpp",
+"menu": 46007,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "fortran77",
+"short": "Fortran fixed form",
+"desc": "Fortran fixed form source file",
+"type": "L_FORTRAN_77",
+"lexer": "f77",
+"menu": 46058,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "baanc",
+"short": "BaanC",
+"desc": "BaanC File",
+"type": "L_BAANC",
+"lexer": "baan",
+"menu": 46059,
+"lists": 511,
+"sub": null,
+"props": {
+"lexer.baan.styling.within.preprocessor": "1",
+"fold.preprocessor": "1",
+"fold.baan.syntax.based": "1",
+"fold.baan.keywords.based": "1",
+"fold.baan.sections": "1",
+"fold.baan.inner.level": "1",
+"@wordchars": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$:"
+}
+},
+{
+"name": "srec",
+"short": "S-Record",
+"desc": "Motorola S-Record binary data",
+"type": "L_SREC",
+"lexer": "srec",
+"menu": 46060,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "ihex",
+"short": "Intel HEX",
+"desc": "Intel HEX binary data",
+"type": "L_IHEX",
+"lexer": "ihex",
+"menu": 46061,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "tehex",
+"short": "Tektronix extended HEX",
+"desc": "Tektronix extended HEX binary data",
+"type": "L_TEHEX",
+"lexer": "tehex",
+"menu": 46062,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "swift",
+"short": "Swift",
+"desc": "Swift file",
+"type": "L_SWIFT",
+"lexer": "cpp",
+"menu": 46063,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "asn1",
+"short": "ASN.1",
+"desc": "Abstract Syntax Notation One file",
+"type": "L_ASN1",
+"lexer": "asn1",
+"menu": 46064,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "avs",
+"short": "AviSynth",
+"desc": "AviSynth scripts files",
+"type": "L_AVS",
+"lexer": "avs",
+"menu": 46065,
+"lists": 63,
+"sub": null,
+"props": {
+"@wordchars": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_#"
+}
+},
+{
+"name": "blitzbasic",
+"short": "BlitzBasic",
+"desc": "BlitzBasic file",
+"type": "L_BLITZBASIC",
+"lexer": "blitzbasic",
+"menu": 46066,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "purebasic",
+"short": "PureBasic",
+"desc": "PureBasic file",
+"type": "L_PUREBASIC",
+"lexer": "purebasic",
+"menu": 46067,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "freebasic",
+"short": "FreeBasic",
+"desc": "FreeBasic file",
+"type": "L_FREEBASIC",
+"lexer": "freebasic",
+"menu": 46068,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "csound",
+"short": "Csound",
+"desc": "Csound file",
+"type": "L_CSOUND",
+"lexer": "csound",
+"menu": 46069,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "erlang",
+"short": "Erlang",
+"desc": "Erlang file",
+"type": "L_ERLANG",
+"lexer": "erlang",
+"menu": 46070,
+"lists": 63,
+"sub": null,
+"props": null
+},
+{
+"name": "escript",
+"short": "ESCRIPT",
+"desc": "ESCRIPT file",
+"type": "L_ESCRIPT",
+"lexer": "escript",
+"menu": 46071,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "forth",
+"short": "Forth",
+"desc": "Forth file",
+"type": "L_FORTH",
+"lexer": "forth",
+"menu": 46072,
+"lists": 63,
+"sub": null,
+"props": {
+"@wordchars": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%-"
+}
+},
+{
+"name": "latex",
+"short": "LaTeX",
+"desc": "LaTeX file",
+"type": "L_LATEX",
+"lexer": "latex",
+"menu": 46073,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "mmixal",
+"short": "MMIXAL",
+"desc": "MMIXAL file",
+"type": "L_MMIXAL",
+"lexer": "mmixal",
+"menu": 46074,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "nim",
+"short": "Nim",
+"desc": "Nim file",
+"type": "L_NIM",
+"lexer": "nimrod",
+"menu": 46075,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "nncrontab",
+"short": "Nncrontab",
+"desc": "extended crontab file",
+"type": "L_NNCRONTAB",
+"lexer": "nncrontab",
+"menu": 46076,
+"lists": 7,
+"sub": null,
+"props": {
+"@wordchars": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789%-"
+}
+},
+{
+"name": "oscript",
+"short": "OScript",
+"desc": "OScript source file",
+"type": "L_OSCRIPT",
+"lexer": "oscript",
+"menu": 46077,
+"lists": 63,
+"sub": null,
+"props": {
+"@wordchars": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_$"
+}
+},
+{
+"name": "rebol",
+"short": "REBOL",
+"desc": "REBOL file",
+"type": "L_REBOL",
+"lexer": "rebol",
+"menu": 46078,
+"lists": 127,
+"sub": null,
+"props": {
+"@wordchars": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789?!.'+-*&|=_~"
+}
+},
+{
+"name": "registry",
+"short": "registry",
+"desc": "registry file",
+"type": "L_REGISTRY",
+"lexer": "registry",
+"menu": 46079,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "rust",
+"short": "Rust",
+"desc": "Rust file",
+"type": "L_RUST",
+"lexer": "rust",
+"menu": 46080,
+"lists": 127,
+"sub": null,
+"props": {
+"@wordchars": "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_#"
+}
+},
+{
+"name": "spice",
+"short": "Spice",
+"desc": "spice file",
+"type": "L_SPICE",
+"lexer": "spice",
+"menu": 46081,
+"lists": 7,
+"sub": null,
+"props": null
+},
+{
+"name": "txt2tags",
+"short": "txt2tags",
+"desc": "txt2tags file",
+"type": "L_TXT2TAGS",
+"lexer": "txt2tags",
+"menu": 46082,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "visualprolog",
+"short": "Visual Prolog",
+"desc": "Visual Prolog file",
+"type": "L_VISUALPROLOG",
+"lexer": "visualprolog",
+"menu": 46083,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "typescript",
+"short": "TypeScript",
+"desc": "TypeScript file",
+"type": "L_TYPESCRIPT",
+"lexer": "cpp",
+"menu": 46084,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "json5",
+"short": "json5",
+"desc": "JSON5 file",
+"type": "L_JSON5",
+"lexer": "json",
+"menu": 46085,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "mssql",
+"short": "mssql",
+"desc": "Microsoft Transact-SQL (SQL Server) file",
+"type": "L_MSSQL",
+"lexer": "mssql",
+"menu": 46086,
+"lists": 63,
+"sub": null,
+"props": null
+},
+{
+"name": "gdscript",
+"short": "GDScript",
+"desc": "GDScript file",
+"type": "L_GDSCRIPT",
+"lexer": "gdscript",
+"menu": 46087,
+"lists": 3,
+"sub": [
+11,
+8
+],
+"props": {
+"lexer.gdscript.keywords2.no.sub.identifiers": "1",
+"lexer.gdscript.whinge.level": "1"
+}
+},
+{
+"name": "hollywood",
+"short": "Hollywood",
+"desc": "Hollywood script",
+"type": "L_HOLLYWOOD",
+"lexer": "hollywood",
+"menu": 46088,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "go",
+"short": "Go",
+"desc": "Go source file",
+"type": "L_GOLANG",
+"lexer": "cpp",
+"menu": 46089,
+"lists": 0,
+"sub": null,
+"props": null
+},
+{
+"name": "raku",
+"short": "Raku",
+"desc": "Raku source file",
+"type": "L_RAKU",
+"lexer": "raku",
+"menu": 46090,
+"lists": 127,
+"sub": null,
+"props": {
+"fold.raku.comment.multiline": "1",
+"fold.raku.comment.pod": "1"
+}
+},
+{
+"name": "toml",
+"short": "TOML",
+"desc": "Tom's Obvious Minimal Language file",
+"type": "L_TOML",
+"lexer": "toml",
+"menu": 46091,
+"lists": 1,
+"sub": null,
+"props": null
+},
+{
+"name": "sas",
+"short": "SAS",
+"desc": "SAS file",
+"type": "L_SAS",
+"lexer": "sas",
+"menu": 46092,
+"lists": 15,
+"sub": null,
+"props": null
+},
+{
+"name": "errorlist",
+"short": "ErrorList",
+"desc": "ErrorList file",
+"type": "L_ERRORLIST",
+"lexer": "errorlist",
+"menu": 46093,
+"lists": 0,
+"sub": null,
+"props": {
+"lexer.errorlist.value.separate": "0",
+"lexer.errorlist.escape.sequences": "1"
+}
+},
+{
+"name": "escseq",
+"short": "EscapeSequence (ANSI)",
+"desc": "Escape Sequence (ANSI) file",
+"type": "L_ESCSEQ",
+"lexer": "escseq",
+"menu": 46094,
+"lists": 0,
+"sub": null,
+"props": {
+"lexer.escseq.colour.text": "1"
+}
+},
+{
+"name": "fcST",
+"short": "Structured Text",
+"desc": "IEC 61131-3 Structured Text file",
+"type": "L_STTXT",
+"lexer": "fcST",
+"menu": 46095,
+"lists": 63,
+"sub": null,
+"props": {
+"fold.preprocessor": "1"
+}
+},
+{
+"name": "ext",
+"short": "External",
+"desc": "External",
+"type": "L_EXTERNAL",
+"lexer": "null",
+"menu": 0,
+"lists": 0,
+"sub": null,
+"props": null
+}
+]

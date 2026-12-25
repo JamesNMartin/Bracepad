@@ -1,0 +1,6 @@
+{
+  "profiles": {
+    "Caret": { "commandName": "Project" },
+    "Caret (throwaway settings)": { "commandName": "Project", "commandLineArgs": "-multiInst -nosession -settingsDir=\"%TEMP%\\caret-debug\"" }
+  }
+}

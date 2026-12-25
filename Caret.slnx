@@ -1,0 +1,30 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+  </Configurations>
+  <Folder Name="/Solution Items/">
+    <File Path="Directory.Build.props" />
+    <File Path="LICENSE" />
+    <File Path="NOTICE.md" />
+    <File Path="package.ps1" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Caret/Caret.csproj" DefaultStartup="true">
+      <Platform Project="x64" />
+    </Project>
+    <Project Path="src/Caret.Core/Caret.Core.csproj" />
+    <Project Path="src/Caret.PluginApi/Caret.PluginApi.csproj" />
+    <Project Path="src/Caret.Plugins/Caret.Plugins.csproj" />
+    <Project Path="src/Caret.Setup/Caret.Setup.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Caret.Core.Tests/Caret.Core.Tests.csproj" />
+    <Project Path="tests/Caret.UiTests/Caret.UiTests.csproj">
+      <BuildDependency Project="src/Caret/Caret.csproj" />
+    </Project>
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/IconRenderer/IconRenderer.csproj" />
+  </Folder>
+</Solution>

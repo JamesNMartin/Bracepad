@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Renders art/icons/*.svg to PNG and ICO: dotnet run (from this folder) -->
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework></PropertyGroup>
+  <ItemGroup><PackageReference Include="Svg.Skia" Version="6.0.0" /></ItemGroup>
+</Project>

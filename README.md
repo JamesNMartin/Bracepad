@@ -1,0 +1,84 @@
+# Caret
+
+A text and source code editor for Windows: a rewrite of Notepad++ in C# on .NET 11 and WinUI 3.
+
+Every window, title bar, menu and dialog is WinUI 3. Pick Mica, Mica Alt, Acrylic or a solid background, in light or dark, under **Settings > Preferences > Appearance**.
+
+## Download
+
+The [latest release](https://github.com/JamesNMartin/Caret/releases/latest) has two kinds of files, for x64 and for ARM64. Both bring everything they need.
+
+- **Setup** installs Caret for your account, without administrator rights, and updates an earlier version. Uninstall it in Windows Settings. For scripts: `--silent` asks nothing and `--folder <folder>` chooses the place.
+- **Portable** runs from any folder and keeps its settings there, in `Settings`.
+
+The files are not signed, so Windows may warn you: choose **More info**, then **Run anyway**. `SHA256SUMS.txt` has their checksums.
+
+## Build and run
+
+You need Windows 10 2004 or later (Mica needs Windows 11), the .NET 11 SDK, and Visual Studio 2026 with the **WinUI application development** workload.
+
+1. Open `Caret.slnx` in Visual Studio.
+2. Choose **x64** and press F5. `Caret` is the start-up project.
+
+Or from a terminal: `dotnet run --project src/Caret`
+
+For ARM64: `dotnet build src/Caret -c Release -p:Platform=ARM64`. This builds, but hasn't been run on an ARM64 PC.
+
+The profile **Caret (throwaway settings)** starts Caret without touching your own settings, which are in `%APPDATA%\Caret`. Put an empty `doLocalConf.xml` next to `Caret.exe` to keep settings beside the program.
+
+To build the setup programs and portable archives into `artifacts`:
+
+    ./package.ps1 -Architecture x64,arm64
+
+## Publishing a release
+
+`.github/workflows/build.yml` builds and tests every push to `main` and every pull request, and keeps the packages with the run for a week.
+
+It publishes a release when `Version` in `Directory.Build.props` has none yet. So to publish, raise that number and push to `main`. Any other push only builds and tests.
+
+`UpdateFeed` in the same file is where **Update Caret** looks for new versions. A copy published elsewhere needs its own address there, or none.
+
+## Coming from Notepad++
+
+**Settings > Preferences > General > Import from Notepad++** takes over your preferences, shortcuts, macros, user defined languages and themes. Notepad++'s own files are only read.
+
+## What is where
+
+| Folder | Content |
+| --- | --- |
+| `src/Caret` | The app: windows, panels, dialogs, editor control |
+| `src/Caret.Core` | Everything without a window: text operations, search, encodings, languages, settings |
+| `src/Caret.PluginApi` | The interface plugins are built on |
+| `src/Caret.Plugins` | Included plugins: Export, MIME Tools, Converter |
+| `src/Caret.Setup` | The setup program: unpacks Caret and starts its setup window |
+| `tests/Caret.Core.Tests` | Unit tests, including Notepad++'s own fixtures |
+| `tests/Caret.UiTests` | Tests that drive the real window |
+| `art/icons` | Five app icons as SVG, with rendered PNG and ICO |
+| `tools` | Data importer and icon renderer |
+
+## Tests
+
+    dotnet test tests/Caret.Core.Tests
+    pwsh tests/Caret.UiTests/run.ps1
+    pwsh tests/Caret.UiTests/extras.ps1
+
+`run.ps1` opens Caret, types into it and runs every menu command once. It takes several minutes; leave the keyboard alone. `extras.ps1` covers what closed windows leave behind, memory use, files up to 1.1 GB, the notification icon, file types, settings import and the print dialog. Both use their own settings folder.
+
+## App icon
+
+Set `CaretIcon` in `src/Caret/Caret.csproj` to `braces`, `carrot`, `keycap`, `page` or `ribbon`. After changing an SVG, run `dotnet run` in `tools/IconRenderer`.
+
+## Differences from Notepad++
+
+- **Plugins.** Notepad++ plugins are native DLLs that talk to its Win32 windows, so they can't load here. Caret has its own .NET plugin interface. Export, MIME Tools and Converter are rewritten and included. Plugins Admin manages installed plugins; there is no online catalogue.
+- **Languages.** Menus, dialogs and panels use Notepad++'s translations. Wording that only Caret has, and status messages, stay in English.
+- **File associations.** Windows doesn't let programs make themselves the default. Caret adds itself to "Open with", and you choose it in Windows Settings.
+- **Updates.** **Update Caret** looks at the releases on GitHub and opens the download page; it doesn't install by itself. Checking at start-up is off unless you turn it on under Preferences > MISC.
+- **Preferences.** Not carried over: dark mode tones, toolbar icon sets and colours, tab accent colours, the dialog font and the text rendering mode.
+- **Document peeker.** The previews of a tab and of the document map show plain text.
+- **Large files.** Files over 2 GB can't be opened. In a document over 1 GB you can edit, save and find plain text, but not use regular expressions, Count, Mark or Replace All.
+- **Engine.** The editor control, WinUIEdit, is a prerelease (0.0.5). It runs Scintilla 5.6.3, which is native code.
+
+## Licence
+
+GPL-3.0-or-later, because Caret includes data files from Notepad++. See `LICENSE` and `NOTICE.md`.
