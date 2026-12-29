@@ -51,6 +51,8 @@ public sealed partial class Suite
             case CommandId.PreviousHint or CommandId.NextHint: M.SetLanguage(M.Doc, App.Languages.ByName("perl")!); E.GoTo(E.Length); E.ReplaceSel("\nabs("); await First(CommandId.ParameterHint); break;
             case CommandId.EolUnix: await First(CommandId.EolWindows); break;
             case CommandId.DropLastMatch or CommandId.SkipMatch: await First(CommandId.AddMatch, CommandId.AddMatch, CommandId.AddMatch); break;
+            case CommandId.FocusOtherView: await Idle(1000); break;   // the focus that the set-up asked for arrives late and would win
+            case CommandId.ParentFolderWorkspace: M.Dock.Hide(M.Workspace); break;
             case 42103: await First(42102); break;
             case CommandId.ResultsPanel or CommandId.NextResult or CommandId.PreviousResult: M.FindAll(new() { Find = "alpha" }, [M.Doc], false); if (id == CommandId.ResultsPanel) M.Dock.Hide(M.Results); break;
             case CommandId.GoToBrace or CommandId.SelectInBraces: At("(alpha, 1)"); break;
@@ -59,7 +61,7 @@ public sealed partial class Suite
             case CommandId.TabNoColor: await First(CommandId.TabColor1); break;
             case CommandId.UnfoldAll: await First(CommandId.FoldAll); break; case CommandId.UnfoldHere: await First(CommandId.FoldHere); break;
             case >= CommandId.UnfoldLevel1 and <= CommandId.UnfoldLevel1 + 7: await First(id - CommandId.UnfoldLevel1 + CommandId.FoldLevel1); break;
-            case CommandId.LeftToRight: await First(CommandId.RightToLeft); break; case CommandId.ReadUtf8 or CommandId.ToUtf8: await First(CommandId.ReadAnsi); break;
+            case CommandId.LeftToRight: await First(CommandId.RightToLeft); break; case CommandId.ReadUtf8 or CommandId.ToUtf8: M.Doc.Dirty = M.Doc.ForceDirty = false; await First(CommandId.ReadAnsi); break;
             case CommandId.LanguageCpp: await First(CommandId.LanguagePlain); break; case CommandId.SortTabsDate: await First(CommandId.SortTabsDateDown); break;
             case CommandId.StopRecording: await First(CommandId.StartRecording); break;
             case CommandId.PlayMacro or CommandId.SaveMacro or CommandId.RepeatMacro: await First(CommandId.StartRecording, CommandId.DuplicateLine, CommandId.StopRecording); break;
