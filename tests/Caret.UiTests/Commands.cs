@@ -92,7 +92,7 @@ public sealed partial class Suite
             {
                 if (Environment.GetEnvironmentVariable("CARET_UIONLY") is { Length: > 0 } only && !only.Split(',').Any(r => r.Split('-') is var x && id >= int.Parse(x[0]) && id <= int.Parse(x[^1]))) { ran++; continue; }
                 if (Elsewhere.Contains(id)) { report.Add($"elsewhere\t{id}\t{path}"); continue; }
-                File.AppendAllText(Path.Combine(_dir, "progress.txt"), $"  {id} {path}  [{Mem()}]\n"); long log = File.Exists(logFile) ? new FileInfo(logFile).Length : 0; string? effect = null; bool enabled = false, stuck = false;
+                File.AppendAllText(Path.Combine(_dir, "progress.txt"), $"{DateTime.Now:HH:mm:ss}   {id} {path}  [{Mem()}]\n"); long log = File.Exists(logFile) ? new FileInfo(logFile).Length : 0; string? effect = null; bool enabled = false, stuck = false;
                 for (int sc = 0; sc < 4 && effect == null && !stuck; sc++)
                 {
                     await Fresh(sc); await Prepare(id); if (!M.IsEnabled(id)) continue; enabled = true; var before = State(); var opened = await Drive(id); if (opened == null) { stuck = true; break; }
@@ -100,7 +100,7 @@ public sealed partial class Suite
                     if (M.CheckStates() != "" && (after.Contains("\nticks ") && M.CheckStates().Split(',').Contains(id.ToString())) && !before.Split("\nticks ")[1].Split('\n')[0].Split(',').Contains(id.ToString())) await Drive(id);   // switch a toggle back off
                 }
                 if (id == IDM_MACRO_STARTRECORDINGMACRO) await M.ExecuteAsync(IDM_MACRO_STOPRECORDINGMACRO); ran++; bool failed = File.Exists(logFile) && new FileInfo(logFile).Length > log;
-                var verdict = stuck ? "STUCK" : failed ? "ERROR" : !enabled ? "DISABLED" : effect == null ? "NOTHING" : "ok"; if (verdict == "ok") _ok++; else { _bad++; _log.AppendLine($"{verdict} {id} {path}"); } report.Add($"{verdict}\t{id}\t{path}\t{effect}");
+                var verdict = stuck ? "STUCK" : failed ? "ERROR" : !enabled ? "DISABLED" : effect == null ? "NOTHING" : "ok"; if (verdict == "ok") _ok++; else { _bad++; _log.AppendLine($"{verdict} {id} {path}"); } report.Add($"{verdict}\t{id}\t{path}\t{effect}"); SoFar();
             }
         }
         finally { File.WriteAllLines(Path.Combine(_dir, "commands.txt"), report); Outside.Log = null; Outside.Pick = null; Outside.Clipboard = null; App.Settings.MuteSounds = mute; }

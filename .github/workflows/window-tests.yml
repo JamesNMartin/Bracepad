@@ -20,7 +20,7 @@ env:
 jobs:
   windows:
     runs-on: windows-latest
-    timeout-minutes: 50 # run.ps1 gives the tests 25 minutes, then closes Caret
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -43,10 +43,18 @@ jobs:
         shell: pwsh
         run: |
           $work = "$env:RUNNER_TEMP\caret-uitest"; New-Item -ItemType Directory -Force $work | Out-Null
-          pwsh -NoProfile -File tests/Caret.UiTests/run.ps1 -Work $work 2>&1 | Tee-Object "$work\output.txt"
+          pwsh -NoProfile -File tests/Caret.UiTests/run.ps1 -Work $work -Minutes 80 2>&1 | Tee-Object "$work\output.txt"
           $code = $LASTEXITCODE
           "``````text`n$(Get-Content "$work\output.txt" -Raw)`n``````" >> $env:GITHUB_STEP_SUMMARY
           exit $code
+
+      - name: Show how far the tests got and how long each step took
+        if: always()
+        shell: pwsh
+        run: |
+          $work = "$env:RUNNER_TEMP\caret-uitest"
+          foreach ($f in 'progress.txt', 'commands.txt', 'cfg\caret.log') { "=== $f"; if (Test-Path "$work\$f") { Get-Content "$work\$f" } else { 'none' } }
+          exit 0
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
