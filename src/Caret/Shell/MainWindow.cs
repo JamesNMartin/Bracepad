@@ -43,7 +43,7 @@ public sealed partial class MainWindow : CaretWindow
             if (Views.All(v => v.Docs.Count == 0)) NewDoc(); else if (S.OpenNewOnStartup && a.Files.Count == 0) NewDoc();
             StartTimers(); _ = Program.ListenAsync(c => DispatcherQueue.TryEnqueue(() => _ = App.Run(async () => { Show(); await OpenArgsAsync(c); }))); Active.FocusEditor(); UpdateAll(); NotifyPlugins(p => p.Ready());
             if (a.SystemTray) MinimizeToTray(); if (a.AlwaysOnTop) Execute(IDM_VIEW_ALWAYSONTOP); if (S.LoadError != null) await InfoAsync("Settings", S.LoadError); if (App.KeysError != null) await InfoAsync("Shortcuts", App.KeysError);
-            if (a.Help) await InfoAsync("Command line arguments", CommandLine.HelpText); if (a.LoadingTime) await InfoAsync("Loading time", $"{Program.Clock.Elapsed.TotalSeconds:0.00} seconds"); if (a.QuickPrint) { await PrintAsync(false); await ExitAsync(); return; } GhostType(a); if (S.AutoUpdateCheck && Feed != "") _ = App.Run(() => CheckUpdateAsync(true));
+            if (a.Help) await InfoAsync("Command line arguments", CommandLine.HelpText); if (a.LoadingTime) await InfoAsync("Loading time", $"{Program.Clock.Elapsed.TotalSeconds:0.00} seconds"); if (a.QuickPrint) { await PrintAsync(false); await ExitAsync(); return; } GhostType(a); _ = Task.Run(DeleteOldUpdates); if (S.AutoUpdateCheck && Feed != "") _ = App.Run(() => CheckUpdateAsync(true));
         });
     }
     /// <summary>Gives every editor one layout pass while visible. The control only gets its scroll bars then, and scrolling it without them crashes the process (ChangeScrollPos in the control doesn't check).</summary>

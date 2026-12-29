@@ -51,6 +51,9 @@ public sealed class Installation
         }
     }
 
+    /// <summary>Whether this folder holds the installed version, and not a portable or a built copy.</summary>
+    public bool IsAt(string folder) => Current is { } o && Same(o.Folder, folder);
+
     /// <summary>Copies the app and registers it. Installing over an earlier version updates it.</summary>
     public void Install(string source, InstallOptions options, string version, IProgress<double>? progress = null)
     {

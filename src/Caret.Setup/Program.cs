@@ -14,9 +14,21 @@ try
     start.ArgumentList.Add("--setup");
     foreach (var argument in args)
         start.ArgumentList.Add(argument);
-    using var setup = Process.Start(start)!;
-    setup.WaitForExit();
-    return setup.ExitCode;
+    if (!updating)
+    {
+        using var setup = Process.Start(start)!;
+        setup.WaitForExit();
+        return setup.ExitCode;
+    }
+    caret?.WaitForExit(60000);   // if it still runs then, the installation refuses and says why
+    start.RedirectStandardError = true;
+    using var update = Process.Start(start)!;
+    var problem = update.StandardError.ReadToEnd();
+    update.WaitForExit();
+    if (update.ExitCode != 0)
+        OfferPage(problem.Trim());
+    Reopen();
+    return update.ExitCode;
 }
 catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or Win32Exception)
 {
@@ -38,6 +50,53 @@ finally
         {
             Thread.Sleep(300);
         }
+    }
+}
+
+string? Value(string name) => Array.IndexOf(args, name) is >= 0 and var at && at + 1 < args.Length ? args[at + 1] : null;
+
+static Process? Find(int id)
+{
+    try
+    {
+        var process = Process.GetProcessById(id);
+        _ = process.SafeHandle;
+        return process;
+    }
+    catch (Exception ex) when (ex is ArgumentException or InvalidOperationException or Win32Exception)
+    {
+        return null;   // it has ended already
+    }
+}
+
+void OfferPage(string problem)
+{
+    var page = Value("--page");
+    var known = Uri.TryCreate(page, UriKind.Absolute, out var address) && address.Scheme == "https";
+    var answer = MessageBox(0, $"Caret could not be updated.\n\n{problem}{(known ? "\n\nOpen the download page?" : "")}", "Caret Setup", known ? 0x10014u : 0x10010u);
+    if (known && answer == 6)
+        TryStart(new ProcessStartInfo(address!.AbsoluteUri) { UseShellExecute = true });
+}
+
+void Reopen()
+{
+    if (Value("--folder") is not { } target)
+        return;
+    var start = new ProcessStartInfo(Path.Combine(target, "Caret.exe")) { WorkingDirectory = target };
+    foreach (var argument in args.Where(a => a.StartsWith("-settingsDir=", StringComparison.Ordinal)))
+        start.ArgumentList.Add(argument);
+    TryStart(start);
+}
+
+static void TryStart(ProcessStartInfo start)
+{
+    try
+    {
+        Process.Start(start)?.Dispose();
+    }
+    catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or IOException)
+    {
+        _ = MessageBox(0, ex.Message, "Caret Setup", 0x10);
     }
 }
 

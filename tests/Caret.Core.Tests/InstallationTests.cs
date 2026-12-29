@@ -29,7 +29,7 @@ public sealed class InstallationTests : IDisposable
 
     [Fact] public void Installs_updates_and_removes_only_its_own_things()
     {
-        _inst.Install(Source, All, "1.0.0"); Assert.Equal(All, _inst.Current); Assert.True(File.Exists(Path.Combine(Target, "Data", "langs.xml"))); Assert.True(File.Exists(Lnk("start")) && File.Exists(Lnk("desktop")));
+        Assert.False(_inst.IsAt(Target)); _inst.Install(Source, All, "1.0.0"); Assert.Equal(All, _inst.Current); Assert.True(_inst.IsAt(Target + @"\")); Assert.False(_inst.IsAt(Source)); Assert.True(File.Exists(Path.Combine(Target, "Data", "langs.xml"))); Assert.True(File.Exists(Lnk("start")) && File.Exists(Lnk("desktop")));
         Assert.False(Directory.Exists(Path.Combine(Target, "Settings")) || File.Exists(Path.Combine(Target, "doLocalConf.xml")));   // an installed copy is never portable
         Assert.Equal($"\"{Exe}\" \"%1\"", Value(@"Software\Classes\*\shell\Bracepad\command")); Assert.Equal($"\"{Exe}\" --uninstall", Value(@"Software\Microsoft\Windows\CurrentVersion\Uninstall\Bracepad", "UninstallString")); OfferTypes(Exe);
 
