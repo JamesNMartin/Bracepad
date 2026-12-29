@@ -4,6 +4,7 @@ namespace Caret.Core;
 
 public sealed record FunctionNode(string Name, int Position, bool IsClass) { public List<FunctionNode> Children { get; } = []; }
 
+// The search through zones, classes and functions follows functionParser.cpp of Notepad++, Copyright (C) Don HO, GPL-3.0-or-later. Rewritten in C# and changed in December 2026.
 /// <summary>Function list parser driven by Notepad++'s functionList/*.xml rule files.</summary>
 public sealed class FunctionListParser
 {

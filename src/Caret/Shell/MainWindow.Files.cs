@@ -15,7 +15,7 @@ public sealed partial class MainWindow
         bool Named() => !Doc.IsUntitled; bool Saveable() => !App.Args.FullReadOnlySavingForbidden;
         On(IDM_FILE_NEW, () => { NewDoc(); }); On(IDM_FILE_OPEN, OpenDialogAsync); On(IDM_FILE_OPEN_FOLDER, () => Shell("explorer.exe", $"/select,\"{Doc.Path}\""), null, Named); On(IDM_FILE_OPEN_CMD, () => ShellIn("cmd.exe", Doc.Directory!), null, Named); On(IDM_FILE_OPEN_POWERSHELL, () => ShellIn("powershell.exe", Doc.Directory!), null, Named);
         On(IDM_FILE_CONTAININGFOLDERASWORKSPACE, () => Workspace.Add(Doc.Directory!), null, Named); On(IDM_FILE_OPENFOLDERASWORKSPACE, async () => { if (await PickFolderAsync() is { } f) Workspace.Add(f); }); On(IDM_FILE_OPEN_DEFAULT_VIEWER, () => Outside.Start(new ProcessStartInfo(Doc.Path) { UseShellExecute = true }), null, Named);
-        On(IDM_FILE_RELOAD, async () => { if (Doc.Dirty && !await ConfirmAsync("Reload", "Reload the file from disk and lose the changes made in Caret?", "Reload")) return; await ReloadAsync(Doc); }, null, Named);
+        On(IDM_FILE_RELOAD, async () => { if (Doc.Dirty && !await ConfirmAsync("Reload", "Reload the file from disk and lose the changes made in Bracepad?", "Reload")) return; await ReloadAsync(Doc); }, null, Named);
         On(IDM_FILE_SAVE, async () => { await SaveAsync(Doc); }, null, () => Saveable() && (Doc.Dirty || Doc.IsUntitled)); On(IDM_FILE_SAVEAS, async () => { await SaveAsAsync(Doc); }, null, Saveable); On(IDM_FILE_SAVECOPYAS, () => SaveCopyAsync(Doc), null, Saveable);
         On(IDM_FILE_SAVEALL, async () => { var l = AllDocs.Where(d => d.Dirty).ToList(); if (S.ConfirmSaveAll && l.Count > 1 && !await ConfirmAsync("Save All", $"Save {l.Count} modified documents?", "Save all")) return; foreach (var d in l) if (!await SaveAsync(d)) break; }, null, () => Saveable() && AllDocs.Any(d => d.Dirty));
         On(IDM_FILE_RENAME, () => RenameAsync(Doc)); On(IDM_FILE_CLOSE, async () => { await CloseAsync(Doc, Active); }); On(IDM_FILE_CLOSEALL, () => CloseManyAsync(AllDocs));
@@ -135,7 +135,7 @@ public sealed partial class MainWindow
     public async Task<bool> SaveAsync(DocBuffer d) => d.IsUntitled ? await SaveAsAsync(d) : await WriteAsync(d, d.Path);
     async Task<bool> SaveAsAsync(DocBuffer d)
     {
-        if (await PickSaveAsync(d.IsUntitled ? d.UntitledName : d.Path, d) is not { } p) return false; if (Find(p) is { } o && o != d) { await InfoAsync("Save As", "That file is already open in Caret."); return false; }
+        if (await PickSaveAsync(d.IsUntitled ? d.UntitledName : d.Path, d) is not { } p) return false; if (Find(p) is { } o && o != d) { await InfoAsync("Save As", "That file is already open in Bracepad."); return false; }
         if (!await WriteAsync(d, p, true)) return false; return true;
     }
     async Task SaveCopyAsync(DocBuffer d) { if (await PickSaveAsync(d.IsUntitled ? d.UntitledName : System.IO.Path.GetFileNameWithoutExtension(d.Path) + " - Copy" + System.IO.Path.GetExtension(d.Path), d) is not { } p) return; try { await File.WriteAllBytesAsync(p, With(d, e => Encodings.Encode(e.Bytes, d.Encoding))); Flash($"Copy saved as {p}"); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { await InfoAsync("Save a Copy As", e.Message); } }
@@ -313,7 +313,7 @@ public sealed partial class MainWindow
                 }
                 if (d.Missing) { d.Missing = false; StateChanged(d); } if (f.IsReadOnly != d.FileReadOnly) { d.FileReadOnly = f.IsReadOnly; With(d, e => e.ReadOnly = d.ReadOnly); StateChanged(d); } if (f.LastWriteTimeUtc == d.DiskTime) continue;
                 if (S.SilentReload && !d.Dirty) { await ReloadAsync(d, null, S.ScrollToEndAfterReload); continue; } var seen = f.LastWriteTimeUtc; foreach (var v in Views) if (v.Docs.Contains(d)) { Activate(d, v); break; }
-                if (await ConfirmAsync("Reload", $"\"{d.Path}\"\n\nThis file has been changed by another program.{(d.Dirty ? " Reload it and lose the changes made in Caret?" : " Reload it?")}", "Reload")) await ReloadAsync(d, null, S.ScrollToEndAfterReload); else { d.DiskTime = seen; d.ForceDirty = true; StateChanged(d); }
+                if (await ConfirmAsync("Reload", $"\"{d.Path}\"\n\nThis file has been changed by another program.{(d.Dirty ? " Reload it and lose the changes made in Bracepad?" : " Reload it?")}", "Reload")) await ReloadAsync(d, null, S.ScrollToEndAfterReload); else { d.DiskTime = seen; d.ForceDirty = true; StateChanged(d); }
             }
         }
         finally { _checking = false; }

@@ -1,6 +1,6 @@
 namespace Caret.Core;
 
-/// <summary>Caret's wording mapped to Notepad++'s English wording where the two differ, so its translations can be used.</summary>
+/// <summary>Bracepad's wording mapped to Notepad++'s English wording where the two differ, so its translations can be used.</summary>
 public static class UiAliases
 {
     public static readonly Dictionary<string, string> Map = new()
@@ -138,7 +138,7 @@ public static class UiAliases
         ["Put the date before the time in the short and long formats"] = "Reverse default date time order (short & long formats)",
         ["Remember files that can't be reached"] = "Remember inaccessible files from past session",
         ["Remember the current session for the next launch"] = "Remember current session for next launch",
-        ["Restart Caret for this to take effect."] = "Please restart Notepad++ to take effect.",
+        ["Restart Bracepad for this to take effect."] = "Please restart Notepad++ to take effect.",
         ["Save and close"] = "Save & Close",
         ["Scroll beyond the last line"] = "Enable scrolling beyond last line",
         ["Scroll to the last line after an update"] = "Scroll to the last line after update",

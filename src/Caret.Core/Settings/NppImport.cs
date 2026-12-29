@@ -2,7 +2,7 @@ using System.Globalization;
 using System.Xml.Linq;
 namespace Caret.Core;
 
-/// <summary>Reads Notepad++'s config.xml into Caret's settings. Only values that are present and valid are taken over; the source file is never written.</summary>
+/// <summary>Reads Notepad++'s config.xml into Bracepad's settings. Only values that are present and valid are taken over; the source file is never written.</summary>
 public static class NppImport
 {
     /// <summary>Notepad++'s LangType order, used by NewDocDefaultSettings/lang.</summary>
@@ -84,7 +84,7 @@ public static class NppImport
     }
     static int? Num(XElement e, string a) => int.TryParse((string?)e.Attribute(a), out int v) ? v : null;
 
-    /// <summary>Copies the files Caret reads in the same format. A file that is already there is kept as ".before-import".</summary>
+    /// <summary>Copies the files Bracepad reads in the same format. A file that is already there is kept as ".before-import".</summary>
     public static List<string> CopyFiles(string from, string to)
     {
         var done = new List<string>(); void Copy(string a, string b) { if (!File.Exists(a)) return; Directory.CreateDirectory(Path.GetDirectoryName(b)!); if (File.Exists(b)) File.Copy(b, b + ".before-import", true); File.Copy(a, b, true); done.Add(Path.GetFileName(b)); }

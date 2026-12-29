@@ -5,9 +5,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Pushing a new number here to main publishes a release with it. -->
     <Version>1.0.0</Version>
-    <!-- Where "Update Caret" looks, in the form of GitHub's "releases/latest". Empty for none. -->
+    <!-- Where "Update Bracepad" looks, in the form of GitHub's "releases/latest". Empty for none. -->
     <UpdateFeed>https://api.github.com/repos/JamesNMartin/Caret/releases/latest</UpdateFeed>
-    <Product>Caret</Product>
-    <Copyright>Caret contributors. GPL-3.0-or-later.</Copyright>
+    <Product>Bracepad</Product>
+    <Copyright>Bracepad contributors. GPL-3.0-or-later.</Copyright>
   </PropertyGroup>
 </Project>

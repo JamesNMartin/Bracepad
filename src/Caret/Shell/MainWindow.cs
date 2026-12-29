@@ -18,7 +18,7 @@ public sealed partial class MainWindow : CaretWindow
     readonly Dictionary<int, Func<Task>> _cmd = []; readonly Dictionary<int, Func<bool>> _check = [], _enabled = []; readonly List<(int id, MenuFlyoutItem item)> _items = []; readonly Dictionary<int, List<Button>> _toolButtons = []; readonly Dictionary<KeyCombo, int> _keys = []; readonly Dictionary<int, Action> _dynamic = [];
     public IReadOnlyDictionary<int, Func<Task>> Commands => _cmd;
 
-    public MainWindow() : base("Caret", S.WindowWidth, S.WindowHeight)
+    public MainWindow() : base("Bracepad", S.WindowWidth, S.WindowHeight)
     {
         Views = [new(this, 0), new(this, 1)]; Active = Views[0]; BuildSplit(); Dock = new(_split); _toolHost = new ScrollViewer { Content = _tools, HorizontalScrollMode = ScrollMode.Auto, HorizontalScrollBarVisibility = ScrollBarVisibility.Hidden, VerticalScrollMode = ScrollMode.Disabled, VerticalScrollBarVisibility = ScrollBarVisibility.Disabled };
         foreach (var h in new[] { GridLength.Auto, GridLength.Auto, new(1, GridUnitType.Star), GridLength.Auto, GridLength.Auto }) _layout.RowDefinitions.Add(new() { Height = h });
@@ -111,7 +111,7 @@ public sealed partial class MainWindow : CaretWindow
     // ---- menu --------------------------------------------------------------------------------------
     sealed record MenuNode(string? Text, string? Key, int Id, string? Name, bool Sep, List<MenuNode>? Items); sealed record MenuRoot(List<MenuNode> Menu, List<MenuNode> FlatLanguages);
     static MenuRoot? _def; static MenuRoot Def => _def ??= JsonSerializer.Deserialize<MenuRoot>(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "menu.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
-    static (string text, string? key) Label(string t) { t = t.Replace("Notepad++", "Caret"); var sb = new StringBuilder(); string? k = null; for (int i = 0; i < t.Length; i++) { if (t[i] == '&' && i + 1 < t.Length) { if (t[i + 1] == '&') { sb.Append('&'); i++; } else k ??= char.ToUpperInvariant(t[i + 1]).ToString(); } else sb.Append(t[i]); } return (sb.ToString().Split('\t')[0], k); }
+    static (string text, string? key) Label(string t) { t = t.Replace("Notepad++", "Bracepad"); var sb = new StringBuilder(); string? k = null; for (int i = 0; i < t.Length; i++) { if (t[i] == '&' && i + 1 < t.Length) { if (t[i + 1] == '&') { sb.Append('&'); i++; } else k ??= char.ToUpperInvariant(t[i + 1]).ToString(); } else sb.Append(t[i]); } return (sb.ToString().Split('\t')[0], k); }
     public static string CommandText(int id) { MenuNode? F(IEnumerable<MenuNode> l) { foreach (var n in l) { if (n.Id == id) return n; if (n.Items != null && F(n.Items) is { } x) return x; } return null; } return Label(App.Loc.Command(id, F(Def.Menu)?.Text ?? F(Def.FlatLanguages)?.Text ?? Cmd.ByName.FirstOrDefault(k => k.Value == id).Key ?? id.ToString())).text; }
     public static IEnumerable<(string Path, int Id)> AllMenuCommands() { IEnumerable<(string, int)> F(IEnumerable<MenuNode> l, string p) { foreach (var n in l) if (n.Items != null) { foreach (var x in F(n.Items, p + Label(App.Loc.Menu(n.Key, n.Text!)).text + " › ")) yield return x; } else if (n.Id != 0) yield return (p + Label(App.Loc.Command(n.Id, n.Text!)).text, n.Id); } return F(Def.Menu, ""); }
     string KeyText(int id) => App.Keys.Menu.TryGetValue(id, out var k) && k.Keys.Count > 0 ? k.Keys[0].ToString() : _dynamicKeys.FirstOrDefault(d => d.id == id) is { id: not 0 } dk ? dk.key.ToString() : "";
@@ -218,7 +218,7 @@ public sealed partial class MainWindow : CaretWindow
     }
     public void UpdateTitle()
     {
-        if (Active.Current is not { } d) return; var n = (d.Dirty ? "*" : "") + (S.ShowOnlyFileNameInTitle ? d.Name : d.FullName) + (d.ReadOnly ? " [Read Only]" : "") + " - Caret" + (IsAdmin ? " [Administrator]" : "") + (App.Args.TitleAdd is { } t ? " - " + t : ""); if (Title != n) { Title = n; Bar.Title = n; }
+        if (Active.Current is not { } d) return; var n = (d.Dirty ? "*" : "") + (S.ShowOnlyFileNameInTitle ? d.Name : d.FullName) + (d.ReadOnly ? " [Read Only]" : "") + " - Bracepad" + (IsAdmin ? " [Administrator]" : "") + (App.Args.TitleAdd is { } t ? " - " + t : ""); if (Title != n) { Title = n; Bar.Title = n; }
     }
     static readonly bool IsAdmin = new System.Security.Principal.WindowsPrincipal(System.Security.Principal.WindowsIdentity.GetCurrent()).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
     public void UpdateAll() { UpdateTitle(); UpdateStatus(); UpdateMenuState(); foreach (var v in Views) v.Tabs.Refresh(); }

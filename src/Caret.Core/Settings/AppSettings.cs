@@ -65,7 +65,7 @@ public sealed class AppSettings
     public List<string> ToolbarHidden { get; set; } = []; public List<string> RunHistory { get; set; } = []; public List<string> DisabledPlugins { get; set; } = [];
 
     static readonly JsonSerializerOptions Opt = new() { WriteIndented = true, NumberHandling = JsonNumberHandling.AllowNamedFloatingPointLiterals };
-    [JsonIgnore] public string? LoadError { get; private set; }
+    [JsonIgnore] public string? LoadError { get; set; }
     public static AppSettings Load(string path)
     {
         if (!File.Exists(path)) return new();

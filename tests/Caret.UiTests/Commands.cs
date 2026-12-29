@@ -85,7 +85,7 @@ public sealed partial class Suite
         var dir = Path.Combine(_dir, "commands"); var session = Path.Combine(_dir, "sample-session.xml"); File.WriteAllText(session, $"<NotepadPlus><Session activeView=\"0\"><mainView activeIndex=\"0\"><File filename=\"{Path.Combine(dir, "left.txt")}\" lang=\"None\" /></mainView><subView activeIndex=\"0\" /></Session></NotepadPlus>");
         var theme = Path.Combine(AppPaths.Data, "themes", "Zenburn.xml"); int saved = 0; Outside.Log = _outside.Add; Outside.Clipboard = []; bool mute = App.Settings.MuteSounds; App.Settings.MuteSounds = true;
         Outside.Pick = (kind, types) => { _outside.Add("pick " + kind); return kind == "folder" ? [dir] : kind == "save" ? [Path.Combine(dir, $"saved{++saved}.txt")] : types.Any(x => x.Contains("dll")) ? [] : types is [".xml", "*"] ? [session] : types.Any(x => x.Contains("xml")) ? [File.Exists(theme) ? theme : session] : [Path.Combine(dir, "last.txt")]; };
-        var report = new List<string>(); int ran = 0; var logFile = Path.Combine(AppPaths.Config, "caret.log");
+        var report = new List<string>(); int ran = 0; var logFile = Path.Combine(AppPaths.Config, "bracepad.log");
         try
         {
             foreach (var (path, id) in MainWindow.AllMenuCommands().DistinctBy(c => c.Id))

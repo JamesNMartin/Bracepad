@@ -3,18 +3,14 @@ using System.Diagnostics;
 using System.IO.Compression;
 using System.Runtime.InteropServices;
 
-// Unpacks Caret into a temporary folder, lets it install itself from there, and cleans up.
-// Update Caret adds "--update <process id> --page <address>" to --silent and --folder: setup then waits for that Caret
-// to end, tells the user when something fails, and opens Caret again.
-var caret = Value("--update") is { } id && int.TryParse(id, out var number) ? Find(number) : null;   // first, before the number can go to another process
-var updating = Value("--update") != null;
-var folder = Directory.CreateTempSubdirectory("Caret-Setup-").FullName;
+// Unpacks Bracepad into a temporary folder, lets it install itself from there, and cleans up.
+var folder = Directory.CreateTempSubdirectory("Bracepad-Setup-").FullName;
 try
 {
     using (var payload = typeof(Program).Assembly.GetManifestResourceStream("program.zip") ?? throw new InvalidDataException("This setup program was built without its content. Use package.ps1."))
     using (var archive = new ZipArchive(payload))
         archive.ExtractToDirectory(folder);
-    var start = new ProcessStartInfo(Path.Combine(folder, "Caret.exe")) { WorkingDirectory = Environment.CurrentDirectory };
+    var start = new ProcessStartInfo(Path.Combine(folder, "Bracepad.exe")) { WorkingDirectory = Environment.CurrentDirectory };
     start.ArgumentList.Add("--setup");
     foreach (var argument in args)
         start.ArgumentList.Add(argument);
@@ -37,14 +33,8 @@ try
 catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or Win32Exception)
 {
     // Nothing of WinUI is available before the app is unpacked.
-    if (updating)
-    {
-        caret?.WaitForExit(60000);
-        OfferPage(ex.Message);
-        Reopen();
-    }
-    else if (!args.Contains("--silent"))
-        _ = MessageBox(0, ex.Message, "Caret Setup", 0x10);
+    if (!args.Contains("--silent"))
+        _ = MessageBox(0, ex.Message, "Bracepad Setup", 0x10);
     return 1;
 }
 finally

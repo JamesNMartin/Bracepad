@@ -4,7 +4,7 @@
     <TargetFramework>net11.0-windows10.0.26100.0</TargetFramework>
     <TargetPlatformMinVersion>10.0.19041.0</TargetPlatformMinVersion>
     <RootNamespace>Caret</RootNamespace>
-    <AssemblyName>Caret</AssemblyName>
+    <AssemblyName>Bracepad</AssemblyName>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64;ARM64</Platforms>
     <PlatformTarget Condition="'$(Platform)'=='AnyCPU' or '$(Platform)'==''">x64</PlatformTarget>
@@ -14,7 +14,7 @@
     <UseWinUI>true</UseWinUI>
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
-    <!-- Without this, dotnet publish leaves out Caret.pri, the compiled XAML and the resource index. -->
+    <!-- Without this, dotnet publish leaves out Bracepad.pri, the compiled XAML and the resource index. -->
     <EnableMsixTooling>true</EnableMsixTooling>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <!-- Which drawing in art/icons is the app's icon: braces, carrot, keycap, page or ribbon. -->
@@ -22,7 +22,7 @@
     <ApplicationIcon>..\..\art\icons\$(CaretIcon).ico</ApplicationIcon>
     <!-- One output folder, whether Visual Studio (x64) or "dotnet build" (AnyCPU) builds it. -->
     <OutputPath>bin\$(Configuration)\</OutputPath>
-    <!-- CA1416: Windows only by design. CsWinRT1032 matters only for trimmed or AOT builds, which Caret isn't. -->
+    <!-- CA1416: Windows only by design. CsWinRT1032 matters only for trimmed or AOT builds, which Bracepad isn't. -->
     <NoWarn>$(NoWarn);CA1416;CsWinRT1032</NoWarn>
     <DefineConstants>$(DefineConstants);DISABLE_XAML_GENERATED_MAIN</DefineConstants>
   </PropertyGroup>
