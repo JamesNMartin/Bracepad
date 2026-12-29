@@ -23,7 +23,7 @@ public partial class App : Application
     }
     public static string? KeysError; public static void LoadKeys()
     {
-        Keys = new(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "shortcuts.default.json")));
+        Keys = new(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "keys.json")));
         if (File.Exists(AppPaths.Shortcuts)) try { Keys.Load(AppPaths.Shortcuts); } catch (Exception e) when (e is System.Xml.XmlException or FormatException or IOException) { KeysError = $"shortcuts.xml could not be read, so the default shortcuts are in use. {e.Message}"; Log(KeysError); }
     }
     public static bool SaveKeys()
