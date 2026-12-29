@@ -6,6 +6,12 @@ public readonly record struct KeyCombo(bool Ctrl, bool Alt, bool Shift, int Key)
 {
     public bool IsEmpty => Key == 0;
     public override string ToString() => Key == 0 ? "" : (Ctrl ? "Ctrl+" : "") + (Alt ? "Alt+" : "") + (Shift ? "Shift+" : "") + KeyNames.Name(Key);
+    /// <summary>Reads what ToString writes, such as "Ctrl+Shift+Page up".</summary>
+    public static KeyCombo Parse(string s)
+    {
+        bool Take(string p) { if (!s.StartsWith(p, StringComparison.Ordinal)) return false; s = s[p.Length..]; return true; }
+        bool c = Take("Ctrl+"), a = Take("Alt+"), h = Take("Shift+"); return new(c, a, h, KeyNames.All.FirstOrDefault(k => k.Value == s) is { Key: > 0 } k ? k.Key : throw new FormatException($"Unknown key: {s}"));
+    }
 }
 public static class KeyNames
 {
@@ -32,24 +38,20 @@ public sealed class PluginShortcut { public string Module = ""; public int Inter
 /// <summary>Key map plus macros and run commands; persists as Notepad++ shortcuts.xml.</summary>
 public sealed class ShortcutMap
 {
-    public sealed class MenuKey { public int Id; public string? Name; public List<KeyCombo> Keys = [], Defaults = []; }
+    public sealed class MenuKey { public int Id; public List<KeyCombo> Keys = [], Defaults = []; }
     public Dictionary<int, MenuKey> Menu { get; } = []; public List<SciBinding> Editor { get; } = []; public List<MacroDef> Macros { get; } = []; public List<RunCommand> Commands { get; } = []; public List<PluginShortcut> Plugins { get; } = [];
-    sealed record MenuRow(int Key, int Id, bool Ctrl, bool Alt, bool Shift, string? Name); sealed record SciRow(string Name, int Msg, bool Ctrl, bool Alt, bool Shift, int Key, int Menu); sealed record Root(List<MenuRow> Menu, List<SciRow> Scintilla);
+    sealed record EditorRow(string Name, string Message, string[]? Keys, string? Command); sealed record Root(Dictionary<string, string[]> Commands, List<EditorRow> Editor);
 
+    /// <summary>Starts with the default keys, from keys.json.</summary>
     public ShortcutMap(string defaultsJson)
     {
         var r = JsonSerializer.Deserialize<Root>(defaultsJson, new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
-        foreach (var m in r.Menu)
+        foreach (var id in CommandId.ByName.Values) Menu[id] = new() { Id = id };
+        foreach (var (name, keys) in r.Commands) { var k = Menu[CommandId.ByName[name]]; k.Keys = [.. keys.Select(KeyCombo.Parse)]; k.Defaults = [.. k.Keys]; }
+        foreach (var e in r.Editor)
         {
-            if (m.Id == 0) continue;
-            if (!Menu.TryGetValue(m.Id, out var k)) Menu[m.Id] = k = new() { Id = m.Id, Name = m.Name };
-            if (m.Key != 0) { var c = new KeyCombo(m.Ctrl, m.Alt, m.Shift, m.Key); k.Keys.Add(c); k.Defaults.Add(c); }
-        }
-        foreach (var s in r.Scintilla)
-        {
-            var c = new KeyCombo(s.Ctrl, s.Alt, s.Shift, s.Key);
-            if (s.Name == "" && Editor.Count > 0) { if (s.Key != 0) { Editor[^1].Keys.Add(c); Editor[^1].Defaults.Add(c); } continue; }
-            Editor.Add(new() { Name = s.Name, Msg = s.Msg, MenuId = s.Menu, Keys = s.Key != 0 ? [c] : [], Defaults = s.Key != 0 ? [c] : [] });
+            List<KeyCombo> keys = [.. (e.Keys ?? []).Select(KeyCombo.Parse)];
+            Editor.Add(new() { Name = e.Name, Msg = (int)typeof(Sci).GetField(e.Message)!.GetRawConstantValue()!, MenuId = e.Command == null ? 0 : CommandId.ByName[e.Command], Keys = keys, Defaults = [.. keys] });
         }
     }
     static KeyCombo Combo(XElement e) => new((string?)e.Attribute("Ctrl") == "yes", (string?)e.Attribute("Alt") == "yes", (string?)e.Attribute("Shift") == "yes", (int?)e.Attribute("Key") ?? 0);
@@ -82,62 +84,34 @@ public sealed class ShortcutMap
     static string XmlSafe(string s) => string.Concat(s.Where(System.Xml.XmlConvert.IsXmlChar));
 }
 
-/// <summary>Menu translations from Notepad++'s nativeLang files.</summary>
+/// <summary>
+/// A translation of Bracepad's texts. Bracepad comes in English; a file such as localization/german.json in the settings
+/// folder adds a language: { "name": "Deutsch", "texts": { "Open…": "Öffnen…" } }. Texts it lacks stay in English.
+/// </summary>
 public sealed class Localization
 {
-    readonly Dictionary<int, string> _cmd = []; readonly Dictionary<string, string> _menu = new(StringComparer.OrdinalIgnoreCase);
-    public static readonly Localization English = new();
+    sealed record File_(string Name, Dictionary<string, string>? Texts);
     readonly Dictionary<string, string> _text = [];
-    static string Key(string s) => string.Join(' ', Plain(s).ToLowerInvariant().Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries)).TrimEnd(':', '.', '\u2026', ' ');
-    /// <summary>Drops "&" access keys and the "(F)" that Asian translations add for them.</summary>
-    public static string Plain(string s) => System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(s, @"\s*\(&\w\)", "").Replace("&&", "\u0001"), @"&(?=\S)", "").Replace('\u0001', '&').Trim();
-    /// <summary>Every text of a language file by its place in the file, which is the same in all languages.</summary>
-    static IEnumerable<(string Place, string Text)> Texts(XDocument d)
-    {
-        IEnumerable<(string, string)> F(XElement e, string at)
-        {
-            foreach (var a in e.Attributes()) if (a.Name.LocalName is "value" or "message" or "name" || a.Name.LocalName.StartsWith("title")) yield return ($"{at}@{a.Name}", a.Value);
-            foreach (var c in e.Elements()) foreach (var x in F(c, $"{at}/{c.Name}#{Id(c) ?? Nth(c)}")) yield return x;
-        }
-        static string? Id(XElement c) => new[] { "id", "CMID", "menuId", "subMenuId" }.Select(a => (string?)c.Attribute(a)).Where(v => v != null) is var ids && ids.Any() ? string.Concat(ids) : null;
-        // Entries of a drop-down list have no id. They match by position, and only if both languages have the same number of them.
-        static string Nth(XElement c) { int n = c.ElementsBeforeSelf(c.Name).Count(), all = n + 1 + c.ElementsAfterSelf(c.Name).Count(); return all == 1 ? "" : $"{n + 1} of {all}"; }
-        var root = d.Descendants("Native-Langue").FirstOrDefault(); if (root == null) yield break; foreach (var part in new[] { "Dialog", "MiscStrings", "MessageBox" }.SelectMany(n => root.Elements(n)).Concat(root.Elements().Where(e => e.Name.LocalName is not ("Dialog" or "MiscStrings" or "MessageBox")))) foreach (var x in F(part, part.Name.LocalName)) yield return x;
-    }
-    /// <summary>Pairs the English file with another language, so Bracepad's own dialogs can look texts up by their English wording.</summary>
-    public void Pair(string englishFile, string file)
-    {
-        var to = new Dictionary<string, string>(); foreach (var (p, t) in Texts(XDocument.Load(file))) to.TryAdd(p, t);
-        // A short text such as "Enable" occurs in several places, not always translated alike; take the commonest.
-        foreach (var g in Texts(XDocument.Load(englishFile)).Where(x => Key(x.Text) != "" && to.GetValueOrDefault(x.Place, "").Trim() != "").GroupBy(x => Key(x.Text), x => (English: x.Text, Other: Plain(to[x.Place]))))
-            if (g.GroupBy(x => x.Other).MaxBy(v => v.Count())!.First() is var best && best.Other != best.English) _text.TryAdd(g.Key, best.Other.Replace("Notepad++", "Bracepad"));
-    }
-    /// <summary>The translation of a text in Bracepad's windows, or the text itself.</summary>
-    public string Text(string english)
-    {
-        if (_text.Count == 0 || english.Length is 0 or > 400) return english; if (!_text.TryGetValue(Key(english), out var t) && !(UiAliases.Map.TryGetValue(english, out var a) && _text.TryGetValue(Key(a), out t))) return english;
-        t = t.Trim(':', ' '); return english.EndsWith('\u2026') && !t.EndsWith('\u2026') ? t.TrimEnd('.') + "\u2026" : english.EndsWith('.') || t.EndsWith("...") ? t : t.TrimEnd('.');
-    }
+    public static readonly Localization English = new();
+    /// <summary>Drops the "&" of access keys, and the "(&F)" that some languages add for them.</summary>
+    public static string Plain(string s) => System.Text.RegularExpressions.Regex.Replace(s, @"\s*\(&\w\)|&(&)|&(?=\S)", "$1").Trim();
+    static File_ Read(string file) => JsonSerializer.Deserialize<File_>(File.ReadAllText(file), new JsonSerializerOptions(JsonSerializerDefaults.Web) { ReadCommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true }) ?? throw new JsonException("The file is empty.");
     public static Localization Load(string file)
     {
-        var l = new Localization();
-        foreach (var i in XDocument.Load(file).Descendants("Menu").Descendants("Item"))
-        {
-            if ((string?)i.Attribute("name") is not { } n) continue; n = n.Replace("Notepad++", "Bracepad");
-            if ((int?)Num(i, "id") is { } id) l._cmd.TryAdd(id, n); else if (((string?)i.Attribute("menuId") ?? (string?)i.Attribute("subMenuId")) is { } k) l._menu.TryAdd(k, n);
-        }
+        var l = new Localization(); foreach (var (k, v) in Read(file).Texts ?? []) if (!string.IsNullOrWhiteSpace(v)) l._text[Plain(k)] = v;
         return l;
     }
-    static int? Num(XElement e, string a) => int.TryParse((string?)e.Attribute(a), out int v) ? v : null;
+    /// <summary>The translation of a menu text, with its access key, or the text itself.</summary>
+    public string Menu(string english) => _text.GetValueOrDefault(Plain(english), english);
+    /// <summary>The translation of a text in a window, or the text itself.</summary>
+    public string Text(string english) => _text.TryGetValue(Plain(english), out var t) ? Plain(t) : english;
+    /// <summary>The language files in a folder. Files that can't be read are left out.</summary>
     public static IEnumerable<(string Name, string File)> Available(string dir)
     {
-        foreach (var f in Directory.Exists(dir) ? Directory.GetFiles(dir, "*.xml") : [])
+        foreach (var f in Directory.Exists(dir) ? Directory.GetFiles(dir, "*.json").Order().ToArray() : [])
         {
-            string? n = null;
-            try { using var r = System.Xml.XmlReader.Create(f, new() { IgnoreComments = true }); while (r.Read()) if (r.NodeType == System.Xml.XmlNodeType.Element && r.Name == "Native-Langue") { n = r.GetAttribute("name"); break; } } catch (System.Xml.XmlException) { }
-            if (n != null) yield return (n, f);
+            string? n = null; try { n = Read(f).Name; } catch (Exception e) when (e is JsonException or IOException) { }
+            if (!string.IsNullOrEmpty(n)) yield return (n, f);
         }
     }
-    public string Command(int id, string english) => _cmd.GetValueOrDefault(id, english);
-    public string Menu(string? key, string english) => key != null && _menu.TryGetValue(key, out var v) ? v : english;
 }

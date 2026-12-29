@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="coffeescript" id="coffeescript" commentExpr="###.*?###|#[^\n]*">
+      <classRange mainExpr="(?-i)^([ \t]*)class\s+[A-Za-z_$][\w$]*[^\n]*(?:\n(?:\1[ \t]+[^\n]*|[ \t\r]*(?=\n|\Z)))*">
+        <className>
+          <nameExpr expr="class\s+\K[A-Za-z_$][\w$]*"/>
+        </className>
+        <function mainExpr="(?-i)^[ \t]*@?[A-Za-z_$][\w$]*\s*[:=]\s*(?:\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)\s*)?[-=]&gt;">
+          <functionName>
+            <funcNameExpr expr="(?-i)[A-Za-z_$][\w$]*(?=\s*[:=])"/>
+          </functionName>
+        </function>
+      </classRange>
+      <function mainExpr="(?-i)^[ \t]*@?[A-Za-z_$][\w$]*\s*[:=]\s*(?:\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)\s*)?[-=]&gt;">
+        <functionName>
+          <nameExpr expr="(?-i)[A-Za-z_$][\w$]*(?=\s*[:=])"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

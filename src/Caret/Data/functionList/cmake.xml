@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="cmake" id="cmake" commentExpr="#\[(=*)\[.*?\]\1\]|#[^\n]*">
+      <function mainExpr="^[ \t]*(?:function|macro|add_executable|add_library|add_custom_target|project)\s*\(\s*[^\s)]+">
+        <functionName>
+          <nameExpr expr="\(\s*\K\S+"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

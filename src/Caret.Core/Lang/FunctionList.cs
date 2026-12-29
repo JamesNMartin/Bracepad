@@ -1,201 +1,173 @@
+using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using PCRE;
 namespace Caret.Core;
 
 public sealed record FunctionNode(string Name, int Position, bool IsClass) { public List<FunctionNode> Children { get; } = []; }
 
-// The search through zones, classes and functions follows functionParser.cpp of Notepad++, Copyright (C) Don HO, GPL-3.0-or-later. Rewritten in C# and changed in December 2026.
-/// <summary>Function list parser driven by Notepad++'s functionList/*.xml rule files.</summary>
+/// <summary>
+/// Lists the classes and functions of a text with the rules of an XML file. The file format is the one of Notepad++, so rules
+/// people wrote for it work here: "commentExpr" says what to leave out, "classRange" finds blocks that own functions,
+/// "function" finds functions, and the name expressions each cut the name out of what the one before it found.
+/// </summary>
 public sealed class FunctionListParser
 {
-    sealed class Zone { public PcreRegex? Range, Open, Close, OpenClose; public List<PcreRegex> ClassNames = []; public PcreRegex? Function; public List<PcreRegex> FuncNames = [], FuncClassNames = []; }
-    readonly PcreRegex? _comment; readonly Zone? _zone; readonly PcreRegex? _func; readonly List<PcreRegex> _funcNames = [], _classNames = [];
-    static readonly Dictionary<string, PcreRegex?> Cache = [];
+    readonly record struct Span(int Start, int End) { public bool Has(int at) => at >= Start && at < End; }
+    sealed class Rule { public required PcreRegex Match; public List<PcreRegex> Name = [], Owner = []; }
+    sealed class BlockRule { public required PcreRegex Header; public PcreRegex? Open, Close; public List<PcreRegex> Name = []; public Rule? Functions; }
+    sealed class Block(Span all, FunctionNode node) { public Span All = all; public FunctionNode Node = node; }
 
-    static PcreRegex? Rx(string? p)
+    readonly PcreRegex? _comment; readonly BlockRule? _blocks; readonly Rule? _functions;
+
+    FunctionListParser(XElement parser)
     {
-        if (string.IsNullOrEmpty(p)) return null;
-        lock (Cache)
-        {
-            if (Cache.TryGetValue(p, out var r)) return r;
-            // Attribute whitespace: "(?x)" rules rely on their line breaks, which FunctionListParser.Load preserves.
-            // A rule with an invalid expression is ignored, as in Notepad++ (its Fortran 77 comment rule is one).
-            try { r = new PcreRegex("(*ANYCRLF)" + RegexCompat.FromBoost(p), PcreOptions.MultiLine | PcreOptions.IgnoreCase | PcreOptions.DotAll | PcreOptions.Compiled); }
-            catch (PcrePatternException) { r = null; }
-            return Cache[p] = r;
-        }
+        _comment = Compile((string?)parser.Attribute("commentExpr"));
+        if (parser.Element("classRange") is { } c && Compile((string?)c.Attribute("mainExpr")) is { } header)
+            _blocks = new() { Header = header, Open = Compile((string?)c.Attribute("openSymbole")), Close = Compile((string?)c.Attribute("closeSymbole")), Name = Names(c.Element("className")), Functions = ReadRule(c.Element("function")) };
+        _functions = ReadRule(parser.Element("function"));
     }
-
-    FunctionListParser(XElement p)
+    static Rule? ReadRule(XElement? e) => Compile((string?)e?.Attribute("mainExpr")) is { } m ? new() { Match = m, Name = Names(e!.Element("functionName")), Owner = Names(e.Element("className")) } : null;
+    static List<PcreRegex> Names(XElement? e) => [.. (e?.Elements() ?? []).Select(x => Compile((string?)x.Attribute("expr"))).OfType<PcreRegex>()];
+    /// <summary>A rule that isn't valid is left out; the others still work.</summary>
+    static PcreRegex? Compile(string? pattern)
     {
-        static List<PcreRegex> Names(XElement? e, string el) => [.. (e?.Elements(el) ?? []).Select(x => Rx((string?)x.Attribute("expr"))).OfType<PcreRegex>()];
-        _comment = Rx((string?)p.Attribute("commentExpr"));
-        if (p.Element("classRange") is { } c)
-        {
-            string? o = (string?)c.Attribute("openSymbole"), cl = (string?)c.Attribute("closeSymbole"); var f = c.Element("function");
-            _zone = new()
-            {
-                Range = Rx((string?)c.Attribute("mainExpr")), Open = Rx(o), Close = Rx(cl), OpenClose = string.IsNullOrEmpty(o) || string.IsNullOrEmpty(cl) ? null : Rx($"({o}|{cl})"),
-                ClassNames = Names(c.Element("className"), "nameExpr"), Function = Rx((string?)f?.Attribute("mainExpr")),
-                FuncNames = [.. Names(f?.Element("functionName"), "funcNameExpr"), .. Names(f?.Element("functionName"), "nameExpr")]
-            };
-        }
-        if (p.Element("function") is { } fn)
-        {
-            _func = Rx((string?)fn.Attribute("mainExpr"));
-            _funcNames = [.. Names(fn.Element("functionName"), "nameExpr"), .. Names(fn.Element("functionName"), "funcNameExpr")]; _classNames = Names(fn.Element("className"), "nameExpr");
-        }
+        if (string.IsNullOrWhiteSpace(pattern)) return null;
+        try { return new("(*ANYCRLF)" + RegexCompat.FromBoost(pattern), PcreOptions.MultiLine | PcreOptions.IgnoreCase | PcreOptions.DotAll | PcreOptions.Compiled); } catch (Exception e) when (e is PcreException or ArgumentException) { return null; }
     }
 
     public static FunctionListParser? Load(string file)
     {
-        if (!File.Exists(file)) return null;
-        // XML normalises newlines inside attributes to spaces, which would let one "#" comment in an (?x)
-        // expression swallow the rest of the rule. Encode them first, as pugixml keeps them verbatim.
-        var x = XDocument.Parse(KeepAttributeNewlines(File.ReadAllText(file)));
-        var p = x.Descendants("parser").FirstOrDefault();
-        return p == null ? null : new(p);
-    }
-    static string KeepAttributeNewlines(string s)
-    {
-        var sb = new System.Text.StringBuilder(s.Length + 4096); char q = '\0'; bool tag = false;
-        for (int i = 0; i < s.Length; i++)
-        {
-            if (!tag && string.CompareOrdinal(s, i, "<!--", 0, 4) == 0) { int e = s.IndexOf("-->", i, StringComparison.Ordinal); if (e < 0) e = s.Length - 3; i = e + 2; continue; }
-            char c = s[i];
-            if (!tag) { if (c == '<') tag = true; }
-            else if (q == 0) { if (c is '"' or '\'') q = c; else if (c == '>') tag = false; }
-            else if (c == q) q = '\0';
-            else if (c == '\n') { sb.Append("&#10;"); continue; }
-            else if (c == '\r') { sb.Append("&#13;"); continue; }
-            else if (c == '\t') { sb.Append("&#9;"); continue; }
-            sb.Append(c);
-        }
-        return sb.ToString();
+        // XML turns line breaks in attributes into spaces, but comments in "(?x)" expressions end at the line break.
+        var xml = Regex.Replace(File.ReadAllText(file), "<!--.*?-->|\"[^\"]*\"|'[^']*'", m => m.Value.StartsWith("<!") ? "" : m.Value.ReplaceLineEndings("&#10;").Replace("\t", "&#9;"), RegexOptions.Singleline);
+        return XDocument.Parse(xml).Descendants("parser").FirstOrDefault() is { } p ? new(p) : null;
     }
 
     public List<FunctionNode> Parse(string text)
     {
-        var found = new List<(int pos, string name, string cls, int clsPos)>(); var comments = new List<(int s, int e)>(); int end = text.Length;
-        if (_comment != null)
-            for (int i = 0; i < end;)
+        var comments = new List<Span>(); if (_comment != null) for (int at = 0; at <= text.Length && Search(_comment, text, at) is { Success: true } m; at = m.EndIndex > m.Index ? m.EndIndex : m.EndIndex + 1) if (m.Length > 0) comments.Add(new(m.Index, m.EndIndex));
+        var root = new List<FunctionNode>(); var blocks = _blocks == null ? [] : FindBlocks(text, comments);
+        foreach (var b in blocks) root.Add(b.Node);
+        if (_blocks?.Functions is { } inner)
+        {
+            int done = 0;   // blocks inside another one were searched with it
+            foreach (var b in blocks) if (b.All.End > done) { foreach (var (f, _) in Find(inner, text, comments, Math.Max(done, b.All.Start), b.All.End)) Innermost(blocks, f.Position)?.Node.Children.Add(f); done = b.All.End; }
+        }
+        if (_functions != null)
+            foreach (var (f, owner) in Find(_functions, text, comments, 0, text.Length))
             {
-                var m = M(_comment, text, i, end); if (!m.Success) break;
-                comments.Add((m.Index, m.EndIndex)); i = m.EndIndex;
+                if (_blocks?.Functions != null && Innermost(blocks, f.Position) != null) continue;
+                if (owner == "") { root.Add(f); continue; }
+                var c = root.FirstOrDefault(n => n.IsClass && n.Name == owner); if (c == null) root.Add(c = new(owner, f.Position, true)); c.Children.Add(f);
             }
-        // The three modes and their zone boundaries follow Notepad++'s FunctionZone/Unit/MixParser.
-        if (_zone != null && _func != null)
-        {
-            var scanned = Classes(found, text, 0, end, comments);
-            foreach (var (s, e) in scanned) Classes(found, text, s, e, comments);
-            foreach (var (s, e) in Invert(scanned, end)) Functions(found, text, s, e, _func, _funcNames, null, -1, comments);
-        }
-        else if (_zone != null) foreach (var (s, e) in Invert(comments, end)) Classes(found, text, s, e, comments);
-        else if (_func != null) foreach (var (s, e) in Invert(comments, end)) Functions(found, text, s, e, _func, _funcNames, null, -1, []);
-        var root = new List<FunctionNode>(); var classes = new Dictionary<string, FunctionNode>();
-        foreach (var f in found)
-        {
-            if (f.cls.Length == 0) { root.Add(new(f.name, f.pos, false)); continue; }
-            if (!classes.TryGetValue(f.cls, out var c)) { classes[f.cls] = c = new(f.cls, f.clsPos, true); root.Add(c); }
-            c.Children.Add(new(f.name, f.pos, false));
-        }
-        return root;
+        return [.. root.OrderBy(n => n.Position)];
     }
 
-    void Functions(List<(int, string, string, int)> found, string text, int from, int to, PcreRegex? main, List<PcreRegex> names, string? cls, int clsPos, List<(int, int)> comments)
+    List<Block> FindBlocks(string text, List<Span> comments)
     {
-        if (main == null) return;
-        for (int b = from; b < to;)
+        var found = new List<Block>();
+        foreach (var m in Matches(_blocks!.Header, text, comments, 0, text.Length, m => Cut(_blocks!.Name, text, m) is var (name, at) ? at + name.Length : m.End))
         {
-            var m = M(main, text, b, to); if (!m.Success || m.Index >= to || m.EndIndex >= to) break;   // Notepad++ also drops a match that ends exactly at the end of the range
-            int s = m.Index, e = m.EndIndex; string name = text[s..e]; int pos = s;
-            if (names.Count > 0) (name, pos) = SubLevel(text, s, e, names);
-            var (c, cp) = cls != null ? (cls, clsPos) : _classNames.Count > 0 ? SubLevel(text, s, e, _classNames) : ("", -1);
-            name = name.Trim();
-            if (name.Length > 0 && !InZones(pos, comments)) found.Add((pos, Squash(name), Squash(c.Trim()), cp));
-            b = Math.Max(e, b + 1);
+            var (name, at) = Cut(_blocks.Name, text, m); if (name == "") continue;
+            found.Add(new(new(m.Start, _blocks.Open != null && _blocks.Close != null ? BlockEnd(text, comments, m) : m.End), new(name, at, true)));
         }
+        return found;
     }
-    readonly record struct Rg(bool Success, int Index, int EndIndex);
-    /// <summary>Searches [at, end): the subject really ends at "end", like a Scintilla target search, so \Z and look-aheads see the range limit.</summary>
-    static Rg M(PcreRegex r, string text, int at, int end) { var m = r.Match(text.AsSpan(0, end), at, PcreMatchOptions.NotEmpty); return m.Success ? new(true, m.Index, m.EndIndex) : default; }
-    static List<(int s, int e)> Invert(List<(int s, int e)> z, int end)
-    {
-        if (z.Count == 0) return [(0, end)];
-        var r = new List<(int, int)>(); if (z[0].s > 0) r.Add((0, z[0].s - 1));
-        for (int i = 0; i + 1 < z.Count; i++) if (z[i].e + 1 < z[i + 1].s - 1) r.Add((z[i].e + 1, z[i + 1].s - 1));
-        if (z[^1].e + 1 < end) r.Add((z[^1].e + 1, end));
-        return r;
-    }
-    List<(int s, int e)> Classes(List<(int, string, string, int)> found, string text, int b, int end, List<(int s, int e)> comments)
-    {
-        var scanned = new List<(int s, int e)>(); var z = _zone!; if (z.Range == null) return scanned;
-        while (b < end)
-        {
-            var m = M(z.Range, text, b, end); if (!m.Success || m.EndIndex > end) break;
-            int s = m.Index, e = m.EndIndex; var (cls, clsPos) = SubLevel(text, s, e, z.ClassNames);
-            if (z.OpenClose != null) e = BodyEnd(text, e, z, comments);
-            if (e > end) break;
-            scanned.Add((s, e)); if (e == end) break;
-            if (!InZones(s, comments)) Functions(found, text, s, e, z.Function, z.FuncNames, cls, clsPos, comments);
-            b = e;
-        }
-        return scanned;
-    }
-    static string Squash(string s) => s.AsSpan().IndexOfAny('\r', '\n') < 0 ? s : string.Join(' ', s.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries));
 
-    static (string name, int pos) SubLevel(string text, int s, int e, List<PcreRegex> exprs)
+    /// <summary>Follows the opening and closing marks. The header can already hold the first opening mark.</summary>
+    int BlockEnd(string text, List<Span> comments, Span header)
     {
-        if (exprs.Count == 0) return ("", -1);
-        foreach (var x in exprs)
+        int depth = 0, at = header.Start; bool opened = false; var none = new Span(text.Length + 1, text.Length + 1);
+        Span? o = null, c = null;
+        while (true)
         {
-            var m = M(x, text, s, e); if (!m.Success) return ("", -1);
-            s = m.Index; e = m.EndIndex;
+            if (o == null || o.Value.Start < at) o = Next(_blocks!.Open!, text, comments, at) ?? none; if (c == null || c.Value.Start < at) c = Next(_blocks!.Close!, text, comments, at); if (c == null) return text.Length;
+            if (o is { } open && open.Start <= c.Value.Start && open != c) { depth++; opened = true; at = Math.Max(open.End, at + 1); continue; }
+            at = Math.Max(c.Value.End, at + 1); if (!opened) { if (c.Value.Start < header.End) continue; return c.Value.End; }
+            if (--depth == 0) { if (at < header.End) { opened = false; continue; } return c.Value.End; }
         }
-        return (text[s..e], s);
     }
-    static int BodyEnd(string text, int at, Zone z, List<(int, int)> comments)
+    /// <summary>Text decoded from UTF-8 has no broken characters. Checking that again for each match would read the whole text every time.</summary>
+    static PcreMatch Search(PcreRegex r, string text, int from) => r.Match(text, from, PcreMatchOptions.NoUtfCheck);
+    static Span? Next(PcreRegex r, string text, List<Span> comments, int from)
     {
-        int open = 1; int from = at;
-        while (at < text.Length)
+        while (from <= text.Length && Search(r, text, from) is { Success: true } m) { if (Covering(comments, m.Index) is { } c) from = c.End; else return new(m.Index, m.EndIndex); }
+        return null;
+    }
+
+    static IEnumerable<(FunctionNode node, string owner)> Find(Rule rule, string text, List<Span> comments, int from, int to)
+    {
+        foreach (var m in Matches(rule.Match, text, comments, from, to, m => m.End))
         {
-            var m = M(z.OpenClose!, text, at, text.Length); if (!m.Success) return from;
-            int e = Math.Max(m.EndIndex, at + 1);
-            if (!InZones(m.Index, comments)) { if (z.Open!.Match(text[m.Index..m.EndIndex]).Success) open++; else if (--open == 0) return m.EndIndex; }
-            at = e;
+            var (name, at) = Cut(rule.Name, text, m); if (name != "") yield return (new(name, at, false), rule.Owner.Count == 0 ? "" : Cut(rule.Owner, text, m, true).name);
         }
-        return text.Length;
     }
-    static bool InZones(int p, List<(int s, int e)> z)
+
+    /// <summary>The matches that begin in the range and outside comments. <paramref name="next"/> says where to go on after one.</summary>
+    static IEnumerable<Span> Matches(PcreRegex r, string text, List<Span> comments, int from, int to, Func<Span, int> next)
     {
-        int lo = 0, hi = z.Count - 1;
-        while (lo <= hi) { int m = (lo + hi) / 2; if (p < z[m].s) hi = m - 1; else if (p >= z[m].e) lo = m + 1; else return true; }
-        return false;
+        for (int at = from; at < to && Search(r, text, at) is { Success: true } m && m.Index < to;)
+        {
+            // White space before a match can hold a comment, so what counts is where its text begins.
+            int start = m.Index; while (start < m.EndIndex && char.IsWhiteSpace(text[start])) start++;
+            if (Covering(comments, start) is { } c) { at = Math.Max(c.End, m.Index + 1); continue; }
+            var found = new Span(m.Index, m.EndIndex); if (m.Length > 0) yield return found;
+            at = Math.Max(m.Index + 1, m.Length > 0 ? next(found) : 0);
+        }
+    }
+    static Span? Covering(List<Span> spans, int at)
+    {
+        int lo = 0, hi = spans.Count - 1; while (lo <= hi) { int mid = (lo + hi) / 2; if (spans[mid].Has(at)) return spans[mid]; if (spans[mid].Start > at) hi = mid - 1; else lo = mid + 1; }
+        return null;
+    }
+    static Block? Innermost(List<Block> blocks, int at) => blocks.Where(b => b.All.Has(at)).MinBy(b => b.All.End - b.All.Start);
+
+    /// <summary>Applies the name expressions one after the other. An expression that finds nothing gives no name when <paramref name="strict"/> is set, else it is skipped.</summary>
+    static (string name, int at) Cut(List<PcreRegex> steps, string text, Span found, bool strict = false)
+    {
+        int at = found.Start, end = found.End, first = Math.Max(0, at - 200); if (first > 0 && char.IsLowSurrogate(text[first])) first++;   // a little text before the part, so "look behind" works
+        foreach (var s in steps)
+        {
+            if (s.Match(text[first..end], at - first) is { Success: true, Length: > 0 } m) (at, end) = (first + m.Index, first + m.EndIndex); else if (strict) return ("", at);
+        }
+        while (at < end && char.IsWhiteSpace(text[at])) at++; while (end > at && char.IsWhiteSpace(text[end - 1])) end--;
+        return (Regex.Replace(text[at..end], @"\s+", " "), at);
     }
 }
 
-/// <summary>Finds the rule file for a language, honouring overrideMap.xml.</summary>
+/// <summary>Finds the rule file for a language. An "overrideMap.xml" next to the rules can name another file for a language.</summary>
 public sealed class FunctionListCatalog(params string[] dirs)
 {
-    readonly Dictionary<string, FunctionListParser?> _cache = [];
-    Dictionary<int, string>? _byLang; Dictionary<string, string>? _byUdl;
-    void LoadMap()
+    readonly Dictionary<string, FunctionListParser?> _loaded = new(StringComparer.OrdinalIgnoreCase); Dictionary<string, string>? _named;
+
+    /// <summary>Languages by name, languages people defined as "udl:name". The first folder wins.</summary>
+    Dictionary<string, string> Named()
     {
-        if (_byLang != null) return;
-        _byLang = []; _byUdl = new(StringComparer.OrdinalIgnoreCase);
-        foreach (var f in dirs.Reverse().Select(d => Path.Combine(d, "overrideMap.xml")).Where(File.Exists))
-            foreach (var a in XDocument.Load(f).Descendants("association"))
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var f in dirs.Select(d => Path.Combine(d, "overrideMap.xml")).Where(File.Exists))
+            try
             {
-                if ((string?)a.Attribute("id") is not { } id) continue;
-                if ((int?)a.Attribute("langID") is { } l) _byLang[l] = id; else if ((string?)a.Attribute("userDefinedLangName") is { } u) _byUdl[u] = id;
+                foreach (var a in XDocument.Load(f).Descendants("association"))
+                {
+                    if ((string?)a.Attribute("id") is not { Length: > 0 } id) continue; if (!id.EndsWith(".xml", StringComparison.OrdinalIgnoreCase)) id += ".xml";
+                    if ((string?)a.Attribute("userDefinedLangName") is { Length: > 0 } u) map.TryAdd("udl:" + u, id); else if (int.TryParse((string?)a.Attribute("langID"), out int n) && NppImport.LanguageAt(n) is { } l) map.TryAdd(l, id);
+                }
             }
+            catch (System.Xml.XmlException) { }
+        return map;
     }
+
     public FunctionListParser? For(LanguageInfo lang, string? udl)
     {
-        LoadMap();
-        string file = udl != null ? _byUdl!.GetValueOrDefault(udl, udl + ".xml") : _byLang!.GetValueOrDefault(lang.LangId, lang.Name + ".xml");
-        if (_cache.TryGetValue(file, out var p)) return p;
-        var path = dirs.Select(d => Path.Combine(d, file)).FirstOrDefault(File.Exists);
-        return _cache[file] = path == null ? null : FunctionListParser.Load(path);
+        _named ??= Named(); var own = (udl ?? lang.Name) + ".xml";
+        foreach (var file in new[] { _named.GetValueOrDefault(udl != null ? "udl:" + udl : lang.Name), own }.OfType<string>())
+        {
+            if (!_loaded.TryGetValue(file, out var p))
+            {
+                try { p = dirs.Select(d => Path.Combine(d, file)).FirstOrDefault(File.Exists) is { } path ? FunctionListParser.Load(path) : null; } catch (Exception e) when (e is System.Xml.XmlException or IOException) { p = null; }
+                _loaded[file] = p;
+            }
+            if (p != null) return p;
+        }
+        return null;
     }
 }

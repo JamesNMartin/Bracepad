@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="scheme" id="scheme" commentExpr="#\|.*?\|#|;[^\n]*">
+      <function mainExpr="^[ \t]*\((?:define|define-syntax|define-record-type)\s+\(?[^\s()]+">
+        <functionName>
+          <nameExpr expr="[^\s(]+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

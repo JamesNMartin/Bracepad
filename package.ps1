@@ -24,7 +24,7 @@ try {
         $program = Join-Path $work 'Bracepad'
         # The usual output folder is shared by both architectures, so packaging uses one of its own.
         Publish 'Caret' $program @("-p:Platform=$(if ($a -eq 'arm64') { 'ARM64' } else { 'x64' })", "-p:OutputPath=$work/bin/")
-        foreach ($file in 'Bracepad.exe', 'Lexilla.dll', 'WinUIEditor.dll', 'Bracepad.pri', 'Assets/caret.png', 'Data/langs.model.xml') {
+        foreach ($file in 'Bracepad.exe', 'Lexilla.dll', 'WinUIEditor.dll', 'Bracepad.pri', 'Assets/caret.png', 'Data/languages.json') {
             if (-not (Test-Path "$program/$file")) { throw "$file is missing from the published program." }
         }
         Get-ChildItem $program -Recurse -Filter *.pdb | Remove-Item   # nearly 100 MB that only a debugger reads

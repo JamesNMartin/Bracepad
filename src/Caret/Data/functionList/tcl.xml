@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="tcl" id="tcl" commentExpr="^[ \t]*#[^\n]*">
+      <function mainExpr="^[ \t]*(?:proc|method|oo::class\s+create|namespace\s+eval)\s+[^\s{]+">
+        <functionName>
+          <nameExpr expr="\S+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

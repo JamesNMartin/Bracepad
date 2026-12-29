@@ -1,6 +1,6 @@
 # Bracepad
 
-A text and source code editor for Windows: a rewrite of Notepad++ in C# on .NET 11 and WinUI 3.
+A text and source code editor for Windows: in the spirit of Notepad++, written in C# on .NET 11 and WinUI 3.
 
 Every window, title bar, menu and dialog is WinUI 3. Pick Mica, Mica Alt, Acrylic or a solid background, in light or dark, under **Settings > Preferences > Appearance**.
 
@@ -57,11 +57,33 @@ The source folders, namespaces and plugin interface still have the old name, so 
 | `src/Caret.PluginApi` | The interface plugins are built on |
 | `src/Caret.Plugins` | Included plugins: Export, MIME Tools, Converter |
 | `src/Caret.Setup` | The setup program: unpacks Bracepad and starts its setup window |
-| `tests/Caret.Core.Tests` | Unit tests, including Notepad++'s own fixtures |
+| `tests/Caret.Core.Tests` | Unit tests |
 | `tests/Caret.UiTests` | Tests that drive the real window |
 | `tests/Packages` | A test of the finished setup program and portable archive |
 | `art/icons` | Five app icons as SVG, with rendered PNG and ICO |
-| `tools` | Data importer and icon renderer |
+| `tools` | Scripts that make the data files, and the icon renderer |
+
+## Data files
+
+`src/Caret/Data` has 96 languages and 19 themes. These scripts in `tools` write it, and each says at its top what it needs:
+
+| Script | Writes |
+| --- | --- |
+| `languages.py` | `languages.json`: file types, comments and keywords, from SciTE |
+| `styles.py` | `styles.json` and `themes.json` |
+| `completions.py` | `autoCompletion`: names and parameters for 15 languages. The others complete from their keywords |
+| `functionlist.py` | `functionList`: how to find classes and functions |
+| `scintilla.py` | `src/Caret.Core/Sci.g.cs`: the constants of the editor control |
+
+`menu.json` and `keys.json` are edited by hand.
+
+## Adding an interface language
+
+Put a file such as `german.json` into a folder `localization` in the settings folder, then choose it under **Settings > Preferences > General**:
+
+    { "name": "Deutsch", "texts": { "Match case": "Groß-/Kleinschreibung", "&File": "&Datei" } }
+
+Texts that are missing stay in English.
 
 ## Tests
 
@@ -80,7 +102,8 @@ Set `CaretIcon` in `src/Caret/Caret.csproj` to `braces`, `carrot`, `keycap`, `pa
 ## Differences from Notepad++
 
 - **Plugins.** Notepad++ plugins are native DLLs that talk to its Win32 windows, so they can't load here. Bracepad has its own .NET plugin interface. Export, MIME Tools and Converter are rewritten and included. Plugins Admin manages installed plugins; there is no online catalogue.
-- **Languages.** Menus, dialogs and panels use Notepad++'s translations. Wording that only Bracepad has, and status messages, stay in English.
+- **Interface language.** Bracepad is in English. You can add a translation, see above.
+- **Themes, languages and auto-completion.** The built-in ones are Bracepad's own, so names and colours differ. Themes, auto-completion files, function list rules and user defined languages made for Notepad++ work here.
 - **File associations.** Windows doesn't let programs make themselves the default. Bracepad adds itself to "Open with", and you choose it in Windows Settings.
 - **Updates.** **Update Bracepad** looks at the releases on GitHub. After you agree, an installed Bracepad downloads the setup program, checks it against `SHA256SUMS.txt`, closes with the usual questions about unsaved work, updates itself in the same folder and opens again. A portable copy, or a feed without these files, only gets the download page, which is also offered when something fails. Checking at start-up is off unless you turn it on under Preferences > MISC.
 - **Preferences.** Not carried over: dark mode tones, toolbar icon sets and colours, tab accent colours, the dialog font and the text rendering mode.
@@ -90,4 +113,4 @@ Set `CaretIcon` in `src/Caret/Caret.csproj` to `braces`, `carrot`, `keycap`, `pa
 
 ## Licence
 
-GPL-3.0-or-later, because Bracepad includes data files and some code from Notepad++. See `LICENSE` and `NOTICE.md`.
+GPL-3.0-or-later, see `LICENSE`. `NOTICE.md` lists the libraries and data that Bracepad includes, with their licences.

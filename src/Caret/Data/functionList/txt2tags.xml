@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="txt2tags" id="txt2tags" commentExpr="^%[^\n]*">
+      <function mainExpr="^(={1,5}|\+{1,5})[^=+\n][^\n]*?\1">
+        <functionName>
+          <nameExpr expr="[^=+]+"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

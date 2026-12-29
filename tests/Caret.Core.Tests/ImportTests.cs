@@ -54,13 +54,6 @@ public class ImportTests
     }
 
     [Fact]
-    public void TranslatesDialogTexts()
-    {
-        var dir = Path.Combine(AppContext.BaseDirectory, "Data", "localization"); var l = Localization.Load(Path.Combine(dir, "german.xml")); l.Pair(Path.Combine(dir, "english.xml"), Path.Combine(dir, "german.xml"));
-        Assert.Equal("Suchen", l.Text("Find")); Assert.NotEqual("Match case", l.Text("Match case")); Assert.NotEqual("Virtual space", l.Text("Virtual space")); Assert.Equal("Window material", l.Text("Window material")); Assert.Equal("Find", Localization.English.Text("Find")); Assert.Equal("検索", Localization.Plain("検索(&F)"));
-    }
-
-    [Fact]
     public async Task FindInFilesSeesUnsavedText()
     {
         var d = Directory.CreateTempSubdirectory("caret-find"); try

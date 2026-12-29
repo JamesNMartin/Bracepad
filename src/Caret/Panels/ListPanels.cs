@@ -9,7 +9,7 @@ namespace Caret;
 
 public sealed class DocListPanel(MainWindow main) : CaretPanel(main)
 {
-    public override string Id => "DocList"; public override string Title => "Document List"; public override string Glyph => "\uE8FD"; public override int CommandId => Cmd.IDM_VIEW_DOCLIST;
+    public override string Id => "DocList"; public override string Title => "Document List"; public override string Glyph => "\uE8FD"; public override int CommandId => Caret.Core.CommandId.DocumentList;
     readonly ListView _l = new() { SelectionMode = ListViewSelectionMode.Extended }; readonly StackPanel _head = new() { Orientation = Orientation.Horizontal, Spacing = 4 }; int _sort; bool _desc, _queued;
     protected override FrameworkElement Build()
     {
@@ -39,7 +39,7 @@ public sealed class DocListPanel(MainWindow main) : CaretPanel(main)
 
 public sealed class ClipboardPanel(MainWindow main) : CaretPanel(main)
 {
-    public override string Id => "Clipboard"; public override string Title => "Clipboard History"; public override string Glyph => "\uE77F"; public override string DefaultSide => "Right"; public override int CommandId => Cmd.IDM_EDIT_CLIPBOARDHISTORY_PANEL;
+    public override string Id => "Clipboard"; public override string Title => "Clipboard History"; public override string Glyph => "\uE77F"; public override string DefaultSide => "Right"; public override int CommandId => Caret.Core.CommandId.ClipboardPanel;
     readonly ListView _l = new() { SelectionMode = ListViewSelectionMode.Single }; readonly List<string> _items = []; readonly TextBlock _empty = Ui_.Styled("Text you copy while this panel is open appears here. Double-click an entry to paste it.", "Subtle");
     protected override FrameworkElement Build()
     {
@@ -54,7 +54,7 @@ public sealed class ClipboardPanel(MainWindow main) : CaretPanel(main)
 
 public sealed class CharPanel(MainWindow main) : CaretPanel(main)
 {
-    public override string Id => "Characters"; public override string Title => "Character Panel"; public override string Glyph => "\uE8D2"; public override string DefaultSide => "Right"; public override int CommandId => Cmd.IDM_EDIT_CHAR_PANEL;
+    public override string Id => "Characters"; public override string Title => "Character Panel"; public override string Glyph => "\uE8D2"; public override string DefaultSide => "Right"; public override int CommandId => Caret.Core.CommandId.CharacterPanel;
     readonly ListView _l = new() { SelectionMode = ListViewSelectionMode.Single }; int _page = -1; static readonly string[] Ctl = ["NULL", "SOH", "STX", "ETX", "EOT", "ENQ", "ACK", "BEL", "BS", "TAB", "LF", "VT", "FF", "CR", "SO", "SI", "DLE", "DC1", "DC2", "DC3", "DC4", "NAK", "SYN", "ETB", "CAN", "EM", "SUB", "ESC", "FS", "GS", "RS", "US"]; static Dictionary<int, string>? _names;
     static Dictionary<int, string> Names { get { if (_names != null) return _names; _names = []; foreach (var n in "quot amp lt gt nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml euro sbquo fnof bdquo hellip dagger Dagger circ permil Scaron lsaquo OElig lsquo rsquo ldquo rdquo bull ndash mdash tilde trade scaron rsaquo oelig Yuml Alpha Beta Gamma Delta Epsilon Zeta Eta Theta Iota Kappa Lambda Mu Nu Xi Omicron Pi Rho Sigma Tau Upsilon Phi Chi Psi Omega alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigmaf sigma tau upsilon phi chi psi omega".Split(' ')) { var d = System.Net.WebUtility.HtmlDecode($"&{n};"); if (d.Length == 1) _names.TryAdd(d[0], $"&{n};"); } return _names; } }
     protected override FrameworkElement Build() { var h = Cells("Value", "Hex", "Char", "HTML Name", "HTML Dec", "HTML Hex", null); h.Padding = new(14, 0, 0, 0); return Trees.Frame(h, _l); }
@@ -79,7 +79,7 @@ public sealed class CharPanel(MainWindow main) : CaretPanel(main)
 /// <summary>A second, tiny view of the current document with the visible part marked.</summary>
 public sealed class MapPanel(MainWindow main) : CaretPanel(main)
 {
-    public override string Id => "Map"; public override string Title => "Document Map"; public override string Glyph => "\uE707"; public override string DefaultSide => "Right"; public override int CommandId => Cmd.IDM_VIEW_DOC_MAP;
+    public override string Id => "Map"; public override string Title => "Document Map"; public override string Glyph => "\uE707"; public override string DefaultSide => "Right"; public override int CommandId => Caret.Core.CommandId.DocumentMap;
     SciEditor _ed = null!; readonly Border _zone = new() { CornerRadius = new(3), IsHitTestVisible = false, VerticalAlignment = VerticalAlignment.Top, HorizontalAlignment = HorizontalAlignment.Stretch, BorderThickness = new(1) }; nint _blank; bool _ready, _drag, _queued; string _folds = ""; string _style = ""; DocBuffer? _doc;
     protected override FrameworkElement Build()
     {

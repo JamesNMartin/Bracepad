@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="yaml" id="yaml" commentExpr="(?:^|(?&lt;=\s))#[^\n]*">
+      <function mainExpr="^(?![\s#-])[^:#\n]+:(?=\s|$)">
+        <functionName>
+          <nameExpr expr="^.*(?=:)"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

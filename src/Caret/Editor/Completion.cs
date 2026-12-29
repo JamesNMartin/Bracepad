@@ -15,7 +15,7 @@ public sealed partial class EditorView
     public void ShowCompletion(int mode, bool auto = false)
     {
         var (start, pre) = Prefix(); if (pre.Length == 0 && (auto || mode == 1)) return; var set = new SortedSet<string>(Cmp.I);
-        if (mode is 0 or 2) { if (Api is { } db) foreach (var e in db.Entries) Add(e.Name); foreach (var w in Current!.Lang.Keywords.Where(k => k.Key.StartsWith("instre") || k.Key == "type1").SelectMany(k => k.Value.Split([' ', '\r', '\n', '\t'], StringSplitOptions.RemoveEmptyEntries))) if (mode == 2 || Api == null) Add(w); }
+        if (mode is 0 or 2) { if (Api is { } db) foreach (var e in db.Entries) Add(e.Name); foreach (var w in new[] { "instre1", "instre2", "type1" }.SelectMany(c => Current!.Lang.Words(c).Split(' ', StringSplitOptions.RemoveEmptyEntries))) if (mode == 2 || Api == null) Add(w); }
         if (mode is 1 or 2)
         {
             var (t, _) = Text(); int self = CharOf(start); if (t.Length > 20_000_000) t = t[..20_000_000];

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="mssql" id="mssql" commentExpr="/\*.*?\*/|--[^\n]*">
+      <function mainExpr='^[ \t]*(?:create|alter)\s+(?:or\s+(?:replace|alter)\s+)?(?:(?:temp|temporary|unique|materialized|global|clustered|nonclustered|editionable)\s+)*(?:table|view|function|procedure|proc|trigger|index|package(?:\s+body)?|type|sequence|schema)\s+(?:if\s+(?:not\s+)?exists\s+)?[\w.\[\]"`]+'>
+        <functionName>
+          <nameExpr expr='[\w.\[\]"`]+$'/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

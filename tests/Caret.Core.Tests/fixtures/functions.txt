@@ -1,0 +1,529 @@
+=== c
+/* int hidden(void) { } */
+#include <stdio.h>
+static int count;
+int add(int a, int b);
+int add(int a, int b)
+{
+    if (a) { return a; }
+    while (b) { b--; }
+    return a + b;   // int no(int x) { }
+}
+static const char *name_of(struct item *it, int (*f)(int)) { return it->name; }
+int main(void) {
+    printf("%d", add(1, 2));
+    for (int i = 0; i < 3; i++) { }
+}
+--- add | name_of | main
+=== cpp
+#include <vector>
+namespace shop {
+class Basket : public Base<int> {
+public:
+    Basket() : total(0) { }
+    ~Basket() { }
+    int size() const noexcept { return 1; }
+    bool operator==(const Basket& o) const { return true; }
+    void later();
+private:
+    int total;
+};
+}
+void Basket::later() { if (total) { } }
+template <typename T> T twice(T v) { return v + v; }
+enum class Color { Red };
+--- Basket(Basket, ~Basket, size, operator==, later) | twice
+=== objc
+#import <Foundation/Foundation.h>
+@implementation Duck
+- (void)quack { NSLog(@"x"); }
++ (Duck *)duckWithName:(NSString *)name age:(int)age {
+    return nil;
+}
+@end
+static int helper(int x) { return x; }
+--- Duck(quack, duckWithName:(NSString *)name age:(int)age) | helper
+=== java
+package a.b;
+/** class Not { void no() { } } */
+public class Zoo<T> extends Base implements Runnable {
+    private int n = compute(3);
+    public Zoo(int n) { this.n = n; }
+    @Override public void run() { for (int i = 0; i < 3; i++) { go(i); } }
+    static <K, V> Map<K, V> pairs(List<K> keys) throws IOException { return new HashMap<>(); }
+    interface Feeder { void feed(String[] food); }
+    private record Point(int x, int y) { }
+}
+--- Zoo(Zoo, run, pairs) | Feeder(feed) | Point()
+=== cs
+using System;
+namespace A;
+public sealed partial class Shop<T>(int size) : IShop where T : class
+{
+    int _n; public int Count => _n;
+    public Shop() : this(1) { }
+    public async Task<List<int>> LoadAsync(string path, int[] ids = null) { foreach (var x in ids) { Go(x); } return null; }
+    int Half(int x) => x / 2;
+    // void Gone() { }
+    struct Inner { public override string ToString() => "x"; }
+}
+interface IShop { void Open(); }
+enum Day { Mon }
+--- Shop<T>(Shop, LoadAsync, Half) | Inner(ToString) | IShop(Open) | Day()
+=== javascript.js
+// function no() {}
+function first(a, b) { return a; }
+const second = (x) => x * 2;
+let third = async function (y) { };
+class Cat extends Animal {
+  constructor(name) { super(name); }
+  static make() { if (true) { return new Cat(); } }
+  get age() { return 3; }
+  #secret(x) { }
+}
+export default function* gen() { }
+--- first | second | third | Cat(constructor, make, age, #secret) | gen
+=== typescript
+export interface Shape { area(): number; }
+export class Box<T> implements Shape {
+  constructor(private w: number, public h = 2) { }
+  public area(): number { return this.w * this.h; }
+  private async load<K>(id: K): Promise<void> { }
+}
+function plain(x?: string): void { }
+const arrow = (n: number): number => n + 1;
+--- Shape(area) | Box(constructor, area, load) | plain | arrow
+=== coffeescript
+square = (x) -> x * x
+class Animal
+  constructor: (@name) ->
+  move: (meters) ->
+    alert meters
+run = -> 1
+--- square | Animal(constructor, move) | run
+=== actionscript
+package {
+  public class Main extends Sprite {
+    public function Main() { }
+    private function get size():int { return 1; }
+  }
+}
+--- Main(Main, size)
+=== php
+<?php
+# function no() {}
+function top_level(array $a = [1, 2]) { return 1; }
+#[Attribute]
+abstract class User extends Model {
+    public function __construct(private string $name = "a(b") { }
+    protected static function &find(int $id): ?User { $f = function ($x) { }; }
+}
+trait Named { function name() { } }
+--- top_level | User(__construct, find) | Named(name)
+=== go
+package main
+// func no() {}
+type T struct{ n int }
+func main() { x := func(a int) {} }
+func (t *T) Size() int { return t.n }
+func Map[K any, V any](k K) V { }
+--- main | T(Size) | Map
+=== rust
+struct P { x: i32 }
+impl<T: Clone> Shape for P<T> where T: Copy {
+    pub fn area(&self) -> f64 { 0.0 }
+}
+trait Shape { fn area(&self) -> f64; }
+fn main() { let c = |x| x; }
+--- Shape for P<T>(area) | Shape(area) | main
+=== swift
+class Car: Vehicle {
+    init(wheels: Int) { }
+    func drive<T>(to place: T) -> Bool { return true }
+    class func make() -> Car { }
+}
+extension String { func shout() { } }
+func top() { }
+--- Car(init, drive, make) | String(shout) | top
+=== d
+/+ void no() { } +/
+class A { void run() { } }
+int twice(int x) { return x * 2; }
+--- A(run) | twice
+=== python
+"""
+def not_me(): pass
+"""
+import os
+
+def first(a, b=(1, 2)):
+    def inner(): pass
+    return a
+
+class Dog(Animal):
+    """class Fake: """
+    kinds = []
+
+    def __init__(self, name):
+        self.name = name
+
+    async def bark(self):
+        # def hidden(): pass
+        return 1
+
+    class Meta:
+        def deep(self): pass
+
+def last(): pass
+--- first | inner | Dog(__init__, bark) | Meta(deep) | last
+=== gdscript
+extends Node
+func _ready():
+	pass
+class Item:
+	var n = 1
+	func use():
+		pass
+static func helper(x: int) -> int:
+	return x
+--- _ready | Item(use) | helper
+=== nim
+proc add(a, b: int): int = a + b
+# proc no() = discard
+func `+`(a, b: P): P = a
+--- add | `+`
+=== ruby
+module Shop
+  class Cart < Base
+    def initialize(a) = @a = a
+    def self.build
+    end
+    def empty?
+      true
+    end
+  end
+end
+def top; end
+--- Shop() | Cart(initialize, self.build, empty?) | top
+=== perl
+package Foo;
+=head1 X
+sub no { }
+=cut
+sub new { my $class = shift; }
+sub Foo::Bar::run { }
+--- new | Foo::Bar(run)
+=== raku
+class Dog { method bark { } submethod BUILD() { } }
+sub greet($name) { }
+--- Dog(bark, BUILD) | greet
+=== lua
+--[[ function no() end ]]
+function first(a) end
+local function second() end
+M.third = function(x) end
+function M:fourth() end
+--- first | second | M.third | M:fourth
+=== bash
+#!/bin/bash
+# no() { }
+one() { echo hi; }
+function two {
+  echo "$1"
+}
+function three() { :; }
+--- one | two | three
+=== batch
+@echo off
+:: comment
+rem :no
+:start
+goto start
+:end
+--- start | end
+=== powershell
+<# function no { } #>
+function Get-Thing { param($a) }
+class Tool { [string]$n; Tool() { } [int] Count([int]$x) { return 1 } }
+filter Only-Big { $_ }
+--- Get-Thing | Tool(Tool, Count) | Only-Big
+=== css
+/* .no { } */
+body, p > a { color: red; }
+@media (max-width: 100px) { .small { margin: 0 } }
+#id:hover { }
+--- body, p > a | @media (max-width: 100px) | .small | #id:hover
+=== ini
+; [no]
+[first]
+a=1
+[second one]
+--- first | second one
+=== props
+# [no]
+[core]
+x = 1
+--- core
+=== toml
+title = "x"
+[owner]
+[[products]]
+--- owner | products
+=== registry
+Windows Registry Editor Version 5.00
+[HKEY_CURRENT_USER\Software\A]
+"x"="[y]"
+--- HKEY_CURRENT_USER\Software\A
+=== inno
+[Setup]
+AppName=X
+[Code]
+function InitializeSetup(): Boolean;
+begin
+end;
+--- Setup | Code | InitializeSetup
+=== makefile
+CC := gcc
+all: main.o
+	$(CC) x:y
+main.o: main.c
+.PHONY: all
+--- all | main.o
+=== cmake
+project(Demo CXX)
+# function(no)
+function(add_thing name)
+endfunction()
+add_library(core STATIC a.c)
+--- Demo | add_thing | core
+=== nsis
+!macro Hello un
+!macroend
+Section "Main program" SEC1
+SectionEnd
+Function .onInit
+FunctionEnd
+--- Hello | Main program | .onInit
+=== sql
+-- create table no (x int)
+CREATE TABLE dbo.[Orders] (id int);
+create or replace function total(x int) returns int as $$ $$;
+CREATE UNIQUE INDEX ix_a ON t(a);
+--- dbo.[Orders] | total | ix_a
+=== mssql
+CREATE OR ALTER PROCEDURE dbo.Load @x int AS SELECT 1
+--- dbo.Load
+=== pascal
+unit A;
+interface
+type TDog = class procedure Bark; end;
+procedure Free;
+implementation
+procedure TDog.Bark;
+begin
+end;
+function Twice(x: Integer): Integer;
+begin
+  Result := x * 2;
+end;
+end.
+--- TDog(Bark) | Twice
+=== vb
+' Sub No()
+Public Class Form1
+    Private Sub Load(sender As Object) Handles Me.Load
+    End Sub
+    Public ReadOnly Property Size As Integer
+End Class
+Module Tools
+    Function Twice(x As Integer) As Integer
+    End Function
+End Module
+Sub Main()
+End Sub
+--- Form1(Load, Size) | Tools(Twice) | Main
+=== asp
+Function Twice(x)
+End Function
+--- Twice
+=== freebasic
+' sub no()
+Private Sub Draw(x As Integer)
+End Sub
+Function Point.Length() As Double
+End Function
+--- Draw | Point.Length
+=== purebasic
+; Procedure No()
+Procedure.i Twice(x)
+EndProcedure
+--- Twice
+=== autoit
+#cs
+Func No()
+#ce
+Func Main($a)
+EndFunc
+--- Main
+=== fortran
+program demo
+end program demo
+real function area(r)
+end function area
+  recursive subroutine walk(n)
+  end subroutine
+--- demo | area | walk
+=== fortran77
+C     SUBROUTINE NO
+      SUBROUTINE SOLVE(A, B)
+      END
+      REAL*8 FUNCTION F(X)
+      END
+--- SOLVE | F
+=== ada
+-- procedure No;
+package body Shapes is
+   procedure Draw (X : Integer) is
+   begin null; end Draw;
+   function Area return Float is
+end Shapes;
+--- Shapes | Draw | Area
+=== vhdl
+entity counter is
+end entity;
+architecture rtl of counter is
+begin
+  main : process(clk)
+  begin
+  end process;
+end rtl;
+--- counter | rtl | main
+=== verilog
+module counter #(parameter N = 8) (input clk);
+  function automatic [7:0] twice(input [7:0] x);
+  endfunction
+  task reset;
+  endtask
+endmodule
+--- counter | twice | reset
+=== haskell
+-- no :: Int
+add, sub :: Int -> Int -> Int
+add x y = x + y
+(<+>) :: a -> a -> a
+data P = P { px :: Int }
+--- add, sub | (<+>)
+=== caml
+(* let no x = 1 *)
+let rec fact n = if n = 0 then 1 else n * fact (n - 1)
+let pi = 3.14
+let add = fun a b -> a + b
+--- fact | add
+=== erlang
+-module(m).
+% no() -> ok.
+start() -> loop(1).
+loop(N) when N > 0 ->
+    loop(N - 1).
+--- start | loop
+=== lisp
+; (defun no ())
+(defun square (x) (* x x))
+(defmacro my-when (c &body b) nil)
+--- square | my-when
+=== scheme
+(define (square x) (* x x))
+(define pi 3)
+--- square | pi
+=== tcl
+# proc no {} {}
+proc greet {name} { puts $name }
+namespace eval ::tools { proc inner {} {} }
+--- greet | ::tools
+=== matlab
+% function no
+function [a, b] = split(x)
+function y = twice(x)
+function run
+--- split | twice | run
+=== r
+# no <- function() 1
+square <- function(x) x^2
+my.add = \(a, b) a + b
+--- square | my.add
+=== sas
+/* %macro no; */
+%macro load(x);
+proc sort data=a;
+data work.b;
+--- load | sort | work.b
+=== cobol
+000100 IDENTIFICATION DIVISION.
+000200 PROGRAM-ID. HELLO.
+000300* COMMENT.
+000400 PROCEDURE DIVISION.
+000500 MAIN-PARA.
+000600     DISPLAY "HI".
+--- IDENTIFICATION DIVISION | PROGRAM-ID. HELLO | PROCEDURE DIVISION | MAIN-PARA
+=== asm
+; no:
+start:
+    mov eax, 1
+.loop:
+Work PROC
+--- start | .loop | Work
+=== hollywood
+/* Function p_No() */
+Function p_Draw(x)
+EndFunction
+Local Function p_Help()
+EndFunction
+--- p_Draw | p_Help
+=== baanc
+| function no()
+function extern long tcmcs.check(long a)
+{
+}
+--- tcmcs.check
+=== latex
+% \section{No}
+\section{Intro}
+\subsection*{The \emph{best} part}
+--- Intro | The \emph{best} part
+=== tex
+\def\hello#1{Hi}
+\newcommand{\bye}{x}
+--- hello | bye
+=== markdown
+# Title
+```
+# no
+```
+Some text
+## Second part ##
+Third
+-----
+--- Title | Second part | Third
+=== txt2tags
+= Title =
+== Sub ==
+--- Title | Sub
+=== yaml
+# no: 1
+name: x
+jobs:
+  build: y
+"on": z
+--- name | jobs | "on"
+=== html
+<!-- <h1>No</h1> -->
+<h1 class="a">Hello <b>you</b></h1>
+<div class="x" id="main"><p>text</p></div>
+--- Hello <b>you</b> | main
+=== xml
+<!-- <a name="no"/> -->
+<root>
+  <item type="b" name="first"/>
+  <Button x:Name="Go" Width="3"/>
+</root>
+--- first | Go

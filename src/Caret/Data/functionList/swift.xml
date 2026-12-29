@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="swift" id="swift" commentExpr="/\*.*?\*/|//[^\n]*">
+      <classRange mainExpr="(?-i)\b(?:class|struct|enum|extension|protocol|actor)\s+(?!func\b|var\b|let\b)[\w.]+[^;{()]*\{" openSymbole="\{" closeSymbole="\}">
+        <className>
+          <nameExpr expr="(?:class|struct|enum|extension|protocol|actor)\s+\K[\w.]+"/>
+        </className>
+        <function mainExpr="(?-i)\b(?:func\s+[^\s(&lt;]+|init\??|deinit)(?=\s*[(&lt;{])">
+          <functionName>
+            <funcNameExpr expr="(?-i)(?:func\s+)?\K[^\s]+$"/>
+          </functionName>
+        </function>
+      </classRange>
+      <function mainExpr="(?-i)\b(?:func\s+[^\s(&lt;]+|init\??|deinit)(?=\s*[(&lt;{])">
+        <functionName>
+          <nameExpr expr="(?-i)(?:func\s+)?\K[^\s]+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

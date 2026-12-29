@@ -1,145 +1,2893 @@
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
-	<AutoComplete language="Go">
-		<KeyWord name="_" />
-		<KeyWord name="false" />
-		<KeyWord name="iota" />
-		<KeyWord name="nil" />
-		<KeyWord name="true" />
-		<KeyWord name="break" />
-		<KeyWord name="case" />
-		<KeyWord name="continue" />
-		<KeyWord name="default" />
-		<KeyWord name="defer" />
-		<KeyWord name="else" />
-		<KeyWord name="fallthrough" />
-		<KeyWord name="for" />
-		<KeyWord name="go" />
-		<KeyWord name="goto" />
-		<KeyWord name="if" />
-		<KeyWord name="import" />
-		<KeyWord name="range" />
-		<KeyWord name="return" />
-		<KeyWord name="select" />
-		<KeyWord name="switch" />
-		<KeyWord name="append" func="yes">
-			<Overload retVal="[]Type" >
-				<Param name="slice []Type" />
-				<Param name="elems ...Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="cap" func="yes">
-			<Overload retVal="int" >
-				<Param name="v Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="clear" func="yes">
-			<Overload retVal="~[]Type" >
-				<Param name="t T" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="close" func="yes">
-			<Overload retVal="" >
-				<Param name="c chan&lt;- Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="complex" func="yes">
-			<Overload retVal="ComplexType" >
-				<Param name="r" />
-				<Param name="i FloatType" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="copy" func="yes">
-			<Overload retVal="int" >
-				<Param name="dst" />
-				<Param name="src []Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="delete" func="yes">
-			<Overload retVal="" >
-				<Param name="m map[Type]Type1" />
-				<Param name="key Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="imag" func="yes">
-			<Overload retVal="FloatType" >
-				<Param name="c ComplexType" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="len" func="yes">
-			<Overload retVal="int" >
-				<Param name="v Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="make" func="yes">
-			<Overload retVal="Type" >
-				<Param name="Type" />
-				<Param name="size IntegerType" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="new" func="yes">
-			<Overload retVal="*Type" >
-				<Param name="Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="panic" func="yes">
-			<Overload retVal="" >
-				<Param name="v interface{}" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="print" func="yes">
-			<Overload retVal="" >
-				<Param name="args ...Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="println" func="yes">
-			<Overload retVal="" >
-				<Param name="args ...Type" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="real" func="yes">
-			<Overload retVal="FloatType" >
-				<Param name="c ComplexType" />
-			</Overload>
-		</KeyWord>
-		<KeyWord name="recover" func="yes">
-			<Overload retVal="interface{}" >
-			</Overload>
-		</KeyWord>
-		<KeyWord name="ComplexType" />
-		<KeyWord name="FloatType" />
-		<KeyWord name="IntegerType" />
-		<KeyWord name="Type" />
-		<KeyWord name="Type1" />
-		<KeyWord name="any" />
-		<KeyWord name="bool" />
-		<KeyWord name="byte" />
-		<KeyWord name="comparable" />
-		<KeyWord name="complex128" />
-		<KeyWord name="complex64" />
-		<KeyWord name="error" />
-		<KeyWord name="float32" />
-		<KeyWord name="float64" />
-		<KeyWord name="int" />
-		<KeyWord name="int16" />
-		<KeyWord name="int32" />
-		<KeyWord name="int64" />
-		<KeyWord name="int8" />
-		<KeyWord name="rune" />
-		<KeyWord name="string" />
-		<KeyWord name="uint" />
-		<KeyWord name="uint16" />
-		<KeyWord name="uint32" />
-		<KeyWord name="uint64" />
-		<KeyWord name="uint8" />
-		<KeyWord name="uintptr" />
-		<KeyWord name="chan" />
-		<KeyWord name="const" />
-		<KeyWord name="func" />
-		<KeyWord name="interface" />
-		<KeyWord name="map" />
-		<KeyWord name="package" />
-		<KeyWord name="struct" />
-		<KeyWord name="type" />
-		<KeyWord name="var" />
-	</AutoComplete>
+ <AutoComplete>
+  <Environment ignoreCase="no" startFunc="(" stopFunc=")" paramSeparator="," terminal=";"/>
+  <KeyWord name="Abs" func="yes">
+   <Overload retVal="Duration" descr="time, Duration"/>
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+   <Overload retVal="(string, error)" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Acos" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Acosh" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Add" func="yes">
+   <Overload retVal="" descr="net/http, Header"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="" descr="sync, *WaitGroup"><Param name="int"/></Overload>
+   <Overload retVal="Time" descr="time, Time"><Param name="Duration"/></Overload>
+  </KeyWord>
+  <KeyWord name="AddCookie" func="yes">
+   <Overload retVal="" descr="net/http, *Request"><Param name="*Cookie"/></Overload>
+  </KeyWord>
+  <KeyWord name="AddDate" func="yes">
+   <Overload retVal="Time" descr="time, Time"><Param name="int"/><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="AddInsecureBypassPattern" func="yes">
+   <Overload retVal="" descr="net/http, *CrossOriginProtection"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="AddTrustedOrigin" func="yes">
+   <Overload retVal="error" descr="net/http, *CrossOriginProtection"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="After" func="yes">
+   <Overload retVal="&lt;-chan Time" descr="time"><Param name="Duration"/></Overload>
+   <Overload retVal="bool" descr="time, Time"><Param name="Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="AfterFunc" func="yes">
+   <Overload retVal="func() bool" descr="context"><Param name="Context"/><Param name="func()"/></Overload>
+   <Overload retVal="*Timer" descr="time"><Param name="Duration"/><Param name="func()"/></Overload>
+  </KeyWord>
+  <KeyWord name="All" func="yes">
+   <Overload retVal="2 }, $1 comparable, $2 interface{}]($0) iter.Seq2[$1, $2]" descr="maps"/>
+   <Overload retVal="1 }, $1 interface{}]($0) iter.Seq2[int, $1]" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="AllowQuerySemicolons" func="yes">
+   <Overload retVal="Handler" descr="net/http"><Param name="Handler"/></Overload>
+  </KeyWord>
+  <KeyWord name="ANSIC"/>
+  <KeyWord name="any"/>
+  <KeyWord name="Append" func="yes">
+   <Overload retVal="[]uint8" descr="fmt"><Param name="[]uint8"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="append" func="yes">
+   <Overload retVal="[]T" descr="built in"><Param name="slice []T"/><Param name="elements ...T"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendBinary" func="yes">
+   <Overload retVal="([]uint8, error)" descr="time, Time"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendBool" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Appendf" func="yes">
+   <Overload retVal="[]uint8" descr="fmt"><Param name="[]uint8"/><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendFloat" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="float64"/><Param name="uint8"/><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendFormat" func="yes">
+   <Overload retVal="[]uint8" descr="time, Time"><Param name="[]uint8"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendInt" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="int64"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Appendln" func="yes">
+   <Overload retVal="[]uint8" descr="fmt"><Param name="[]uint8"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendQuote" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendQuoteRune" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendQuoteRuneToASCII" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendQuoteRuneToGraphic" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendQuoteToASCII" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendQuoteToGraphic" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendSeq" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, iter.Seq[$1]) $0" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="AppendText" func="yes">
+   <Overload retVal="([]uint8, error)" descr="regexp, *Regexp"><Param name="[]uint8"/></Overload>
+   <Overload retVal="([]uint8, error)" descr="time, Time"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="AppendUint" func="yes">
+   <Overload retVal="[]uint8" descr="strconv"><Param name="[]uint8"/><Param name="uint64"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="April"/>
+  <KeyWord name="Args"/>
+  <KeyWord name="As" func="yes">
+   <Overload retVal="bool" descr="errors"><Param name="error"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Asin" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Asinh" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="AsType" func="yes">
+   <Overload retVal="($0, bool)" descr="errors"><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="Atan" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Atan2" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Atanh" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Atoi" func="yes">
+   <Overload retVal="(int, error)" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="August"/>
+  <KeyWord name="Available" func="yes">
+   <Overload retVal="int" descr="bytes, *Buffer"/>
+   <Overload retVal="int" descr="bufio, *Writer"/>
+   <Overload retVal="int" descr="bufio, ReadWriter"/>
+   <Overload retVal="int" descr="net/http, *ClientConn"/>
+  </KeyWord>
+  <KeyWord name="AvailableBuffer" func="yes">
+   <Overload retVal="[]uint8" descr="bytes, *Buffer"/>
+   <Overload retVal="[]uint8" descr="bufio, *Writer"/>
+   <Overload retVal="[]uint8" descr="bufio, ReadWriter"/>
+  </KeyWord>
+  <KeyWord name="Background" func="yes">
+   <Overload retVal="Context" descr="context"/>
+  </KeyWord>
+  <KeyWord name="Backward" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0) iter.Seq2[int, $1]" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Base" func="yes">
+   <Overload retVal="string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="BasicAuth" func="yes">
+   <Overload retVal="(string, string, bool)" descr="net/http, *Request"/>
+  </KeyWord>
+  <KeyWord name="Before" func="yes">
+   <Overload retVal="bool" descr="time, Time"><Param name="Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="BinarySearch" func="yes">
+   <Overload retVal="1 }, $1 cmp.Ordered]($0, $1) (int, bool)" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="BinarySearchFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}, $2 interface{}]($0, $2, func($1, $2) int) (int, bool)" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="bool"/>
+  <KeyWord name="break"/>
+  <KeyWord name="Broadcast" func="yes">
+   <Overload retVal="" descr="sync, *Cond"/>
+  </KeyWord>
+  <KeyWord name="Buffer" func="yes">
+   <Overload retVal="" descr="bufio, *Scanner"><Param name="[]uint8"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Buffered" func="yes">
+   <Overload retVal="io.Reader" descr="encoding/json, *Decoder"/>
+   <Overload retVal="int" descr="bufio, *Reader"/>
+   <Overload retVal="int" descr="bufio, *Writer"/>
+  </KeyWord>
+  <KeyWord name="bufio"/>
+  <KeyWord name="Builder"/>
+  <KeyWord name="byte"/>
+  <KeyWord name="ByteReader"/>
+  <KeyWord name="Bytes" func="yes">
+   <Overload retVal="[]uint8" descr="bufio, *Scanner"/>
+   <Overload retVal="[]uint8" descr="bytes, *Buffer"/>
+  </KeyWord>
+  <KeyWord name="bytes"/>
+  <KeyWord name="ByteScanner"/>
+  <KeyWord name="ByteWriter"/>
+  <KeyWord name="CallMethodsWithLegacySemantics" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="CanBackquote" func="yes">
+   <Overload retVal="bool" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CancelCauseFunc"/>
+  <KeyWord name="Canceled"/>
+  <KeyWord name="CancelFunc"/>
+  <KeyWord name="CancelRequest" func="yes">
+   <Overload retVal="" descr="net/http, *Transport"><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="CanonicalHeaderKey" func="yes">
+   <Overload retVal="string" descr="net/http"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Cap" func="yes">
+   <Overload retVal="int" descr="strings, *Builder"/>
+   <Overload retVal="int" descr="bytes, *Buffer"/>
+  </KeyWord>
+  <KeyWord name="cap" func="yes">
+   <Overload retVal="int" descr="built in"><Param name="v T"/></Overload>
+  </KeyWord>
+  <KeyWord name="case"/>
+  <KeyWord name="Cause" func="yes">
+   <Overload retVal="error" descr="context"><Param name="Context"/></Overload>
+  </KeyWord>
+  <KeyWord name="Cbrt" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Ceil" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="chan"/>
+  <KeyWord name="Chdir" func="yes">
+   <Overload retVal="error" descr="os"><Param name="string"/></Overload>
+   <Overload retVal="error" descr="os, *File"/>
+  </KeyWord>
+  <KeyWord name="Check" func="yes">
+   <Overload retVal="error" descr="net/http, *CrossOriginProtection"><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="Chmod" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os, *File"><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="FileMode"/></Overload>
+   <Overload retVal="error" descr="os, *File"><Param name="FileMode"/></Overload>
+  </KeyWord>
+  <KeyWord name="Chown" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="error" descr="os, *File"><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Chtimes" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="time.Time"/><Param name="time.Time"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="time.Time"/><Param name="time.Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="Chunk" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, int) iter.Seq[$0]" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Clean" func="yes">
+   <Overload retVal="string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Clear" func="yes">
+   <Overload retVal="" descr="sync, *Map"/>
+  </KeyWord>
+  <KeyWord name="clear" func="yes">
+   <Overload retVal="" descr="built in"><Param name="v map or slice"/></Overload>
+  </KeyWord>
+  <KeyWord name="Clearenv" func="yes">
+   <Overload retVal="" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Client"/>
+  <KeyWord name="ClientConn"/>
+  <KeyWord name="Clip" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0) $0" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Clock" func="yes">
+   <Overload retVal="(int, int, int)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Clone" func="yes">
+   <Overload retVal="Header" descr="net/http, Header"/>
+   <Overload retVal="*Request" descr="net/http, *Request"><Param name="context.Context"/></Overload>
+   <Overload retVal="*Transport" descr="net/http, *Transport"/>
+   <Overload retVal="2 }, $1 comparable, $2 interface{}]($0) $0" descr="maps"/>
+   <Overload retVal="1 }, $1 interface{}]($0) $0" descr="slices"/>
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Close" func="yes">
+   <Overload retVal="error" descr="net/http, *Server"/>
+   <Overload retVal="error" descr="os, *Root"/>
+   <Overload retVal="error" descr="io, *PipeReader"/>
+   <Overload retVal="error" descr="io, *PipeWriter"/>
+   <Overload retVal="error" descr="os, *File"/>
+   <Overload retVal="error" descr="net/http, *ClientConn"/>
+  </KeyWord>
+  <KeyWord name="close" func="yes">
+   <Overload retVal="" descr="built in"><Param name="c chan&lt;- T"/></Overload>
+  </KeyWord>
+  <KeyWord name="CloseIdleConnections" func="yes">
+   <Overload retVal="" descr="net/http, *Transport"/>
+   <Overload retVal="" descr="net/http, *Client"/>
+  </KeyWord>
+  <KeyWord name="CloseNotifier"/>
+  <KeyWord name="Closer"/>
+  <KeyWord name="CloseWithError" func="yes">
+   <Overload retVal="error" descr="io, *PipeReader"><Param name="error"/></Overload>
+   <Overload retVal="error" descr="io, *PipeWriter"><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="Collect" func="yes">
+   <Overload retVal="map[$0]$1" descr="maps"><Param name="iter.Seq2[$0, $1]"/></Overload>
+   <Overload retVal="[]$0" descr="slices"><Param name="iter.Seq[$0]"/></Overload>
+  </KeyWord>
+  <KeyWord name="Compact" func="yes">
+   <Overload retVal="1 }, $1 comparable]($0) $0" descr="slices"/>
+   <Overload retVal="error" descr="encoding/json"><Param name="*bytes.Buffer"/><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="CompactFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, func($1, $1) bool) $0" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="comparable"/>
+  <KeyWord name="Compare" func="yes">
+   <Overload retVal="1 }, $1 cmp.Ordered]($0, $0) int" descr="slices"/>
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="int" descr="time, Time"><Param name="Time"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CompareAndDelete" func="yes">
+   <Overload retVal="bool" descr="sync, *Map"><Param name="interface{}"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="CompareAndSwap" func="yes">
+   <Overload retVal="bool" descr="sync, *Map"><Param name="interface{}"/><Param name="interface{}"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="CompareFunc" func="yes">
+   <Overload retVal="2 }, $1 interface{ ~[]$3 }, $2 interface{}, $3 interface{}]($0, $1, func($2, $3) int) int" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Compile" func="yes">
+   <Overload retVal="(*Regexp, error)" descr="regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CompilePOSIX" func="yes">
+   <Overload retVal="(*Regexp, error)" descr="regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="complex"/>
+  <KeyWord name="complex128"/>
+  <KeyWord name="complex64"/>
+  <KeyWord name="Concat" func="yes">
+   <Overload retVal="1 }, $1 interface{}](...$0) $0" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Cond"/>
+  <KeyWord name="ConnState"/>
+  <KeyWord name="const"/>
+  <KeyWord name="Contains" func="yes">
+   <Overload retVal="1 }, $1 comparable]($0, $1) bool" descr="slices"/>
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="bool" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ContainsAny" func="yes">
+   <Overload retVal="bool" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ContainsFunc" func="yes">
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="1 }, $1 interface{}]($0, func($1) bool) bool" descr="slices"/>
+   <Overload retVal="bool" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="ContainsRune" func="yes">
+   <Overload retVal="bool" descr="strings"><Param name="string"/><Param name="int32"/></Overload>
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="Context" func="yes">
+   <Overload retVal="context.Context" descr="net/http, *Request"/>
+  </KeyWord>
+  <KeyWord name="context"/>
+  <KeyWord name="continue"/>
+  <KeyWord name="Cookie" func="yes">
+   <Overload retVal="(*Cookie, error)" descr="net/http, *Request"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CookieJar"/>
+  <KeyWord name="Cookies" func="yes">
+   <Overload retVal="[]*Cookie" descr="net/http, *Request"/>
+   <Overload retVal="[]*Cookie" descr="net/http, *Response"/>
+  </KeyWord>
+  <KeyWord name="CookiesNamed" func="yes">
+   <Overload retVal="[]*Cookie" descr="net/http, *Request"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Copy" func="yes">
+   <Overload retVal="3 }, $1 interface{ ~map[$2]$3 }, $2 comparable, $3 interface{}]($0, $1)" descr="maps"/>
+   <Overload retVal="(int64, error)" descr="io"><Param name="Writer"/><Param name="Reader"/></Overload>
+   <Overload retVal="*Regexp" descr="regexp, *Regexp"/>
+  </KeyWord>
+  <KeyWord name="copy" func="yes">
+   <Overload retVal="int" descr="built in"><Param name="target"/><Param name="source []T"/></Overload>
+  </KeyWord>
+  <KeyWord name="CopyBuffer" func="yes">
+   <Overload retVal="(int64, error)" descr="io"><Param name="Writer"/><Param name="Reader"/><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="CopyFS" func="yes">
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="fs.FS"/></Overload>
+  </KeyWord>
+  <KeyWord name="CopyN" func="yes">
+   <Overload retVal="(int64, error)" descr="io"><Param name="Writer"/><Param name="Reader"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Copysign" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Cos" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Cosh" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Count" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Create" func="yes">
+   <Overload retVal="(*File, error)" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="(*File, error)" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CreateTemp" func="yes">
+   <Overload retVal="(*File, error)" descr="os"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CrossOriginProtection"/>
+  <KeyWord name="Cut" func="yes">
+   <Overload retVal="([]uint8, []uint8, bool)" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="(string, string, bool)" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CutLast" func="yes">
+   <Overload retVal="([]uint8, []uint8, bool)" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="(string, string, bool)" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CutPrefix" func="yes">
+   <Overload retVal="([]uint8, bool)" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="(string, bool)" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="CutSuffix" func="yes">
+   <Overload retVal="([]uint8, bool)" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="(string, bool)" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Date" func="yes">
+   <Overload retVal="Time" descr="time"><Param name="int"/><Param name="Month"/><Param name="int"/><Param name="int"/><Param name="int"/><Param name="int"/><Param name="int"/><Param name="*Location"/></Overload>
+   <Overload retVal="(int, Month, int)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="DateOnly"/>
+  <KeyWord name="DateTime"/>
+  <KeyWord name="Day" func="yes">
+   <Overload retVal="int" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="DeadlineExceeded"/>
+  <KeyWord name="December"/>
+  <KeyWord name="Decode" func="yes">
+   <Overload retVal="error" descr="encoding/json, *Decoder"><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Decoder"/>
+  <KeyWord name="Default" func="yes">
+   <Overload retVal="*Logger" descr="log"/>
+  </KeyWord>
+  <KeyWord name="default"/>
+  <KeyWord name="DefaultClient"/>
+  <KeyWord name="DefaultMaxHeaderBytes"/>
+  <KeyWord name="DefaultMaxHeaderValueCount"/>
+  <KeyWord name="DefaultMaxIdleConnsPerHost"/>
+  <KeyWord name="DefaultOptionsV1" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"/>
+  </KeyWord>
+  <KeyWord name="DefaultServeMux"/>
+  <KeyWord name="DefaultTransport"/>
+  <KeyWord name="defer"/>
+  <KeyWord name="Del" func="yes">
+   <Overload retVal="" descr="net/http, Header"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Delete" func="yes">
+   <Overload retVal="" descr="sync, *Map"><Param name="interface{}"/></Overload>
+   <Overload retVal="1 }, $1 interface{}]($0, int, int) $0" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="delete" func="yes">
+   <Overload retVal="" descr="built in"><Param name="m map[K]V"/><Param name="key K"/></Overload>
+  </KeyWord>
+  <KeyWord name="DeleteFunc" func="yes">
+   <Overload retVal="2 }, $1 comparable, $2 interface{}]($0, func($1, $2) bool)" descr="maps"/>
+   <Overload retVal="1 }, $1 interface{}]($0, func($1) bool) $0" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Delim"/>
+  <KeyWord name="DetectContentType" func="yes">
+   <Overload retVal="string" descr="net/http"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="DevNull"/>
+  <KeyWord name="Dim" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Dir" func="yes">
+   <Overload retVal="string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="DirEntry"/>
+  <KeyWord name="DirFS" func="yes">
+   <Overload retVal="fs.FS" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="DisallowUnknownFields" func="yes">
+   <Overload retVal="" descr="encoding/json, *Decoder"/>
+  </KeyWord>
+  <KeyWord name="Discard" func="yes">
+   <Overload retVal="(int, error)" descr="bufio, *Reader"><Param name="int"/></Overload>
+   <Overload retVal="(int, error)" descr="bufio, ReadWriter"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Do" func="yes">
+   <Overload retVal="(*Response, error)" descr="net/http, *Client"><Param name="*Request"/></Overload>
+   <Overload retVal="" descr="sync, *Once"><Param name="func()"/></Overload>
+  </KeyWord>
+  <KeyWord name="Done" func="yes">
+   <Overload retVal="" descr="sync, *WaitGroup"/>
+  </KeyWord>
+  <KeyWord name="Duration"/>
+  <KeyWord name="E"/>
+  <KeyWord name="else"/>
+  <KeyWord name="EnableFullDuplex" func="yes">
+   <Overload retVal="error" descr="net/http, *ResponseController"/>
+  </KeyWord>
+  <KeyWord name="Encode" func="yes">
+   <Overload retVal="error" descr="encoding/json, *Encoder"><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Encoder"/>
+  <KeyWord name="Environ" func="yes">
+   <Overload retVal="[]string" descr="os"/>
+  </KeyWord>
+  <KeyWord name="EOF"/>
+  <KeyWord name="Equal" func="yes">
+   <Overload retVal="3 }, $1 interface{ ~map[$2]$3 }, $2 comparable, $3 comparable]($0, $1) bool" descr="maps"/>
+   <Overload retVal="1 }, $1 comparable]($0, $0) bool" descr="slices"/>
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="bool" descr="time, Time"><Param name="Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="EqualFold" func="yes">
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="bool" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="EqualFunc" func="yes">
+   <Overload retVal="3 }, $1 interface{ ~map[$2]$4 }, $2 comparable, $3 interface{}, $4 interface{}]($0, $1, func($3, $4) bool) bool" descr="maps"/>
+   <Overload retVal="2 }, $1 interface{ ~[]$3 }, $2 interface{}, $3 interface{}]($0, $1, func($2, $3) bool) bool" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Erf" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Erfc" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Erfcinv" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Erfinv" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Err" func="yes">
+   <Overload retVal="error" descr="bufio, *Scanner"/>
+   <Overload retVal="error" descr="net/http, *ClientConn"/>
+  </KeyWord>
+  <KeyWord name="ErrAbortHandler"/>
+  <KeyWord name="ErrAdvanceTooFar"/>
+  <KeyWord name="ErrBadPattern"/>
+  <KeyWord name="ErrBadReadCount"/>
+  <KeyWord name="ErrBodyNotAllowed"/>
+  <KeyWord name="ErrBodyReadAfterClose"/>
+  <KeyWord name="ErrBufferFull"/>
+  <KeyWord name="ErrClosed"/>
+  <KeyWord name="ErrClosedPipe"/>
+  <KeyWord name="ErrContentLength"/>
+  <KeyWord name="ErrDeadlineExceeded"/>
+  <KeyWord name="ErrExist"/>
+  <KeyWord name="ErrFinalToken"/>
+  <KeyWord name="ErrHandlerTimeout"/>
+  <KeyWord name="ErrHeaderTooLong"/>
+  <KeyWord name="ErrHijacked"/>
+  <KeyWord name="ErrInvalid"/>
+  <KeyWord name="ErrInvalidUnreadByte"/>
+  <KeyWord name="ErrInvalidUnreadRune"/>
+  <KeyWord name="ErrLineTooLong"/>
+  <KeyWord name="ErrMissingBoundary"/>
+  <KeyWord name="ErrMissingContentLength"/>
+  <KeyWord name="ErrMissingFile"/>
+  <KeyWord name="ErrNegativeAdvance"/>
+  <KeyWord name="ErrNegativeCount"/>
+  <KeyWord name="ErrNoCookie"/>
+  <KeyWord name="ErrNoDeadline"/>
+  <KeyWord name="ErrNoHandle"/>
+  <KeyWord name="ErrNoLocation"/>
+  <KeyWord name="ErrNoProgress"/>
+  <KeyWord name="ErrNotExist"/>
+  <KeyWord name="ErrNotMultipart"/>
+  <KeyWord name="ErrNotSupported"/>
+  <KeyWord name="Error" func="yes">
+   <Overload retVal="string" descr="net/http, *MaxBytesError"/>
+   <Overload retVal="string" descr="encoding/json, *InvalidUTF8Error"/>
+   <Overload retVal="string" descr="encoding/json, *InvalidUnmarshalError"/>
+   <Overload retVal="string" descr="encoding/json, *MarshalerError"/>
+   <Overload retVal="string" descr="encoding/json, *SyntaxError"/>
+   <Overload retVal="string" descr="encoding/json, *UnmarshalFieldError"/>
+   <Overload retVal="string" descr="encoding/json, *UnmarshalTypeError"/>
+   <Overload retVal="string" descr="encoding/json, *UnsupportedTypeError"/>
+   <Overload retVal="string" descr="encoding/json, *UnsupportedValueError"/>
+   <Overload retVal="" descr="net/http"><Param name="ResponseWriter"/><Param name="string"/><Param name="int"/></Overload>
+   <Overload retVal="string" descr="net/http, *ProtocolError"/>
+   <Overload retVal="string" descr="os, *LinkError"/>
+  </KeyWord>
+  <KeyWord name="error"/>
+  <KeyWord name="Errorf" func="yes">
+   <Overload retVal="error" descr="fmt"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="errors"/>
+  <KeyWord name="ErrPermission"/>
+  <KeyWord name="ErrProcessDone"/>
+  <KeyWord name="ErrRange"/>
+  <KeyWord name="ErrSchemeMismatch"/>
+  <KeyWord name="ErrServerClosed"/>
+  <KeyWord name="ErrShortBody"/>
+  <KeyWord name="ErrShortBuffer"/>
+  <KeyWord name="ErrShortWrite"/>
+  <KeyWord name="ErrSkipAltProtocol"/>
+  <KeyWord name="ErrSyntax"/>
+  <KeyWord name="ErrTooLarge"/>
+  <KeyWord name="ErrTooLong"/>
+  <KeyWord name="ErrUnexpectedEOF"/>
+  <KeyWord name="ErrUnexpectedTrailer"/>
+  <KeyWord name="ErrUnsupported"/>
+  <KeyWord name="ErrUseLastResponse"/>
+  <KeyWord name="ErrWriteAfterFlush"/>
+  <KeyWord name="EvalSymlinks" func="yes">
+   <Overload retVal="(string, error)" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Executable" func="yes">
+   <Overload retVal="(string, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Exit" func="yes">
+   <Overload retVal="" descr="os"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="ExitCode" func="yes">
+   <Overload retVal="int" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="Exited" func="yes">
+   <Overload retVal="bool" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="Exp" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Exp2" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Expand" func="yes">
+   <Overload retVal="string" descr="os"><Param name="string"/><Param name="func(string) string"/></Overload>
+   <Overload retVal="[]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="[]uint8"/><Param name="[]uint8"/><Param name="[]int"/></Overload>
+  </KeyWord>
+  <KeyWord name="ExpandEnv" func="yes">
+   <Overload retVal="string" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ExpandString" func="yes">
+   <Overload retVal="[]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="string"/><Param name="string"/><Param name="[]int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Expm1" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Ext" func="yes">
+   <Overload retVal="string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="fallthrough"/>
+  <KeyWord name="false"/>
+  <KeyWord name="Fatal" func="yes">
+   <Overload retVal="" descr="log"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fatalf" func="yes">
+   <Overload retVal="" descr="log"><Param name="string"/><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fatalln" func="yes">
+   <Overload retVal="" descr="log"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fd" func="yes">
+   <Overload retVal="uintptr" descr="os, *File"/>
+  </KeyWord>
+  <KeyWord name="February"/>
+  <KeyWord name="Fields" func="yes">
+   <Overload retVal="[][]uint8" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="[]string" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FieldsFunc" func="yes">
+   <Overload retVal="[][]uint8" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="[]string" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="FieldsFuncSeq" func="yes">
+   <Overload retVal="iter.Seq[[]uint8]" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="iter.Seq[string]" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="FieldsSeq" func="yes">
+   <Overload retVal="iter.Seq[[]uint8]" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="iter.Seq[string]" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="File"/>
+  <KeyWord name="FileInfo"/>
+  <KeyWord name="FileMode"/>
+  <KeyWord name="filepath"/>
+  <KeyWord name="FileServer" func="yes">
+   <Overload retVal="Handler" descr="net/http"><Param name="FileSystem"/></Overload>
+  </KeyWord>
+  <KeyWord name="FileServerFS" func="yes">
+   <Overload retVal="Handler" descr="net/http"><Param name="fs.FS"/></Overload>
+  </KeyWord>
+  <KeyWord name="FileSystem"/>
+  <KeyWord name="Find" func="yes">
+   <Overload retVal="(int, bool)" descr="sort"><Param name="int"/><Param name="func(int) int"/></Overload>
+   <Overload retVal="[]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAll" func="yes">
+   <Overload retVal="[][]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAllIndex" func="yes">
+   <Overload retVal="[][]int" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAllString" func="yes">
+   <Overload retVal="[]string" descr="regexp, *Regexp"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAllStringIndex" func="yes">
+   <Overload retVal="[][]int" descr="regexp, *Regexp"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAllStringSubmatch" func="yes">
+   <Overload retVal="[][]string" descr="regexp, *Regexp"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAllStringSubmatchIndex" func="yes">
+   <Overload retVal="[][]int" descr="regexp, *Regexp"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAllSubmatch" func="yes">
+   <Overload retVal="[][][]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindAllSubmatchIndex" func="yes">
+   <Overload retVal="[][]int" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindIndex" func="yes">
+   <Overload retVal="[]int" descr="regexp, *Regexp"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindProcess" func="yes">
+   <Overload retVal="(*Process, error)" descr="os"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindReaderIndex" func="yes">
+   <Overload retVal="[]int" descr="regexp, *Regexp"><Param name="io.RuneReader"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindReaderSubmatchIndex" func="yes">
+   <Overload retVal="[]int" descr="regexp, *Regexp"><Param name="io.RuneReader"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindString" func="yes">
+   <Overload retVal="string" descr="regexp, *Regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindStringIndex" func="yes">
+   <Overload retVal="[]int" descr="regexp, *Regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindStringSubmatch" func="yes">
+   <Overload retVal="[]string" descr="regexp, *Regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindStringSubmatchIndex" func="yes">
+   <Overload retVal="[]int" descr="regexp, *Regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindSubmatch" func="yes">
+   <Overload retVal="[][]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="FindSubmatchIndex" func="yes">
+   <Overload retVal="[]int" descr="regexp, *Regexp"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="FixedZone" func="yes">
+   <Overload retVal="*Location" descr="time"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Flags" func="yes">
+   <Overload retVal="int" descr="log"/>
+   <Overload retVal="int" descr="log, *Logger"/>
+  </KeyWord>
+  <KeyWord name="float32"/>
+  <KeyWord name="Float32bits" func="yes">
+   <Overload retVal="uint32" descr="math"><Param name="float32"/></Overload>
+  </KeyWord>
+  <KeyWord name="Float32frombits" func="yes">
+   <Overload retVal="float32" descr="math"><Param name="uint32"/></Overload>
+  </KeyWord>
+  <KeyWord name="Float64" func="yes">
+   <Overload retVal="(float64, error)" descr="encoding/json, Number"/>
+  </KeyWord>
+  <KeyWord name="float64"/>
+  <KeyWord name="Float64bits" func="yes">
+   <Overload retVal="uint64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Float64frombits" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="uint64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Float64s" func="yes">
+   <Overload retVal="" descr="sort"><Param name="[]float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Float64sAreSorted" func="yes">
+   <Overload retVal="bool" descr="sort"><Param name="[]float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Float64Slice"/>
+  <KeyWord name="Floor" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Flush" func="yes">
+   <Overload retVal="error" descr="bufio, *Writer"/>
+   <Overload retVal="error" descr="bufio, ReadWriter"/>
+   <Overload retVal="error" descr="net/http, *ResponseController"/>
+  </KeyWord>
+  <KeyWord name="Flusher"/>
+  <KeyWord name="FMA" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="fmt"/>
+  <KeyWord name="for"/>
+  <KeyWord name="Format" func="yes">
+   <Overload retVal="string" descr="time, Time"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatBool" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatByteArrayAsArray" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatBytesWithLegacySemantics" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatComplex" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="complex128"/><Param name="uint8"/><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatDurationAsNano" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatFloat" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="float64"/><Param name="uint8"/><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatInt" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="int64"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormatString" func="yes">
+   <Overload retVal="string" descr="fmt"><Param name="State"/><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="Formatter"/>
+  <KeyWord name="FormatUint" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="uint64"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormFile" func="yes">
+   <Overload retVal="(multipart.File, *multipart.FileHeader, error)" descr="net/http, *Request"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FormValue" func="yes">
+   <Overload retVal="string" descr="net/http, *Request"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fprint" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="io.Writer"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fprintf" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="io.Writer"/><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fprintln" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="io.Writer"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Frexp" func="yes">
+   <Overload retVal="(float64, int)" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Friday"/>
+  <KeyWord name="FromSlash" func="yes">
+   <Overload retVal="string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="FS" func="yes">
+   <Overload retVal="fs.FS" descr="os, *Root"/>
+   <Overload retVal="FileSystem" descr="net/http"><Param name="fs.FS"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fscan" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="io.Reader"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fscanf" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="io.Reader"/><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Fscanln" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="io.Reader"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="func"/>
+  <KeyWord name="Gamma" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Get" func="yes">
+   <Overload retVal="(*Response, error)" descr="net/http"><Param name="string"/></Overload>
+   <Overload retVal="(*Response, error)" descr="net/http, *Client"><Param name="string"/></Overload>
+   <Overload retVal="string" descr="net/http, Header"><Param name="string"/></Overload>
+   <Overload retVal="interface{}" descr="sync, *Pool"/>
+  </KeyWord>
+  <KeyWord name="Getegid" func="yes">
+   <Overload retVal="int" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getenv" func="yes">
+   <Overload retVal="string" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Geteuid" func="yes">
+   <Overload retVal="int" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getgid" func="yes">
+   <Overload retVal="int" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getgroups" func="yes">
+   <Overload retVal="([]int, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getpagesize" func="yes">
+   <Overload retVal="int" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getpid" func="yes">
+   <Overload retVal="int" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getppid" func="yes">
+   <Overload retVal="int" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getuid" func="yes">
+   <Overload retVal="int" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Getwd" func="yes">
+   <Overload retVal="(string, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Glob" func="yes">
+   <Overload retVal="([]string, error)" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Go" func="yes">
+   <Overload retVal="" descr="sync, *WaitGroup"><Param name="func()"/></Overload>
+  </KeyWord>
+  <KeyWord name="go"/>
+  <KeyWord name="GobDecode" func="yes">
+   <Overload retVal="error" descr="time, *Time"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="GobEncode" func="yes">
+   <Overload retVal="([]uint8, error)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="GoString" func="yes">
+   <Overload retVal="string" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="GoStringer"/>
+  <KeyWord name="goto"/>
+  <KeyWord name="Grow" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, int) $0" descr="slices"/>
+   <Overload retVal="" descr="bytes, *Buffer"><Param name="int"/></Overload>
+   <Overload retVal="" descr="strings, *Builder"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Handle" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="string"/><Param name="Handler"/></Overload>
+   <Overload retVal="" descr="net/http, *ServeMux"><Param name="string"/><Param name="Handler"/></Overload>
+  </KeyWord>
+  <KeyWord name="HandleFunc" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="string"/><Param name="func(ResponseWriter, *Request)"/></Overload>
+   <Overload retVal="" descr="net/http, *ServeMux"><Param name="string"/><Param name="func(ResponseWriter, *Request)"/></Overload>
+  </KeyWord>
+  <KeyWord name="Handler" func="yes">
+   <Overload retVal="Handler" descr="net/http, *CrossOriginProtection"><Param name="Handler"/></Overload>
+   <Overload retVal="(Handler, string)" descr="net/http, *ServeMux"><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="HandlerFunc"/>
+  <KeyWord name="HasPrefix" func="yes">
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="bool" descr="path/filepath"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="bool" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="HasSuffix" func="yes">
+   <Overload retVal="bool" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="bool" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Head" func="yes">
+   <Overload retVal="(*Response, error)" descr="net/http"><Param name="string"/></Overload>
+   <Overload retVal="(*Response, error)" descr="net/http, *Client"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Header"/>
+  <KeyWord name="Hijack" func="yes">
+   <Overload retVal="(net.Conn, *bufio.ReadWriter, error)" descr="net/http, *ResponseController"/>
+  </KeyWord>
+  <KeyWord name="Hijacker"/>
+  <KeyWord name="Hostname" func="yes">
+   <Overload retVal="(string, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Hour" func="yes">
+   <Overload retVal="int" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Hours" func="yes">
+   <Overload retVal="float64" descr="time, Duration"/>
+  </KeyWord>
+  <KeyWord name="HTMLEscape" func="yes">
+   <Overload retVal="" descr="encoding/json"><Param name="*bytes.Buffer"/><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="http"/>
+  <KeyWord name="HTTP1" func="yes">
+   <Overload retVal="bool" descr="net/http, Protocols"/>
+  </KeyWord>
+  <KeyWord name="HTTP2" func="yes">
+   <Overload retVal="bool" descr="net/http, Protocols"/>
+  </KeyWord>
+  <KeyWord name="HTTP2Config"/>
+  <KeyWord name="Hypot" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="if"/>
+  <KeyWord name="Ilogb" func="yes">
+   <Overload retVal="int" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="imag"/>
+  <KeyWord name="import"/>
+  <KeyWord name="In" func="yes">
+   <Overload retVal="Time" descr="time, Time"><Param name="*Location"/></Overload>
+  </KeyWord>
+  <KeyWord name="Indent" func="yes">
+   <Overload retVal="error" descr="encoding/json"><Param name="*bytes.Buffer"/><Param name="[]uint8"/><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Index" func="yes">
+   <Overload retVal="1 }, $1 comparable]($0, $1) int" descr="slices"/>
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="IndexAny" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="string"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="IndexByte" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="uint8"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="IndexFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, func($1) bool) int" descr="slices"/>
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="IndexRune" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="int32"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="Inf" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="InFlight" func="yes">
+   <Overload retVal="int" descr="net/http, *ClientConn"/>
+  </KeyWord>
+  <KeyWord name="InputOffset" func="yes">
+   <Overload retVal="int64" descr="encoding/json, *Decoder"/>
+  </KeyWord>
+  <KeyWord name="Insert" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, int, ...$1) $0" descr="slices"/>
+   <Overload retVal="2 }, $1 comparable, $2 interface{}]($0, iter.Seq2[$1, $2])" descr="maps"/>
+  </KeyWord>
+  <KeyWord name="int"/>
+  <KeyWord name="int16"/>
+  <KeyWord name="int32"/>
+  <KeyWord name="Int64" func="yes">
+   <Overload retVal="(int64, error)" descr="encoding/json, Number"/>
+  </KeyWord>
+  <KeyWord name="int64"/>
+  <KeyWord name="int8"/>
+  <KeyWord name="Interface"/>
+  <KeyWord name="interface"/>
+  <KeyWord name="Interrupt"/>
+  <KeyWord name="Ints" func="yes">
+   <Overload retVal="" descr="sort"><Param name="[]int"/></Overload>
+  </KeyWord>
+  <KeyWord name="IntsAreSorted" func="yes">
+   <Overload retVal="bool" descr="sort"><Param name="[]int"/></Overload>
+  </KeyWord>
+  <KeyWord name="IntSize"/>
+  <KeyWord name="IntSlice"/>
+  <KeyWord name="InvalidUnmarshalError"/>
+  <KeyWord name="InvalidUTF8Error"/>
+  <KeyWord name="io"/>
+  <KeyWord name="iota"/>
+  <KeyWord name="Is" func="yes">
+   <Overload retVal="bool" descr="errors"><Param name="error"/><Param name="error"/></Overload>
+   <Overload retVal="bool" descr="net/http, *ProtocolError"><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsAbs" func="yes">
+   <Overload retVal="bool" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsDir" func="yes">
+   <Overload retVal="bool" descr="os, FileMode"/>
+  </KeyWord>
+  <KeyWord name="IsDST" func="yes">
+   <Overload retVal="bool" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="IsExist" func="yes">
+   <Overload retVal="bool" descr="os"><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsGraphic" func="yes">
+   <Overload retVal="bool" descr="strconv"><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsInf" func="yes">
+   <Overload retVal="bool" descr="math"><Param name="float64"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsLocal" func="yes">
+   <Overload retVal="bool" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsNaN" func="yes">
+   <Overload retVal="bool" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsNotExist" func="yes">
+   <Overload retVal="bool" descr="os"><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="ISOWeek" func="yes">
+   <Overload retVal="(int, int)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="IsPathSeparator" func="yes">
+   <Overload retVal="bool" descr="os"><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsPermission" func="yes">
+   <Overload retVal="bool" descr="os"><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsPrint" func="yes">
+   <Overload retVal="bool" descr="strconv"><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsRegular" func="yes">
+   <Overload retVal="bool" descr="os, FileMode"/>
+  </KeyWord>
+  <KeyWord name="IsSorted" func="yes">
+   <Overload retVal="1 }, $1 cmp.Ordered]($0) bool" descr="slices"/>
+   <Overload retVal="bool" descr="sort"><Param name="Interface"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsSortedFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, func($1, $1) int) bool" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="IsTimeout" func="yes">
+   <Overload retVal="bool" descr="os"><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="IsZero" func="yes">
+   <Overload retVal="bool" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Itoa" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="J0" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="J1" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="January"/>
+  <KeyWord name="Jn" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="int"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Join" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[][]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="path/filepath"><Param name="...string"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="[]string"/><Param name="string"/></Overload>
+   <Overload retVal="error" descr="errors"><Param name="...error"/></Overload>
+  </KeyWord>
+  <KeyWord name="json"/>
+  <KeyWord name="July"/>
+  <KeyWord name="June"/>
+  <KeyWord name="Keys" func="yes">
+   <Overload retVal="2 }, $1 comparable, $2 interface{}]($0) iter.Seq[$1]" descr="maps"/>
+  </KeyWord>
+  <KeyWord name="Kill" func="yes">
+   <Overload retVal="error" descr="os, *Process"/>
+  </KeyWord>
+  <KeyWord name="Kitchen"/>
+  <KeyWord name="LastIndex" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="LastIndexAny" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="string"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="LastIndexByte" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="uint8"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="LastIndexFunc" func="yes">
+   <Overload retVal="int" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="int" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Layout"/>
+  <KeyWord name="Lchown" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Ldate"/>
+  <KeyWord name="Ldexp" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Len" func="yes">
+   <Overload retVal="int" descr="bytes, *Buffer"/>
+   <Overload retVal="int" descr="bytes, *Reader"/>
+   <Overload retVal="int" descr="sort, Float64Slice"/>
+   <Overload retVal="int" descr="sort, IntSlice"/>
+   <Overload retVal="int" descr="sort, StringSlice"/>
+   <Overload retVal="int" descr="strings, *Reader"/>
+   <Overload retVal="int" descr="strings, *Builder"/>
+  </KeyWord>
+  <KeyWord name="len" func="yes">
+   <Overload retVal="int" descr="built in"><Param name="v T"/></Overload>
+  </KeyWord>
+  <KeyWord name="Less" func="yes">
+   <Overload retVal="bool" descr="sort, Float64Slice"><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="bool" descr="sort, IntSlice"><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="bool" descr="sort, StringSlice"><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Lgamma" func="yes">
+   <Overload retVal="(float64, int)" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="LimitedReader"/>
+  <KeyWord name="LimitReader" func="yes">
+   <Overload retVal="Reader" descr="io"><Param name="Reader"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Lines" func="yes">
+   <Overload retVal="iter.Seq[[]uint8]" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="iter.Seq[string]" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Link" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="LinkError"/>
+  <KeyWord name="ListenAndServe" func="yes">
+   <Overload retVal="error" descr="net/http"><Param name="string"/><Param name="Handler"/></Overload>
+   <Overload retVal="error" descr="net/http, *Server"/>
+  </KeyWord>
+  <KeyWord name="ListenAndServeTLS" func="yes">
+   <Overload retVal="error" descr="net/http"><Param name="string"/><Param name="string"/><Param name="string"/><Param name="Handler"/></Overload>
+   <Overload retVal="error" descr="net/http, *Server"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ListSeparator"/>
+  <KeyWord name="LiteralPrefix" func="yes">
+   <Overload retVal="(string, bool)" descr="regexp, *Regexp"/>
+  </KeyWord>
+  <KeyWord name="Llongfile"/>
+  <KeyWord name="Lmicroseconds"/>
+  <KeyWord name="Lmsgprefix"/>
+  <KeyWord name="Ln10"/>
+  <KeyWord name="Ln2"/>
+  <KeyWord name="Load" func="yes">
+   <Overload retVal="(interface{}, bool)" descr="sync, *Map"><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="LoadAndDelete" func="yes">
+   <Overload retVal="(interface{}, bool)" descr="sync, *Map"><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="LoadLocation" func="yes">
+   <Overload retVal="(*Location, error)" descr="time"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="LoadLocationFromTZData" func="yes">
+   <Overload retVal="(*Location, error)" descr="time"><Param name="string"/><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="LoadOrStore" func="yes">
+   <Overload retVal="(interface{}, bool)" descr="sync, *Map"><Param name="interface{}"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Local" func="yes">
+   <Overload retVal="Time" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="LocalAddrContextKey"/>
+  <KeyWord name="Localize" func="yes">
+   <Overload retVal="(string, error)" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Location" func="yes">
+   <Overload retVal="(*url.URL, error)" descr="net/http, *Response"/>
+   <Overload retVal="*Location" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Lock" func="yes">
+   <Overload retVal="" descr="sync, *Mutex"/>
+   <Overload retVal="" descr="sync, *RWMutex"/>
+  </KeyWord>
+  <KeyWord name="Locker"/>
+  <KeyWord name="Log" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="log"/>
+  <KeyWord name="Log10" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Log10E"/>
+  <KeyWord name="Log1p" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Log2" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Log2E"/>
+  <KeyWord name="Logb" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Logger"/>
+  <KeyWord name="Longest" func="yes">
+   <Overload retVal="" descr="regexp, *Regexp"/>
+  </KeyWord>
+  <KeyWord name="LookupEnv" func="yes">
+   <Overload retVal="(string, bool)" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Lshortfile"/>
+  <KeyWord name="Lstat" func="yes">
+   <Overload retVal="(fs.FileInfo, error)" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="(fs.FileInfo, error)" descr="os"><Param name="string"/></Overload>
+   <Overload retVal="(FileInfo, error)" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="LstdFlags"/>
+  <KeyWord name="Ltime"/>
+  <KeyWord name="LUTC"/>
+  <KeyWord name="make" func="yes">
+   <Overload retVal="T" descr="built in"><Param name="type"/><Param name="size ...int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Map" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="func(int32) int32"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="func(int32) int32"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="map"/>
+  <KeyWord name="maps"/>
+  <KeyWord name="March"/>
+  <KeyWord name="Marshal" func="yes">
+   <Overload retVal="([]uint8, error)" descr="encoding/json"><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="MarshalBinary" func="yes">
+   <Overload retVal="([]uint8, error)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Marshaler"/>
+  <KeyWord name="MarshalerError"/>
+  <KeyWord name="MarshalIndent" func="yes">
+   <Overload retVal="([]uint8, error)" descr="encoding/json"><Param name="interface{}"/><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="MarshalJSON" func="yes">
+   <Overload retVal="([]uint8, error)" descr="encoding/json, RawMessage"/>
+   <Overload retVal="([]uint8, error)" descr="encoding/json, *RawMessage"/>
+   <Overload retVal="([]uint8, error)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="MarshalJSONTo" func="yes">
+   <Overload retVal="error" descr="encoding/json, Number"><Param name="*jsontext.Encoder"/></Overload>
+  </KeyWord>
+  <KeyWord name="MarshalText" func="yes">
+   <Overload retVal="([]uint8, error)" descr="regexp, *Regexp"/>
+   <Overload retVal="([]uint8, error)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Match" func="yes">
+   <Overload retVal="(bool, error)" descr="path/filepath"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="(bool, error)" descr="regexp"><Param name="string"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="bool" descr="regexp, *Regexp"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="MatchCaseSensitiveDelimiter" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="MatchReader" func="yes">
+   <Overload retVal="(bool, error)" descr="regexp"><Param name="string"/><Param name="io.RuneReader"/></Overload>
+   <Overload retVal="bool" descr="regexp, *Regexp"><Param name="io.RuneReader"/></Overload>
+  </KeyWord>
+  <KeyWord name="MatchString" func="yes">
+   <Overload retVal="(bool, error)" descr="regexp"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="bool" descr="regexp, *Regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="math"/>
+  <KeyWord name="Max" func="yes">
+   <Overload retVal="1 }, $1 cmp.Ordered]($0) $1" descr="slices"/>
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="max" func="yes">
+   <Overload retVal="T" descr="built in"><Param name="x T"/><Param name="y ...T"/></Overload>
+  </KeyWord>
+  <KeyWord name="MaxBytesError"/>
+  <KeyWord name="MaxBytesHandler" func="yes">
+   <Overload retVal="Handler" descr="net/http"><Param name="Handler"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="MaxBytesReader" func="yes">
+   <Overload retVal="io.ReadCloser" descr="net/http"><Param name="ResponseWriter"/><Param name="io.ReadCloser"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="MaxFloat32"/>
+  <KeyWord name="MaxFloat64"/>
+  <KeyWord name="MaxFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, func($1, $1) int) $1" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="MaxInt"/>
+  <KeyWord name="MaxInt16"/>
+  <KeyWord name="MaxInt32"/>
+  <KeyWord name="MaxInt64"/>
+  <KeyWord name="MaxInt8"/>
+  <KeyWord name="MaxScanTokenSize"/>
+  <KeyWord name="MaxUint"/>
+  <KeyWord name="MaxUint16"/>
+  <KeyWord name="MaxUint32"/>
+  <KeyWord name="MaxUint64"/>
+  <KeyWord name="MaxUint8"/>
+  <KeyWord name="May"/>
+  <KeyWord name="MergeWithLegacySemantics" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="MethodConnect"/>
+  <KeyWord name="MethodDelete"/>
+  <KeyWord name="MethodGet"/>
+  <KeyWord name="MethodHead"/>
+  <KeyWord name="MethodOptions"/>
+  <KeyWord name="MethodPatch"/>
+  <KeyWord name="MethodPost"/>
+  <KeyWord name="MethodPut"/>
+  <KeyWord name="MethodTrace"/>
+  <KeyWord name="Microsecond"/>
+  <KeyWord name="Microseconds" func="yes">
+   <Overload retVal="int64" descr="time, Duration"/>
+  </KeyWord>
+  <KeyWord name="Millisecond"/>
+  <KeyWord name="Milliseconds" func="yes">
+   <Overload retVal="int64" descr="time, Duration"/>
+  </KeyWord>
+  <KeyWord name="Min" func="yes">
+   <Overload retVal="1 }, $1 cmp.Ordered]($0) $1" descr="slices"/>
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="min" func="yes">
+   <Overload retVal="T" descr="built in"><Param name="x T"/><Param name="y ...T"/></Overload>
+  </KeyWord>
+  <KeyWord name="MinFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, func($1, $1) int) $1" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="MinInt"/>
+  <KeyWord name="MinInt16"/>
+  <KeyWord name="MinInt32"/>
+  <KeyWord name="MinInt64"/>
+  <KeyWord name="MinInt8"/>
+  <KeyWord name="MinRead"/>
+  <KeyWord name="Minute" func="yes">
+   <Overload retVal="int" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Minutes" func="yes">
+   <Overload retVal="float64" descr="time, Duration"/>
+  </KeyWord>
+  <KeyWord name="Mkdir" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="FileMode"/></Overload>
+  </KeyWord>
+  <KeyWord name="MkdirAll" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="FileMode"/></Overload>
+  </KeyWord>
+  <KeyWord name="MkdirTemp" func="yes">
+   <Overload retVal="(string, error)" descr="os"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Mod" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="ModeAppend"/>
+  <KeyWord name="ModeCharDevice"/>
+  <KeyWord name="ModeDevice"/>
+  <KeyWord name="ModeDir"/>
+  <KeyWord name="ModeExclusive"/>
+  <KeyWord name="ModeIrregular"/>
+  <KeyWord name="ModeNamedPipe"/>
+  <KeyWord name="ModePerm"/>
+  <KeyWord name="ModeSetgid"/>
+  <KeyWord name="ModeSetuid"/>
+  <KeyWord name="ModeSocket"/>
+  <KeyWord name="ModeSticky"/>
+  <KeyWord name="ModeSymlink"/>
+  <KeyWord name="ModeTemporary"/>
+  <KeyWord name="ModeType"/>
+  <KeyWord name="Modf" func="yes">
+   <Overload retVal="(float64, float64)" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Monday"/>
+  <KeyWord name="Month" func="yes">
+   <Overload retVal="Month" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="More" func="yes">
+   <Overload retVal="bool" descr="encoding/json, *Decoder"/>
+  </KeyWord>
+  <KeyWord name="MultipartReader" func="yes">
+   <Overload retVal="(*multipart.Reader, error)" descr="net/http, *Request"/>
+  </KeyWord>
+  <KeyWord name="MultiReader" func="yes">
+   <Overload retVal="Reader" descr="io"><Param name="...Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="MultiWriter" func="yes">
+   <Overload retVal="Writer" descr="io"><Param name="...Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="MustCompile" func="yes">
+   <Overload retVal="*Regexp" descr="regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="MustCompilePOSIX" func="yes">
+   <Overload retVal="*Regexp" descr="regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Mutex"/>
+  <KeyWord name="Name" func="yes">
+   <Overload retVal="string" descr="os, *Root"/>
+   <Overload retVal="string" descr="os, *File"/>
+  </KeyWord>
+  <KeyWord name="NaN" func="yes">
+   <Overload retVal="float64" descr="math"/>
+  </KeyWord>
+  <KeyWord name="Nanosecond" func="yes">
+   <Overload retVal="int" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Nanoseconds" func="yes">
+   <Overload retVal="int64" descr="time, Duration"/>
+  </KeyWord>
+  <KeyWord name="New" func="yes">
+   <Overload retVal="error" descr="errors"><Param name="string"/></Overload>
+   <Overload retVal="*Logger" descr="log"><Param name="io.Writer"/><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="new" func="yes">
+   <Overload retVal="*T" descr="built in"><Param name="type"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewBuffer" func="yes">
+   <Overload retVal="*Buffer" descr="bytes"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewBufferString" func="yes">
+   <Overload retVal="*Buffer" descr="bytes"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewClientConn" func="yes">
+   <Overload retVal="(*ClientConn, error)" descr="net/http, *Transport"><Param name="context.Context"/><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewCond" func="yes">
+   <Overload retVal="*Cond" descr="sync"><Param name="Locker"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewCrossOriginProtection" func="yes">
+   <Overload retVal="*CrossOriginProtection" descr="net/http"/>
+  </KeyWord>
+  <KeyWord name="NewDecoder" func="yes">
+   <Overload retVal="*Decoder" descr="encoding/json"><Param name="io.Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewEncoder" func="yes">
+   <Overload retVal="*Encoder" descr="encoding/json"><Param name="io.Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewFile" func="yes">
+   <Overload retVal="*File" descr="os"><Param name="uintptr"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewFileTransport" func="yes">
+   <Overload retVal="RoundTripper" descr="net/http"><Param name="FileSystem"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewFileTransportFS" func="yes">
+   <Overload retVal="RoundTripper" descr="net/http"><Param name="fs.FS"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewOffsetWriter" func="yes">
+   <Overload retVal="*OffsetWriter" descr="io"><Param name="WriterAt"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewReader" func="yes">
+   <Overload retVal="*Reader" descr="bufio"><Param name="io.Reader"/></Overload>
+   <Overload retVal="*Reader" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="*Reader" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewReaderSize" func="yes">
+   <Overload retVal="*Reader" descr="bufio"><Param name="io.Reader"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewReadWriter" func="yes">
+   <Overload retVal="*ReadWriter" descr="bufio"><Param name="*Reader"/><Param name="*Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewReplacer" func="yes">
+   <Overload retVal="*Replacer" descr="strings"><Param name="...string"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewRequest" func="yes">
+   <Overload retVal="(*Request, error)" descr="net/http"><Param name="string"/><Param name="string"/><Param name="io.Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewRequestWithContext" func="yes">
+   <Overload retVal="(*Request, error)" descr="net/http"><Param name="context.Context"/><Param name="string"/><Param name="string"/><Param name="io.Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewResponseController" func="yes">
+   <Overload retVal="*ResponseController" descr="net/http"><Param name="ResponseWriter"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewScanner" func="yes">
+   <Overload retVal="*Scanner" descr="bufio"><Param name="io.Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewSectionReader" func="yes">
+   <Overload retVal="*SectionReader" descr="io"><Param name="ReaderAt"/><Param name="int64"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewServeMux" func="yes">
+   <Overload retVal="*ServeMux" descr="net/http"/>
+  </KeyWord>
+  <KeyWord name="NewSyscallError" func="yes">
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewTicker" func="yes">
+   <Overload retVal="*Ticker" descr="time"><Param name="Duration"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewTimer" func="yes">
+   <Overload retVal="*Timer" descr="time"><Param name="Duration"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewWriter" func="yes">
+   <Overload retVal="*Writer" descr="bufio"><Param name="io.Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="NewWriterSize" func="yes">
+   <Overload retVal="*Writer" descr="bufio"><Param name="io.Writer"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Next" func="yes">
+   <Overload retVal="[]uint8" descr="bytes, *Buffer"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Nextafter" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Nextafter32" func="yes">
+   <Overload retVal="float32" descr="math"><Param name="float32"/><Param name="float32"/></Overload>
+  </KeyWord>
+  <KeyWord name="nil"/>
+  <KeyWord name="NoBody"/>
+  <KeyWord name="NopCloser" func="yes">
+   <Overload retVal="ReadCloser" descr="io"><Param name="Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="NotFound" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="ResponseWriter"/><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="NotFoundHandler" func="yes">
+   <Overload retVal="Handler" descr="net/http"/>
+  </KeyWord>
+  <KeyWord name="November"/>
+  <KeyWord name="Now" func="yes">
+   <Overload retVal="Time" descr="time"/>
+  </KeyWord>
+  <KeyWord name="Number"/>
+  <KeyWord name="NumError"/>
+  <KeyWord name="NumSubexp" func="yes">
+   <Overload retVal="int" descr="regexp, *Regexp"/>
+  </KeyWord>
+  <KeyWord name="O_APPEND"/>
+  <KeyWord name="O_CREATE"/>
+  <KeyWord name="O_EXCL"/>
+  <KeyWord name="O_RDONLY"/>
+  <KeyWord name="O_RDWR"/>
+  <KeyWord name="O_SYNC"/>
+  <KeyWord name="O_TRUNC"/>
+  <KeyWord name="O_WRONLY"/>
+  <KeyWord name="October"/>
+  <KeyWord name="OffsetWriter"/>
+  <KeyWord name="OmitEmptyWithLegacySemantics" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Once"/>
+  <KeyWord name="OnceFunc" func="yes">
+   <Overload retVal="func()" descr="sync"><Param name="func()"/></Overload>
+  </KeyWord>
+  <KeyWord name="OnceValue" func="yes">
+   <Overload retVal="func() $0" descr="sync"><Param name="func() $0"/></Overload>
+  </KeyWord>
+  <KeyWord name="OnceValues" func="yes">
+   <Overload retVal="func() ($0, $1)" descr="sync"><Param name="func() ($0, $1)"/></Overload>
+  </KeyWord>
+  <KeyWord name="Open" func="yes">
+   <Overload retVal="(*File, error)" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="(File, error)" descr="net/http, Dir"><Param name="string"/></Overload>
+   <Overload retVal="(*File, error)" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="OpenFile" func="yes">
+   <Overload retVal="(*File, error)" descr="os, *Root"><Param name="string"/><Param name="int"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="(*File, error)" descr="os"><Param name="string"/><Param name="int"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="(*File, error)" descr="os"><Param name="string"/><Param name="int"/><Param name="FileMode"/></Overload>
+  </KeyWord>
+  <KeyWord name="OpenInRoot" func="yes">
+   <Overload retVal="(*File, error)" descr="os"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="OpenRoot" func="yes">
+   <Overload retVal="(*Root, error)" descr="os"><Param name="string"/></Overload>
+   <Overload retVal="(*Root, error)" descr="os, *Root"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Options"/>
+  <KeyWord name="os"/>
+  <KeyWord name="Outer" func="yes">
+   <Overload retVal="(ReaderAt, int64, int64)" descr="io, *SectionReader"/>
+  </KeyWord>
+  <KeyWord name="Output" func="yes">
+   <Overload retVal="error" descr="log, *Logger"><Param name="int"/><Param name="string"/></Overload>
+   <Overload retVal="error" descr="log"><Param name="int"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="package"/>
+  <KeyWord name="Panic" func="yes">
+   <Overload retVal="" descr="log"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="panic" func="yes">
+   <Overload retVal="" descr="built in"><Param name="v any"/></Overload>
+  </KeyWord>
+  <KeyWord name="Panicf" func="yes">
+   <Overload retVal="" descr="log"><Param name="string"/><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Panicln" func="yes">
+   <Overload retVal="" descr="log"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Parse" func="yes">
+   <Overload retVal="(Time, error)" descr="time"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseBool" func="yes">
+   <Overload retVal="(bool, error)" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseBytesWithLooseRFC4648" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseComplex" func="yes">
+   <Overload retVal="(complex128, error)" descr="strconv"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseCookie" func="yes">
+   <Overload retVal="([]*Cookie, error)" descr="net/http"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseDuration" func="yes">
+   <Overload retVal="(Duration, error)" descr="time"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseError"/>
+  <KeyWord name="ParseFloat" func="yes">
+   <Overload retVal="(float64, error)" descr="strconv"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseForm" func="yes">
+   <Overload retVal="error" descr="net/http, *Request"/>
+  </KeyWord>
+  <KeyWord name="ParseHTTPVersion" func="yes">
+   <Overload retVal="(int, int, bool)" descr="net/http"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseInLocation" func="yes">
+   <Overload retVal="(Time, error)" descr="time"><Param name="string"/><Param name="string"/><Param name="*Location"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseInt" func="yes">
+   <Overload retVal="(int64, error)" descr="strconv"><Param name="string"/><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseMultipartForm" func="yes">
+   <Overload retVal="error" descr="net/http, *Request"><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseSetCookie" func="yes">
+   <Overload retVal="(*Cookie, error)" descr="net/http"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseTime" func="yes">
+   <Overload retVal="(time.Time, error)" descr="net/http"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseTimeWithLooseRFC3339" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="ParseUint" func="yes">
+   <Overload retVal="(uint64, error)" descr="strconv"><Param name="string"/><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="PathError"/>
+  <KeyWord name="PathListSeparator"/>
+  <KeyWord name="PathSeparator"/>
+  <KeyWord name="PathValue" func="yes">
+   <Overload retVal="string" descr="net/http, *Request"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Peek" func="yes">
+   <Overload retVal="([]uint8, error)" descr="bufio, *Reader"><Param name="int"/></Overload>
+   <Overload retVal="([]uint8, error)" descr="bufio, ReadWriter"><Param name="int"/></Overload>
+   <Overload retVal="([]uint8, error)" descr="bytes, *Buffer"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Perm" func="yes">
+   <Overload retVal="FileMode" descr="os, FileMode"/>
+  </KeyWord>
+  <KeyWord name="Phi"/>
+  <KeyWord name="Pi"/>
+  <KeyWord name="Pid" func="yes">
+   <Overload retVal="int" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="Pipe" func="yes">
+   <Overload retVal="(*PipeReader, *PipeWriter)" descr="io"/>
+   <Overload retVal="(*File, *File, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="PipeReader"/>
+  <KeyWord name="PipeWriter"/>
+  <KeyWord name="Pool"/>
+  <KeyWord name="Post" func="yes">
+   <Overload retVal="(*Response, error)" descr="net/http"><Param name="string"/><Param name="string"/><Param name="io.Reader"/></Overload>
+   <Overload retVal="(*Response, error)" descr="net/http, *Client"><Param name="string"/><Param name="string"/><Param name="io.Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="PostForm" func="yes">
+   <Overload retVal="(*Response, error)" descr="net/http"><Param name="string"/><Param name="url.Values"/></Overload>
+   <Overload retVal="(*Response, error)" descr="net/http, *Client"><Param name="string"/><Param name="url.Values"/></Overload>
+  </KeyWord>
+  <KeyWord name="PostFormValue" func="yes">
+   <Overload retVal="string" descr="net/http, *Request"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Pow" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Pow10" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Prefix" func="yes">
+   <Overload retVal="string" descr="log"/>
+   <Overload retVal="string" descr="log, *Logger"/>
+  </KeyWord>
+  <KeyWord name="Print" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="print"/>
+  <KeyWord name="Printf" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="string"/><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log"><Param name="string"/><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Println" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log"><Param name="...interface{}"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="println"/>
+  <KeyWord name="ProcAttr"/>
+  <KeyWord name="Process"/>
+  <KeyWord name="ProcessState"/>
+  <KeyWord name="ProtoAtLeast" func="yes">
+   <Overload retVal="bool" descr="net/http, *Request"><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="bool" descr="net/http, *Response"><Param name="int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="ProtocolError"/>
+  <KeyWord name="Protocols"/>
+  <KeyWord name="ProxyFromEnvironment" func="yes">
+   <Overload retVal="(*url.URL, error)" descr="net/http"><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="ProxyURL" func="yes">
+   <Overload retVal="func(*Request) (*url.URL, error)" descr="net/http"><Param name="*url.URL"/></Overload>
+  </KeyWord>
+  <KeyWord name="Pusher"/>
+  <KeyWord name="PushOptions"/>
+  <KeyWord name="Put" func="yes">
+   <Overload retVal="" descr="sync, *Pool"><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Quote" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="QuotedPrefix" func="yes">
+   <Overload retVal="(string, error)" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="QuoteMeta" func="yes">
+   <Overload retVal="string" descr="regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="QuoteRune" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="QuoteRuneToASCII" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="QuoteRuneToGraphic" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="QuoteToASCII" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="QuoteToGraphic" func="yes">
+   <Overload retVal="string" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Range" func="yes">
+   <Overload retVal="" descr="sync, *Map"><Param name="func(interface{}, interface{}) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="range"/>
+  <KeyWord name="RawMessage"/>
+  <KeyWord name="Read" func="yes">
+   <Overload retVal="(int, error)" descr="bufio, *Reader"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="bufio, ReadWriter"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="bytes, *Buffer"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="bytes, *Reader"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="io, *LimitedReader"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="io, *PipeReader"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="io, *SectionReader"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="os, *File"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="strings, *Reader"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadAll" func="yes">
+   <Overload retVal="([]uint8, error)" descr="io"><Param name="Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadAt" func="yes">
+   <Overload retVal="(int, error)" descr="bytes, *Reader"><Param name="[]uint8"/><Param name="int64"/></Overload>
+   <Overload retVal="(int, error)" descr="io, *SectionReader"><Param name="[]uint8"/><Param name="int64"/></Overload>
+   <Overload retVal="(int, error)" descr="os, *File"><Param name="[]uint8"/><Param name="int64"/></Overload>
+   <Overload retVal="(int, error)" descr="strings, *Reader"><Param name="[]uint8"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadAtLeast" func="yes">
+   <Overload retVal="(int, error)" descr="io"><Param name="Reader"/><Param name="[]uint8"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadByte" func="yes">
+   <Overload retVal="(uint8, error)" descr="bufio, *Reader"/>
+   <Overload retVal="(uint8, error)" descr="bufio, ReadWriter"/>
+   <Overload retVal="(uint8, error)" descr="bytes, *Buffer"/>
+   <Overload retVal="(uint8, error)" descr="bytes, *Reader"/>
+   <Overload retVal="(uint8, error)" descr="strings, *Reader"/>
+  </KeyWord>
+  <KeyWord name="ReadBytes" func="yes">
+   <Overload retVal="([]uint8, error)" descr="bufio, *Reader"><Param name="uint8"/></Overload>
+   <Overload retVal="([]uint8, error)" descr="bufio, ReadWriter"><Param name="uint8"/></Overload>
+   <Overload retVal="([]uint8, error)" descr="bytes, *Buffer"><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadCloser"/>
+  <KeyWord name="ReadDir" func="yes">
+   <Overload retVal="([]fs.DirEntry, error)" descr="os"><Param name="string"/></Overload>
+   <Overload retVal="([]fs.DirEntry, error)" descr="os, *File"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Readdir" func="yes">
+   <Overload retVal="([]fs.FileInfo, error)" descr="os, *File"><Param name="int"/></Overload>
+   <Overload retVal="([]FileInfo, error)" descr="os, *File"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Readdirnames" func="yes">
+   <Overload retVal="([]string, error)" descr="os, *File"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Reader"/>
+  <KeyWord name="ReaderAt"/>
+  <KeyWord name="ReaderFrom"/>
+  <KeyWord name="ReadFile" func="yes">
+   <Overload retVal="([]uint8, error)" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="([]uint8, error)" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadFrom" func="yes">
+   <Overload retVal="(int64, error)" descr="bufio, *Writer"><Param name="io.Reader"/></Overload>
+   <Overload retVal="(int64, error)" descr="bufio, ReadWriter"><Param name="io.Reader"/></Overload>
+   <Overload retVal="(int64, error)" descr="bytes, *Buffer"><Param name="io.Reader"/></Overload>
+   <Overload retVal="(int64, error)" descr="os, *File"><Param name="io.Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadFull" func="yes">
+   <Overload retVal="(int, error)" descr="io"><Param name="Reader"/><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadLine" func="yes">
+   <Overload retVal="([]uint8, bool, error)" descr="bufio, *Reader"/>
+   <Overload retVal="([]uint8, bool, error)" descr="bufio, ReadWriter"/>
+  </KeyWord>
+  <KeyWord name="Readlink" func="yes">
+   <Overload retVal="(string, error)" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="(string, error)" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadRequest" func="yes">
+   <Overload retVal="(*Request, error)" descr="net/http"><Param name="*bufio.Reader"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadResponse" func="yes">
+   <Overload retVal="(*Response, error)" descr="net/http"><Param name="*bufio.Reader"/><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadRune" func="yes">
+   <Overload retVal="(int32, int, error)" descr="bufio, *Reader"/>
+   <Overload retVal="(int32, int, error)" descr="bufio, ReadWriter"/>
+   <Overload retVal="(int32, int, error)" descr="bytes, *Buffer"/>
+   <Overload retVal="(int32, int, error)" descr="bytes, *Reader"/>
+   <Overload retVal="(int32, int, error)" descr="strings, *Reader"/>
+  </KeyWord>
+  <KeyWord name="ReadSeekCloser"/>
+  <KeyWord name="ReadSeeker"/>
+  <KeyWord name="ReadSlice" func="yes">
+   <Overload retVal="([]uint8, error)" descr="bufio, *Reader"><Param name="uint8"/></Overload>
+   <Overload retVal="([]uint8, error)" descr="bufio, ReadWriter"><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadString" func="yes">
+   <Overload retVal="(string, error)" descr="bufio, *Reader"><Param name="uint8"/></Overload>
+   <Overload retVal="(string, error)" descr="bufio, ReadWriter"><Param name="uint8"/></Overload>
+   <Overload retVal="(string, error)" descr="bytes, *Buffer"><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReadWriteCloser"/>
+  <KeyWord name="ReadWriter"/>
+  <KeyWord name="ReadWriteSeeker"/>
+  <KeyWord name="real"/>
+  <KeyWord name="recover" func="yes">
+   <Overload retVal="any" descr="built in"/>
+  </KeyWord>
+  <KeyWord name="Redirect" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="ResponseWriter"/><Param name="*Request"/><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="RedirectHandler" func="yes">
+   <Overload retVal="Handler" descr="net/http"><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="Referer" func="yes">
+   <Overload retVal="string" descr="net/http, *Request"/>
+  </KeyWord>
+  <KeyWord name="Regexp"/>
+  <KeyWord name="regexp"/>
+  <KeyWord name="RegisterOnShutdown" func="yes">
+   <Overload retVal="" descr="net/http, *Server"><Param name="func()"/></Overload>
+  </KeyWord>
+  <KeyWord name="RegisterProtocol" func="yes">
+   <Overload retVal="" descr="net/http, *Transport"><Param name="string"/><Param name="RoundTripper"/></Overload>
+  </KeyWord>
+  <KeyWord name="Rel" func="yes">
+   <Overload retVal="(string, error)" descr="path/filepath"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Release" func="yes">
+   <Overload retVal="error" descr="os, *Process"/>
+   <Overload retVal="" descr="net/http, *ClientConn"/>
+  </KeyWord>
+  <KeyWord name="Remainder" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Remove" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="RemoveAll" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Rename" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Repeat" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="int"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="int"/></Overload>
+   <Overload retVal="1 }, $1 interface{}]($0, int) $0" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Replace" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, int, int, ...$1) $0" descr="slices"/>
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/><Param name="[]uint8"/><Param name="int"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/><Param name="string"/><Param name="int"/></Overload>
+   <Overload retVal="string" descr="strings, *Replacer"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReplaceAll" func="yes">
+   <Overload retVal="[]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReplaceAllFunc" func="yes">
+   <Overload retVal="[]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="func([]uint8) []uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReplaceAllLiteral" func="yes">
+   <Overload retVal="[]uint8" descr="regexp, *Regexp"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReplaceAllLiteralString" func="yes">
+   <Overload retVal="string" descr="regexp, *Regexp"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReplaceAllString" func="yes">
+   <Overload retVal="string" descr="regexp, *Regexp"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ReplaceAllStringFunc" func="yes">
+   <Overload retVal="string" descr="regexp, *Regexp"><Param name="string"/><Param name="func(string) string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Replacer"/>
+  <KeyWord name="ReportErrorsWithLegacySemantics" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Request"/>
+  <KeyWord name="Reserve" func="yes">
+   <Overload retVal="error" descr="net/http, *ClientConn"/>
+  </KeyWord>
+  <KeyWord name="Reset" func="yes">
+   <Overload retVal="bool" descr="time, *Timer"><Param name="Duration"/></Overload>
+   <Overload retVal="" descr="bytes, *Buffer"/>
+   <Overload retVal="" descr="bytes, *Reader"><Param name="[]uint8"/></Overload>
+   <Overload retVal="" descr="strings, *Reader"><Param name="string"/></Overload>
+   <Overload retVal="" descr="bufio, *Reader"><Param name="io.Reader"/></Overload>
+   <Overload retVal="" descr="bufio, *Writer"><Param name="io.Writer"/></Overload>
+   <Overload retVal="" descr="time, *Ticker"><Param name="Duration"/></Overload>
+   <Overload retVal="" descr="strings, *Builder"/>
+  </KeyWord>
+  <KeyWord name="Response"/>
+  <KeyWord name="ResponseController"/>
+  <KeyWord name="ResponseWriter"/>
+  <KeyWord name="return"/>
+  <KeyWord name="Reverse" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0)" descr="slices"/>
+   <Overload retVal="Interface" descr="sort"><Param name="Interface"/></Overload>
+  </KeyWord>
+  <KeyWord name="RFC1123"/>
+  <KeyWord name="RFC1123Z"/>
+  <KeyWord name="RFC3339"/>
+  <KeyWord name="RFC3339Nano"/>
+  <KeyWord name="RFC822"/>
+  <KeyWord name="RFC822Z"/>
+  <KeyWord name="RFC850"/>
+  <KeyWord name="RLock" func="yes">
+   <Overload retVal="" descr="sync, *RWMutex"/>
+  </KeyWord>
+  <KeyWord name="RLocker" func="yes">
+   <Overload retVal="Locker" descr="sync, *RWMutex"/>
+  </KeyWord>
+  <KeyWord name="Root"/>
+  <KeyWord name="Round" func="yes">
+   <Overload retVal="Duration" descr="time, Duration"><Param name="Duration"/></Overload>
+   <Overload retVal="Time" descr="time, Time"><Param name="Duration"/></Overload>
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="RoundToEven" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="RoundTrip" func="yes">
+   <Overload retVal="(*Response, error)" descr="net/http, *Transport"><Param name="*Request"/></Overload>
+   <Overload retVal="(*Response, error)" descr="net/http, *ClientConn"><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="RoundTripper"/>
+  <KeyWord name="RubyDate"/>
+  <KeyWord name="rune"/>
+  <KeyWord name="RuneReader"/>
+  <KeyWord name="Runes" func="yes">
+   <Overload retVal="[]int32" descr="bytes"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="RuneScanner"/>
+  <KeyWord name="RUnlock" func="yes">
+   <Overload retVal="" descr="sync, *RWMutex"/>
+  </KeyWord>
+  <KeyWord name="RWMutex"/>
+  <KeyWord name="SameFile" func="yes">
+   <Overload retVal="bool" descr="os"><Param name="fs.FileInfo"/><Param name="fs.FileInfo"/></Overload>
+   <Overload retVal="bool" descr="os"><Param name="FileInfo"/><Param name="FileInfo"/></Overload>
+  </KeyWord>
+  <KeyWord name="SameSite"/>
+  <KeyWord name="SameSiteDefaultMode"/>
+  <KeyWord name="SameSiteLaxMode"/>
+  <KeyWord name="SameSiteNoneMode"/>
+  <KeyWord name="SameSiteStrictMode"/>
+  <KeyWord name="Saturday"/>
+  <KeyWord name="Scan" func="yes">
+   <Overload retVal="bool" descr="bufio, *Scanner"/>
+   <Overload retVal="(int, error)" descr="fmt"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="ScanBytes" func="yes">
+   <Overload retVal="(int, []uint8, error)" descr="bufio"><Param name="[]uint8"/><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Scanf" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="ScanLines" func="yes">
+   <Overload retVal="(int, []uint8, error)" descr="bufio"><Param name="[]uint8"/><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Scanln" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Scanner"/>
+  <KeyWord name="ScanRunes" func="yes">
+   <Overload retVal="(int, []uint8, error)" descr="bufio"><Param name="[]uint8"/><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="ScanState"/>
+  <KeyWord name="ScanWords" func="yes">
+   <Overload retVal="(int, []uint8, error)" descr="bufio"><Param name="[]uint8"/><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Search" func="yes">
+   <Overload retVal="int" descr="sort"><Param name="int"/><Param name="func(int) bool"/></Overload>
+   <Overload retVal="int" descr="sort, Float64Slice"><Param name="float64"/></Overload>
+   <Overload retVal="int" descr="sort, IntSlice"><Param name="int"/></Overload>
+   <Overload retVal="int" descr="sort, StringSlice"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SearchFloat64s" func="yes">
+   <Overload retVal="int" descr="sort"><Param name="[]float64"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="SearchInts" func="yes">
+   <Overload retVal="int" descr="sort"><Param name="[]int"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="SearchStrings" func="yes">
+   <Overload retVal="int" descr="sort"><Param name="[]string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Second" func="yes">
+   <Overload retVal="int" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Seconds" func="yes">
+   <Overload retVal="float64" descr="time, Duration"/>
+  </KeyWord>
+  <KeyWord name="SectionReader"/>
+  <KeyWord name="Seek" func="yes">
+   <Overload retVal="(int64, error)" descr="bytes, *Reader"><Param name="int64"/><Param name="int"/></Overload>
+   <Overload retVal="(int64, error)" descr="io, *SectionReader"><Param name="int64"/><Param name="int"/></Overload>
+   <Overload retVal="(int64, error)" descr="os, *File"><Param name="int64"/><Param name="int"/></Overload>
+   <Overload retVal="(int64, error)" descr="strings, *Reader"><Param name="int64"/><Param name="int"/></Overload>
+   <Overload retVal="(int64, error)" descr="io, *OffsetWriter"><Param name="int64"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="SEEK_CUR"/>
+  <KeyWord name="SEEK_END"/>
+  <KeyWord name="SEEK_SET"/>
+  <KeyWord name="SeekCurrent"/>
+  <KeyWord name="SeekEnd"/>
+  <KeyWord name="Seeker"/>
+  <KeyWord name="SeekStart"/>
+  <KeyWord name="select"/>
+  <KeyWord name="Separator"/>
+  <KeyWord name="September"/>
+  <KeyWord name="Serve" func="yes">
+   <Overload retVal="error" descr="net/http"><Param name="net.Listener"/><Param name="Handler"/></Overload>
+   <Overload retVal="error" descr="net/http, *Server"><Param name="net.Listener"/></Overload>
+  </KeyWord>
+  <KeyWord name="ServeContent" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="ResponseWriter"/><Param name="*Request"/><Param name="string"/><Param name="time.Time"/><Param name="io.ReadSeeker"/></Overload>
+  </KeyWord>
+  <KeyWord name="ServeFile" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="ResponseWriter"/><Param name="*Request"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ServeFileFS" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="ResponseWriter"/><Param name="*Request"/><Param name="fs.FS"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ServeHTTP" func="yes">
+   <Overload retVal="" descr="net/http, *ServeMux"><Param name="ResponseWriter"/><Param name="*Request"/></Overload>
+   <Overload retVal="" descr="net/http, HandlerFunc"><Param name="ResponseWriter"/><Param name="*Request"/></Overload>
+  </KeyWord>
+  <KeyWord name="ServeMux"/>
+  <KeyWord name="Server"/>
+  <KeyWord name="ServerContextKey"/>
+  <KeyWord name="ServeTLS" func="yes">
+   <Overload retVal="error" descr="net/http"><Param name="net.Listener"/><Param name="Handler"/><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="error" descr="net/http, *Server"><Param name="net.Listener"/><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Set" func="yes">
+   <Overload retVal="" descr="net/http, Header"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetBasicAuth" func="yes">
+   <Overload retVal="" descr="net/http, *Request"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetCookie" func="yes">
+   <Overload retVal="" descr="net/http"><Param name="ResponseWriter"/><Param name="*Cookie"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetDeadline" func="yes">
+   <Overload retVal="error" descr="os, *File"><Param name="time.Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetDenyHandler" func="yes">
+   <Overload retVal="" descr="net/http, *CrossOriginProtection"><Param name="Handler"/></Overload>
+  </KeyWord>
+  <KeyWord name="Setenv" func="yes">
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetEscapeHTML" func="yes">
+   <Overload retVal="" descr="encoding/json, *Encoder"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetFlags" func="yes">
+   <Overload retVal="" descr="log"><Param name="int"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetHTTP1" func="yes">
+   <Overload retVal="" descr="net/http, *Protocols"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetHTTP2" func="yes">
+   <Overload retVal="" descr="net/http, *Protocols"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetIndent" func="yes">
+   <Overload retVal="" descr="encoding/json, *Encoder"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetKeepAlivesEnabled" func="yes">
+   <Overload retVal="" descr="net/http, *Server"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetOutput" func="yes">
+   <Overload retVal="" descr="log"><Param name="io.Writer"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="io.Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetPathValue" func="yes">
+   <Overload retVal="" descr="net/http, *Request"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetPrefix" func="yes">
+   <Overload retVal="" descr="log"><Param name="string"/></Overload>
+   <Overload retVal="" descr="log, *Logger"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetReadDeadline" func="yes">
+   <Overload retVal="error" descr="net/http, *ResponseController"><Param name="time.Time"/></Overload>
+   <Overload retVal="error" descr="os, *File"><Param name="time.Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetStateHook" func="yes">
+   <Overload retVal="" descr="net/http, *ClientConn"><Param name="func(*ClientConn)"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetUnencryptedHTTP2" func="yes">
+   <Overload retVal="" descr="net/http, *Protocols"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="SetWriteDeadline" func="yes">
+   <Overload retVal="error" descr="net/http, *ResponseController"><Param name="time.Time"/></Overload>
+   <Overload retVal="error" descr="os, *File"><Param name="time.Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="Shutdown" func="yes">
+   <Overload retVal="error" descr="net/http, *Server"><Param name="context.Context"/></Overload>
+  </KeyWord>
+  <KeyWord name="Signal" func="yes">
+   <Overload retVal="error" descr="os, *Process"><Param name="Signal"/></Overload>
+   <Overload retVal="" descr="sync, *Cond"/>
+  </KeyWord>
+  <KeyWord name="Signbit" func="yes">
+   <Overload retVal="bool" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sin" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Since" func="yes">
+   <Overload retVal="Duration" descr="time"><Param name="Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sincos" func="yes">
+   <Overload retVal="(float64, float64)" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sinh" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Size" func="yes">
+   <Overload retVal="int64" descr="io, *SectionReader"/>
+   <Overload retVal="int64" descr="bytes, *Reader"/>
+   <Overload retVal="int64" descr="strings, *Reader"/>
+   <Overload retVal="int" descr="bufio, *Reader"/>
+   <Overload retVal="int" descr="bufio, *Writer"/>
+  </KeyWord>
+  <KeyWord name="SkipAll"/>
+  <KeyWord name="SkipDir"/>
+  <KeyWord name="Sleep" func="yes">
+   <Overload retVal="" descr="time"><Param name="Duration"/></Overload>
+  </KeyWord>
+  <KeyWord name="Slice" func="yes">
+   <Overload retVal="" descr="sort"><Param name="interface{}"/><Param name="func(int, int) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="SliceIsSorted" func="yes">
+   <Overload retVal="bool" descr="sort"><Param name="interface{}"/><Param name="func(int, int) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="slices"/>
+  <KeyWord name="SliceStable" func="yes">
+   <Overload retVal="" descr="sort"><Param name="interface{}"/><Param name="func(int, int) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="SmallestNonzeroFloat32"/>
+  <KeyWord name="SmallestNonzeroFloat64"/>
+  <KeyWord name="Sort" func="yes">
+   <Overload retVal="1 }, $1 cmp.Ordered]($0)" descr="slices"/>
+   <Overload retVal="" descr="sort"><Param name="Interface"/></Overload>
+   <Overload retVal="" descr="sort, Float64Slice"/>
+   <Overload retVal="" descr="sort, IntSlice"/>
+   <Overload retVal="" descr="sort, StringSlice"/>
+  </KeyWord>
+  <KeyWord name="sort"/>
+  <KeyWord name="Sorted" func="yes">
+   <Overload retVal="[]$0" descr="slices"><Param name="iter.Seq[$0]"/></Overload>
+  </KeyWord>
+  <KeyWord name="SortedFunc" func="yes">
+   <Overload retVal="[]$0" descr="slices"><Param name="iter.Seq[$0]"/><Param name="func($0, $0) int"/></Overload>
+  </KeyWord>
+  <KeyWord name="SortedStableFunc" func="yes">
+   <Overload retVal="[]$0" descr="slices"><Param name="iter.Seq[$0]"/><Param name="func($0, $0) int"/></Overload>
+  </KeyWord>
+  <KeyWord name="SortFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, func($1, $1) int)" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="SortStableFunc" func="yes">
+   <Overload retVal="1 }, $1 interface{}]($0, func($1, $1) int)" descr="slices"/>
+  </KeyWord>
+  <KeyWord name="Split" func="yes">
+   <Overload retVal="" descr="bufio, *Scanner"><Param name="SplitFunc"/></Overload>
+   <Overload retVal="[]string" descr="regexp, *Regexp"><Param name="string"/><Param name="int"/></Overload>
+   <Overload retVal="[][]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="(string, string)" descr="path/filepath"><Param name="string"/></Overload>
+   <Overload retVal="[]string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SplitAfter" func="yes">
+   <Overload retVal="[][]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="[]string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SplitAfterN" func="yes">
+   <Overload retVal="[][]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/><Param name="int"/></Overload>
+   <Overload retVal="[]string" descr="strings"><Param name="string"/><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="SplitAfterSeq" func="yes">
+   <Overload retVal="iter.Seq[[]uint8]" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="iter.Seq[string]" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SplitFunc"/>
+  <KeyWord name="SplitList" func="yes">
+   <Overload retVal="[]string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SplitN" func="yes">
+   <Overload retVal="[][]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/><Param name="int"/></Overload>
+   <Overload retVal="[]string" descr="strings"><Param name="string"/><Param name="string"/><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="SplitSeq" func="yes">
+   <Overload retVal="iter.Seq[[]uint8]" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="iter.Seq[string]" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sprint" func="yes">
+   <Overload retVal="string" descr="fmt"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sprintf" func="yes">
+   <Overload retVal="string" descr="fmt"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sprintln" func="yes">
+   <Overload retVal="string" descr="fmt"><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sqrt" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sqrt2"/>
+  <KeyWord name="SqrtE"/>
+  <KeyWord name="SqrtPhi"/>
+  <KeyWord name="SqrtPi"/>
+  <KeyWord name="Sscan" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sscanf" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="string"/><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sscanln" func="yes">
+   <Overload retVal="(int, error)" descr="fmt"><Param name="string"/><Param name="...interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Stable" func="yes">
+   <Overload retVal="" descr="sort"><Param name="Interface"/></Overload>
+  </KeyWord>
+  <KeyWord name="Stamp"/>
+  <KeyWord name="StampMicro"/>
+  <KeyWord name="StampMilli"/>
+  <KeyWord name="StampNano"/>
+  <KeyWord name="StartProcess" func="yes">
+   <Overload retVal="(*Process, error)" descr="os"><Param name="string"/><Param name="[]string"/><Param name="*ProcAttr"/></Overload>
+  </KeyWord>
+  <KeyWord name="Stat" func="yes">
+   <Overload retVal="(fs.FileInfo, error)" descr="os, *Root"><Param name="string"/></Overload>
+   <Overload retVal="(fs.FileInfo, error)" descr="os"><Param name="string"/></Overload>
+   <Overload retVal="(fs.FileInfo, error)" descr="os, *File"/>
+   <Overload retVal="(FileInfo, error)" descr="os"><Param name="string"/></Overload>
+   <Overload retVal="(FileInfo, error)" descr="os, *File"/>
+  </KeyWord>
+  <KeyWord name="State"/>
+  <KeyWord name="StateActive"/>
+  <KeyWord name="StateClosed"/>
+  <KeyWord name="StateHijacked"/>
+  <KeyWord name="StateIdle"/>
+  <KeyWord name="StateNew"/>
+  <KeyWord name="StatusAccepted"/>
+  <KeyWord name="StatusAlreadyReported"/>
+  <KeyWord name="StatusBadGateway"/>
+  <KeyWord name="StatusBadRequest"/>
+  <KeyWord name="StatusConflict"/>
+  <KeyWord name="StatusContinue"/>
+  <KeyWord name="StatusCreated"/>
+  <KeyWord name="StatusEarlyHints"/>
+  <KeyWord name="StatusExpectationFailed"/>
+  <KeyWord name="StatusFailedDependency"/>
+  <KeyWord name="StatusForbidden"/>
+  <KeyWord name="StatusFound"/>
+  <KeyWord name="StatusGatewayTimeout"/>
+  <KeyWord name="StatusGone"/>
+  <KeyWord name="StatusHTTPVersionNotSupported"/>
+  <KeyWord name="StatusIMUsed"/>
+  <KeyWord name="StatusInsufficientStorage"/>
+  <KeyWord name="StatusInternalServerError"/>
+  <KeyWord name="StatusLengthRequired"/>
+  <KeyWord name="StatusLocked"/>
+  <KeyWord name="StatusLoopDetected"/>
+  <KeyWord name="StatusMethodNotAllowed"/>
+  <KeyWord name="StatusMisdirectedRequest"/>
+  <KeyWord name="StatusMovedPermanently"/>
+  <KeyWord name="StatusMultipleChoices"/>
+  <KeyWord name="StatusMultiStatus"/>
+  <KeyWord name="StatusNetworkAuthenticationRequired"/>
+  <KeyWord name="StatusNoContent"/>
+  <KeyWord name="StatusNonAuthoritativeInfo"/>
+  <KeyWord name="StatusNotAcceptable"/>
+  <KeyWord name="StatusNotExtended"/>
+  <KeyWord name="StatusNotFound"/>
+  <KeyWord name="StatusNotImplemented"/>
+  <KeyWord name="StatusNotModified"/>
+  <KeyWord name="StatusOK"/>
+  <KeyWord name="StatusPartialContent"/>
+  <KeyWord name="StatusPaymentRequired"/>
+  <KeyWord name="StatusPermanentRedirect"/>
+  <KeyWord name="StatusPreconditionFailed"/>
+  <KeyWord name="StatusPreconditionRequired"/>
+  <KeyWord name="StatusProcessing"/>
+  <KeyWord name="StatusProxyAuthRequired"/>
+  <KeyWord name="StatusRequestedRangeNotSatisfiable"/>
+  <KeyWord name="StatusRequestEntityTooLarge"/>
+  <KeyWord name="StatusRequestHeaderFieldsTooLarge"/>
+  <KeyWord name="StatusRequestTimeout"/>
+  <KeyWord name="StatusRequestURITooLong"/>
+  <KeyWord name="StatusResetContent"/>
+  <KeyWord name="StatusSeeOther"/>
+  <KeyWord name="StatusServiceUnavailable"/>
+  <KeyWord name="StatusSwitchingProtocols"/>
+  <KeyWord name="StatusTeapot"/>
+  <KeyWord name="StatusTemporaryRedirect"/>
+  <KeyWord name="StatusText" func="yes">
+   <Overload retVal="string" descr="net/http"><Param name="int"/></Overload>
+  </KeyWord>
+  <KeyWord name="StatusTooEarly"/>
+  <KeyWord name="StatusTooManyRequests"/>
+  <KeyWord name="StatusUnauthorized"/>
+  <KeyWord name="StatusUnavailableForLegalReasons"/>
+  <KeyWord name="StatusUnprocessableEntity"/>
+  <KeyWord name="StatusUnsupportedMediaType"/>
+  <KeyWord name="StatusUpgradeRequired"/>
+  <KeyWord name="StatusUseProxy"/>
+  <KeyWord name="StatusVariantAlsoNegotiates"/>
+  <KeyWord name="Stderr"/>
+  <KeyWord name="Stdin"/>
+  <KeyWord name="Stdout"/>
+  <KeyWord name="Stop" func="yes">
+   <Overload retVal="" descr="time, *Ticker"/>
+   <Overload retVal="bool" descr="time, *Timer"/>
+  </KeyWord>
+  <KeyWord name="Store" func="yes">
+   <Overload retVal="" descr="sync, *Map"><Param name="interface{}"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="strconv"/>
+  <KeyWord name="String" func="yes">
+   <Overload retVal="string" descr="net/http, Protocols"/>
+   <Overload retVal="string" descr="encoding/json, Number"/>
+   <Overload retVal="string" descr="bytes, *Buffer"/>
+   <Overload retVal="string" descr="net/http, *Cookie"/>
+   <Overload retVal="string" descr="os, *ProcessState"/>
+   <Overload retVal="string" descr="os, FileMode"/>
+   <Overload retVal="string" descr="regexp, *Regexp"/>
+   <Overload retVal="string" descr="time, *Location"/>
+   <Overload retVal="string" descr="time, Duration"/>
+   <Overload retVal="string" descr="time, Month"/>
+   <Overload retVal="string" descr="time, Time"/>
+   <Overload retVal="string" descr="time, Weekday"/>
+  </KeyWord>
+  <KeyWord name="string"/>
+  <KeyWord name="Stringer"/>
+  <KeyWord name="StringifyWithLegacySemantics" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="Strings" func="yes">
+   <Overload retVal="" descr="sort"><Param name="[]string"/></Overload>
+  </KeyWord>
+  <KeyWord name="strings"/>
+  <KeyWord name="StringsAreSorted" func="yes">
+   <Overload retVal="bool" descr="sort"><Param name="[]string"/></Overload>
+  </KeyWord>
+  <KeyWord name="StringSlice"/>
+  <KeyWord name="StringWriter"/>
+  <KeyWord name="StripPrefix" func="yes">
+   <Overload retVal="Handler" descr="net/http"><Param name="string"/><Param name="Handler"/></Overload>
+  </KeyWord>
+  <KeyWord name="struct"/>
+  <KeyWord name="Sub" func="yes">
+   <Overload retVal="Duration" descr="time, Time"><Param name="Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="SubexpIndex" func="yes">
+   <Overload retVal="int" descr="regexp, *Regexp"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="SubexpNames" func="yes">
+   <Overload retVal="[]string" descr="regexp, *Regexp"/>
+  </KeyWord>
+  <KeyWord name="Success" func="yes">
+   <Overload retVal="bool" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="Sunday"/>
+  <KeyWord name="Swap" func="yes">
+   <Overload retVal="" descr="sort, Float64Slice"><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="" descr="sort, IntSlice"><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="" descr="sort, StringSlice"><Param name="int"/><Param name="int"/></Overload>
+   <Overload retVal="(interface{}, bool)" descr="sync, *Map"><Param name="interface{}"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="switch"/>
+  <KeyWord name="Symlink" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="string"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Sync" func="yes">
+   <Overload retVal="error" descr="os, *File"/>
+  </KeyWord>
+  <KeyWord name="sync"/>
+  <KeyWord name="SyntaxError"/>
+  <KeyWord name="Sys" func="yes">
+   <Overload retVal="interface{}" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="SyscallConn" func="yes">
+   <Overload retVal="(syscall.RawConn, error)" descr="os, *File"/>
+  </KeyWord>
+  <KeyWord name="SyscallError"/>
+  <KeyWord name="SystemTime" func="yes">
+   <Overload retVal="time.Duration" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="SysUsage" func="yes">
+   <Overload retVal="interface{}" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="Tan" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Tanh" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="TeeReader" func="yes">
+   <Overload retVal="Reader" descr="io"><Param name="Reader"/><Param name="Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="TempDir" func="yes">
+   <Overload retVal="string" descr="os"/>
+  </KeyWord>
+  <KeyWord name="Text" func="yes">
+   <Overload retVal="string" descr="bufio, *Scanner"/>
+  </KeyWord>
+  <KeyWord name="Thursday"/>
+  <KeyWord name="Tick" func="yes">
+   <Overload retVal="&lt;-chan Time" descr="time"><Param name="Duration"/></Overload>
+  </KeyWord>
+  <KeyWord name="Ticker"/>
+  <KeyWord name="Time"/>
+  <KeyWord name="time"/>
+  <KeyWord name="TimeFormat"/>
+  <KeyWord name="TimeOnly"/>
+  <KeyWord name="Timeout" func="yes">
+   <Overload retVal="bool" descr="os, *PathError"/>
+   <Overload retVal="bool" descr="os, *SyscallError"/>
+  </KeyWord>
+  <KeyWord name="TimeoutHandler" func="yes">
+   <Overload retVal="Handler" descr="net/http"><Param name="Handler"/><Param name="time.Duration"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Timer"/>
+  <KeyWord name="Title" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="TODO" func="yes">
+   <Overload retVal="Context" descr="context"/>
+  </KeyWord>
+  <KeyWord name="Token" func="yes">
+   <Overload retVal="(Token, error)" descr="encoding/json, *Decoder"/>
+  </KeyWord>
+  <KeyWord name="ToLower" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ToLowerSpecial" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="unicode.SpecialCase"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="unicode.SpecialCase"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ToSlash" func="yes">
+   <Overload retVal="string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ToTitle" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ToTitleSpecial" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="unicode.SpecialCase"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="unicode.SpecialCase"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ToUpper" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ToUpperSpecial" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="unicode.SpecialCase"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="unicode.SpecialCase"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="ToValidUTF8" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrailerPrefix"/>
+  <KeyWord name="Transport"/>
+  <KeyWord name="Trim" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="string"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimFunc" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimLeft" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="string"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimLeftFunc" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimPrefix" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimRight" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="string"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimRightFunc" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="func(int32) bool"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="func(int32) bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimSpace" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="TrimSuffix" func="yes">
+   <Overload retVal="[]uint8" descr="bytes"><Param name="[]uint8"/><Param name="[]uint8"/></Overload>
+   <Overload retVal="string" descr="strings"><Param name="string"/><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="true"/>
+  <KeyWord name="Trunc" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Truncate" func="yes">
+   <Overload retVal="Duration" descr="time, Duration"><Param name="Duration"/></Overload>
+   <Overload retVal="Time" descr="time, Time"><Param name="Duration"/></Overload>
+   <Overload retVal="" descr="bytes, *Buffer"><Param name="int"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="int64"/></Overload>
+   <Overload retVal="error" descr="os, *File"><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="TryLock" func="yes">
+   <Overload retVal="bool" descr="sync, *Mutex"/>
+   <Overload retVal="bool" descr="sync, *RWMutex"/>
+  </KeyWord>
+  <KeyWord name="TryRLock" func="yes">
+   <Overload retVal="bool" descr="sync, *RWMutex"/>
+  </KeyWord>
+  <KeyWord name="Tuesday"/>
+  <KeyWord name="type"/>
+  <KeyWord name="uint"/>
+  <KeyWord name="uint16"/>
+  <KeyWord name="uint32"/>
+  <KeyWord name="uint64"/>
+  <KeyWord name="uint8"/>
+  <KeyWord name="uintptr"/>
+  <KeyWord name="UnencryptedHTTP2" func="yes">
+   <Overload retVal="bool" descr="net/http, Protocols"/>
+  </KeyWord>
+  <KeyWord name="Unix" func="yes">
+   <Overload retVal="Time" descr="time"><Param name="int64"/><Param name="int64"/></Overload>
+   <Overload retVal="int64" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="UnixDate"/>
+  <KeyWord name="UnixMicro" func="yes">
+   <Overload retVal="Time" descr="time"><Param name="int64"/></Overload>
+   <Overload retVal="int64" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="UnixMilli" func="yes">
+   <Overload retVal="Time" descr="time"><Param name="int64"/></Overload>
+   <Overload retVal="int64" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="UnixNano" func="yes">
+   <Overload retVal="int64" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Unlock" func="yes">
+   <Overload retVal="" descr="sync, *Mutex"/>
+   <Overload retVal="" descr="sync, *RWMutex"/>
+  </KeyWord>
+  <KeyWord name="Unmarshal" func="yes">
+   <Overload retVal="error" descr="encoding/json"><Param name="[]uint8"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnmarshalArrayFromAnyLength" func="yes">
+   <Overload retVal="jsonopts.Options" descr="encoding/json"><Param name="bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnmarshalBinary" func="yes">
+   <Overload retVal="error" descr="time, *Time"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="Unmarshaler"/>
+  <KeyWord name="UnmarshalFieldError"/>
+  <KeyWord name="UnmarshalJSON" func="yes">
+   <Overload retVal="error" descr="encoding/json, *RawMessage"><Param name="[]uint8"/></Overload>
+   <Overload retVal="error" descr="time, *Time"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnmarshalJSONFrom" func="yes">
+   <Overload retVal="error" descr="encoding/json, *Number"><Param name="*jsontext.Decoder"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnmarshalText" func="yes">
+   <Overload retVal="error" descr="regexp, *Regexp"><Param name="[]uint8"/></Overload>
+   <Overload retVal="error" descr="time, *Time"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnmarshalTypeError"/>
+  <KeyWord name="Unquote" func="yes">
+   <Overload retVal="(string, error)" descr="strconv"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnquoteChar" func="yes">
+   <Overload retVal="(int32, bool, string, error)" descr="strconv"><Param name="string"/><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnreadByte" func="yes">
+   <Overload retVal="error" descr="bufio, *Reader"/>
+   <Overload retVal="error" descr="bufio, ReadWriter"/>
+   <Overload retVal="error" descr="bytes, *Buffer"/>
+   <Overload retVal="error" descr="bytes, *Reader"/>
+   <Overload retVal="error" descr="strings, *Reader"/>
+  </KeyWord>
+  <KeyWord name="UnreadRune" func="yes">
+   <Overload retVal="error" descr="bufio, *Reader"/>
+   <Overload retVal="error" descr="bufio, ReadWriter"/>
+   <Overload retVal="error" descr="bytes, *Buffer"/>
+   <Overload retVal="error" descr="bytes, *Reader"/>
+   <Overload retVal="error" descr="strings, *Reader"/>
+  </KeyWord>
+  <KeyWord name="Unsetenv" func="yes">
+   <Overload retVal="error" descr="os"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="UnsupportedTypeError"/>
+  <KeyWord name="UnsupportedValueError"/>
+  <KeyWord name="Until" func="yes">
+   <Overload retVal="Duration" descr="time"><Param name="Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="Unwrap" func="yes">
+   <Overload retVal="error" descr="encoding/json, *MarshalerError"/>
+   <Overload retVal="error" descr="errors"><Param name="error"/></Overload>
+   <Overload retVal="error" descr="os, *LinkError"/>
+   <Overload retVal="error" descr="os, *PathError"/>
+   <Overload retVal="error" descr="os, *SyscallError"/>
+   <Overload retVal="error" descr="strconv, *NumError"/>
+   <Overload retVal="error" descr="encoding/json, *UnmarshalTypeError"/>
+  </KeyWord>
+  <KeyWord name="UseNumber" func="yes">
+   <Overload retVal="" descr="encoding/json, *Decoder"/>
+  </KeyWord>
+  <KeyWord name="UserAgent" func="yes">
+   <Overload retVal="string" descr="net/http, *Request"/>
+  </KeyWord>
+  <KeyWord name="UserCacheDir" func="yes">
+   <Overload retVal="(string, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="UserConfigDir" func="yes">
+   <Overload retVal="(string, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="UserHomeDir" func="yes">
+   <Overload retVal="(string, error)" descr="os"/>
+  </KeyWord>
+  <KeyWord name="UserTime" func="yes">
+   <Overload retVal="time.Duration" descr="os, *ProcessState"/>
+  </KeyWord>
+  <KeyWord name="UTC" func="yes">
+   <Overload retVal="Time" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Valid" func="yes">
+   <Overload retVal="bool" descr="encoding/json"><Param name="[]uint8"/></Overload>
+   <Overload retVal="error" descr="net/http, *Cookie"/>
+  </KeyWord>
+  <KeyWord name="Values" func="yes">
+   <Overload retVal="2 }, $1 comparable, $2 interface{}]($0) iter.Seq[$2]" descr="maps"/>
+   <Overload retVal="1 }, $1 interface{}]($0) iter.Seq[$1]" descr="slices"/>
+   <Overload retVal="[]string" descr="net/http, Header"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="var"/>
+  <KeyWord name="VolumeName" func="yes">
+   <Overload retVal="string" descr="path/filepath"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="Wait" func="yes">
+   <Overload retVal="(*ProcessState, error)" descr="os, *Process"/>
+   <Overload retVal="" descr="sync, *Cond"/>
+   <Overload retVal="" descr="sync, *WaitGroup"/>
+  </KeyWord>
+  <KeyWord name="WaitGroup"/>
+  <KeyWord name="Walk" func="yes">
+   <Overload retVal="error" descr="path/filepath"><Param name="string"/><Param name="WalkFunc"/></Overload>
+  </KeyWord>
+  <KeyWord name="WalkDir" func="yes">
+   <Overload retVal="error" descr="path/filepath"><Param name="string"/><Param name="fs.WalkDirFunc"/></Overload>
+  </KeyWord>
+  <KeyWord name="WalkFunc"/>
+  <KeyWord name="Wednesday"/>
+  <KeyWord name="Weekday" func="yes">
+   <Overload retVal="Weekday" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="WithCancel" func="yes">
+   <Overload retVal="(Context, CancelFunc)" descr="context"><Param name="Context"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithCancelCause" func="yes">
+   <Overload retVal="(Context, CancelCauseFunc)" descr="context"><Param name="Context"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithContext" func="yes">
+   <Overload retVal="*Request" descr="net/http, *Request"><Param name="context.Context"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithDeadline" func="yes">
+   <Overload retVal="(Context, CancelFunc)" descr="context"><Param name="Context"/><Param name="time.Time"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithDeadlineCause" func="yes">
+   <Overload retVal="(Context, CancelFunc)" descr="context"><Param name="Context"/><Param name="time.Time"/><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithHandle" func="yes">
+   <Overload retVal="error" descr="os, *Process"><Param name="func(uintptr)"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithoutCancel" func="yes">
+   <Overload retVal="Context" descr="context"><Param name="Context"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithTimeout" func="yes">
+   <Overload retVal="(Context, CancelFunc)" descr="context"><Param name="Context"/><Param name="time.Duration"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithTimeoutCause" func="yes">
+   <Overload retVal="(Context, CancelFunc)" descr="context"><Param name="Context"/><Param name="time.Duration"/><Param name="error"/></Overload>
+  </KeyWord>
+  <KeyWord name="WithValue" func="yes">
+   <Overload retVal="Context" descr="context"><Param name="Context"/><Param name="interface{}"/><Param name="interface{}"/></Overload>
+  </KeyWord>
+  <KeyWord name="Write" func="yes">
+   <Overload retVal="(int, error)" descr="bufio, *Writer"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="bufio, ReadWriter"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="bytes, *Buffer"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="io, *PipeWriter"><Param name="[]uint8"/></Overload>
+   <Overload retVal="error" descr="net/http, *Request"><Param name="io.Writer"/></Overload>
+   <Overload retVal="error" descr="net/http, *Response"><Param name="io.Writer"/></Overload>
+   <Overload retVal="error" descr="net/http, Header"><Param name="io.Writer"/></Overload>
+   <Overload retVal="(int, error)" descr="os, *File"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="io, *OffsetWriter"><Param name="[]uint8"/></Overload>
+   <Overload retVal="(int, error)" descr="strings, *Builder"><Param name="[]uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="WriteAt" func="yes">
+   <Overload retVal="(int, error)" descr="os, *File"><Param name="[]uint8"/><Param name="int64"/></Overload>
+   <Overload retVal="(int, error)" descr="io, *OffsetWriter"><Param name="[]uint8"/><Param name="int64"/></Overload>
+  </KeyWord>
+  <KeyWord name="WriteByte" func="yes">
+   <Overload retVal="error" descr="bufio, *Writer"><Param name="uint8"/></Overload>
+   <Overload retVal="error" descr="bufio, ReadWriter"><Param name="uint8"/></Overload>
+   <Overload retVal="error" descr="bytes, *Buffer"><Param name="uint8"/></Overload>
+   <Overload retVal="error" descr="strings, *Builder"><Param name="uint8"/></Overload>
+  </KeyWord>
+  <KeyWord name="WriteCloser"/>
+  <KeyWord name="WriteFile" func="yes">
+   <Overload retVal="error" descr="os, *Root"><Param name="string"/><Param name="[]uint8"/><Param name="fs.FileMode"/></Overload>
+   <Overload retVal="error" descr="os"><Param name="string"/><Param name="[]uint8"/><Param name="fs.FileMode"/></Overload>
+  </KeyWord>
+  <KeyWord name="WriteProxy" func="yes">
+   <Overload retVal="error" descr="net/http, *Request"><Param name="io.Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="Writer" func="yes">
+   <Overload retVal="io.Writer" descr="log"/>
+   <Overload retVal="io.Writer" descr="log, *Logger"/>
+  </KeyWord>
+  <KeyWord name="WriterAt"/>
+  <KeyWord name="WriterTo"/>
+  <KeyWord name="WriteRune" func="yes">
+   <Overload retVal="(int, error)" descr="bufio, *Writer"><Param name="int32"/></Overload>
+   <Overload retVal="(int, error)" descr="bufio, ReadWriter"><Param name="int32"/></Overload>
+   <Overload retVal="(int, error)" descr="bytes, *Buffer"><Param name="int32"/></Overload>
+   <Overload retVal="(int, error)" descr="strings, *Builder"><Param name="int32"/></Overload>
+  </KeyWord>
+  <KeyWord name="WriteSeeker"/>
+  <KeyWord name="WriteString" func="yes">
+   <Overload retVal="(int, error)" descr="bufio, *Writer"><Param name="string"/></Overload>
+   <Overload retVal="(int, error)" descr="bufio, ReadWriter"><Param name="string"/></Overload>
+   <Overload retVal="(int, error)" descr="bytes, *Buffer"><Param name="string"/></Overload>
+   <Overload retVal="(int, error)" descr="io"><Param name="Writer"/><Param name="string"/></Overload>
+   <Overload retVal="(int, error)" descr="os, *File"><Param name="string"/></Overload>
+   <Overload retVal="(int, error)" descr="strings, *Replacer"><Param name="io.Writer"/><Param name="string"/></Overload>
+   <Overload retVal="(int, error)" descr="strings, *Builder"><Param name="string"/></Overload>
+  </KeyWord>
+  <KeyWord name="WriteSubset" func="yes">
+   <Overload retVal="error" descr="net/http, Header"><Param name="io.Writer"/><Param name="map[string]bool"/></Overload>
+  </KeyWord>
+  <KeyWord name="WriteTo" func="yes">
+   <Overload retVal="(int64, error)" descr="os, *File"><Param name="io.Writer"/></Overload>
+   <Overload retVal="(int64, error)" descr="bufio, *Reader"><Param name="io.Writer"/></Overload>
+   <Overload retVal="(int64, error)" descr="bufio, ReadWriter"><Param name="io.Writer"/></Overload>
+   <Overload retVal="(int64, error)" descr="bytes, *Reader"><Param name="io.Writer"/></Overload>
+   <Overload retVal="(int64, error)" descr="strings, *Reader"><Param name="io.Writer"/></Overload>
+   <Overload retVal="(int64, error)" descr="bytes, *Buffer"><Param name="io.Writer"/></Overload>
+  </KeyWord>
+  <KeyWord name="Y0" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Y1" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Year" func="yes">
+   <Overload retVal="int" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="YearDay" func="yes">
+   <Overload retVal="int" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="Yn" func="yes">
+   <Overload retVal="float64" descr="math"><Param name="int"/><Param name="float64"/></Overload>
+  </KeyWord>
+  <KeyWord name="Zone" func="yes">
+   <Overload retVal="(string, int)" descr="time, Time"/>
+  </KeyWord>
+  <KeyWord name="ZoneBounds" func="yes">
+   <Overload retVal="(Time, Time)" descr="time, Time"/>
+  </KeyWord>
+ </AutoComplete>
 </NotepadPlus>

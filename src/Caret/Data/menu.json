@@ -1,3539 +1,498 @@
-{
- "menu": [
-  {
-   "text": "&File",
-   "items": [
-    {
-     "text": "&New",
-     "id": 41001,
-     "name": "IDM_FILE_NEW"
-    },
-    {
-     "text": "&Open...",
-     "id": 41002,
-     "name": "IDM_FILE_OPEN"
-    },
-    {
-     "text": "Open Containing &Folder",
-     "items": [
-      {
-       "text": "Explorer",
-       "id": 41019,
-       "name": "IDM_FILE_OPEN_FOLDER"
-      },
-      {
-       "text": "cmd",
-       "id": 41020,
-       "name": "IDM_FILE_OPEN_CMD"
-      },
-      {
-       "text": "PowerShell",
-       "id": 41027,
-       "name": "IDM_FILE_OPEN_POWERSHELL"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Folder as Workspace",
-       "id": 41025,
-       "name": "IDM_FILE_CONTAININGFOLDERASWORKSPACE"
-      }
-     ],
-     "key": "file-openFolder"
-    },
-    {
-     "text": "Open in &Default Viewer",
-     "id": 41023,
-     "name": "IDM_FILE_OPEN_DEFAULT_VIEWER"
-    },
-    {
-     "text": "Open Folder as &Workspace...",
-     "id": 41022,
-     "name": "IDM_FILE_OPENFOLDERASWORKSPACE"
-    },
-    {
-     "text": "Re&load from Disk",
-     "id": 41014,
-     "name": "IDM_FILE_RELOAD"
-    },
-    {
-     "text": "&Save",
-     "id": 41006,
-     "name": "IDM_FILE_SAVE"
-    },
-    {
-     "text": "Save &As...",
-     "id": 41008,
-     "name": "IDM_FILE_SAVEAS"
-    },
-    {
-     "text": "Save a Cop&y As...",
-     "id": 41015,
-     "name": "IDM_FILE_SAVECOPYAS"
-    },
-    {
-     "text": "Sa&ve All",
-     "id": 41007,
-     "name": "IDM_FILE_SAVEALL"
-    },
-    {
-     "text": "&Rename...",
-     "id": 41017,
-     "name": "IDM_FILE_RENAME"
-    },
-    {
-     "text": "&Close",
-     "id": 41003,
-     "name": "IDM_FILE_CLOSE"
-    },
-    {
-     "text": "Clos&e All",
-     "id": 41004,
-     "name": "IDM_FILE_CLOSEALL"
-    },
-    {
-     "text": "Close &Multiple Documents",
-     "items": [
-      {
-       "text": "Close All but Active Document",
-       "id": 41005,
-       "name": "IDM_FILE_CLOSEALL_BUT_CURRENT"
-      },
-      {
-       "text": "Close All but Pinned Documents",
-       "id": 41026,
-       "name": "IDM_FILE_CLOSEALL_BUT_PINNED"
-      },
-      {
-       "text": "Close All to the Left",
-       "id": 41009,
-       "name": "IDM_FILE_CLOSEALL_TOLEFT"
-      },
-      {
-       "text": "Close All to the Right",
-       "id": 41018,
-       "name": "IDM_FILE_CLOSEALL_TORIGHT"
-      },
-      {
-       "text": "Close All Unchanged",
-       "id": 41024,
-       "name": "IDM_FILE_CLOSEALL_UNCHANGED"
-      }
-     ],
-     "key": "file-closeMore"
-    },
-    {
-     "text": "Move to Recycle &Bin",
-     "id": 41016,
-     "name": "IDM_FILE_DELETE"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Load Sess&ion...",
-     "id": 41012,
-     "name": "IDM_FILE_LOADSESSION"
-    },
-    {
-     "text": "Save Sess&ion...",
-     "id": 41013,
-     "name": "IDM_FILE_SAVESESSION"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "&Print...",
-     "id": 41010,
-     "name": "IDM_FILE_PRINT"
-    },
-    {
-     "text": "Print No&w",
-     "id": 1001,
-     "name": "IDM_FILE_PRINTNOW"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "E&xit",
-     "id": 41011,
-     "name": "IDM_FILE_EXIT"
-    }
-   ],
-   "key": "file"
-  },
-  {
-   "text": "&Edit",
-   "items": [
-    {
-     "text": "&Undo",
-     "id": 42003,
-     "name": "IDM_EDIT_UNDO"
-    },
-    {
-     "text": "&Redo",
-     "id": 42004,
-     "name": "IDM_EDIT_REDO"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Cu&t",
-     "id": 42001,
-     "name": "IDM_EDIT_CUT"
-    },
-    {
-     "text": "&Copy",
-     "id": 42002,
-     "name": "IDM_EDIT_COPY"
-    },
-    {
-     "text": "&Paste",
-     "id": 42005,
-     "name": "IDM_EDIT_PASTE"
-    },
-    {
-     "text": "&Delete",
-     "id": 42006,
-     "name": "IDM_EDIT_DELETE"
-    },
-    {
-     "text": "&Select All",
-     "id": 42007,
-     "name": "IDM_EDIT_SELECTALL"
-    },
-    {
-     "text": "Begin/End &Select",
-     "id": 42020,
-     "name": "IDM_EDIT_BEGINENDSELECT"
-    },
-    {
-     "text": "Begin/End Select in Column Mode",
-     "id": 42089,
-     "name": "IDM_EDIT_BEGINENDSELECT_COLUMNMODE"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Insert",
-     "items": [
-      {
-       "text": "Date Time (short)",
-       "id": 42084,
-       "name": "IDM_EDIT_INSERT_DATETIME_SHORT"
-      },
-      {
-       "text": "Date Time (long)",
-       "id": 42085,
-       "name": "IDM_EDIT_INSERT_DATETIME_LONG"
-      },
-      {
-       "text": "Date Time (customized)",
-       "id": 42086,
-       "name": "IDM_EDIT_INSERT_DATETIME_CUSTOMIZED"
-      }
-     ],
-     "key": "edit-insert"
-    },
-    {
-     "text": "Cop&y to Clipboard",
-     "items": [
-      {
-       "text": "Copy Current Full File path",
-       "id": 42029,
-       "name": "IDM_EDIT_FULLPATHTOCLIP"
-      },
-      {
-       "text": "Copy Current Filename",
-       "id": 42030,
-       "name": "IDM_EDIT_FILENAMETOCLIP"
-      },
-      {
-       "text": "Copy Current Dir. Path",
-       "id": 42031,
-       "name": "IDM_EDIT_CURRENTDIRTOCLIP"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Copy All Filenames",
-       "id": 42087,
-       "name": "IDM_EDIT_COPY_ALL_NAMES"
-      },
-      {
-       "text": "Copy All File Paths",
-       "id": 42088,
-       "name": "IDM_EDIT_COPY_ALL_PATHS"
-      }
-     ],
-     "key": "edit-copyToClipboard"
-    },
-    {
-     "text": "&Indent",
-     "items": [
-      {
-       "text": "Increase Line Indent",
-       "id": 42008,
-       "name": "IDM_EDIT_INS_TAB"
-      },
-      {
-       "text": "Decrease Line Indent",
-       "id": 42009,
-       "name": "IDM_EDIT_RMV_TAB"
-      }
-     ],
-     "key": "edit-indent"
-    },
-    {
-     "text": "Con&vert Case to",
-     "items": [
-      {
-       "text": "&UPPERCASE",
-       "id": 42016,
-       "name": "IDM_EDIT_UPPERCASE"
-      },
-      {
-       "text": "&lowercase",
-       "id": 42017,
-       "name": "IDM_EDIT_LOWERCASE"
-      },
-      {
-       "text": "&Proper Case",
-       "id": 42067,
-       "name": "IDM_EDIT_PROPERCASE_FORCE"
-      },
-      {
-       "text": "Proper Case (blend)",
-       "id": 42068,
-       "name": "IDM_EDIT_PROPERCASE_BLEND"
-      },
-      {
-       "text": "&Sentence case",
-       "id": 42069,
-       "name": "IDM_EDIT_SENTENCECASE_FORCE"
-      },
-      {
-       "text": "Sentence case (blend)",
-       "id": 42070,
-       "name": "IDM_EDIT_SENTENCECASE_BLEND"
-      },
-      {
-       "text": "&iNVERT cASE",
-       "id": 42071,
-       "name": "IDM_EDIT_INVERTCASE"
-      },
-      {
-       "text": "&ranDOm CasE",
-       "id": 42072,
-       "name": "IDM_EDIT_RANDOMCASE"
-      }
-     ],
-     "key": "edit-convertCaseTo"
-    },
-    {
-     "text": "&Line Operations",
-     "items": [
-      {
-       "text": "Duplicate Current Line",
-       "id": 42010,
-       "name": "IDM_EDIT_DUP_LINE"
-      },
-      {
-       "text": "Remove Duplicate Lines",
-       "id": 42079,
-       "name": "IDM_EDIT_REMOVE_ANY_DUP_LINES"
-      },
-      {
-       "text": "Remove Consecutive Duplicate Lines",
-       "id": 42077,
-       "name": "IDM_EDIT_REMOVE_CONSECUTIVE_DUP_LINES"
-      },
-      {
-       "text": "Split Lines",
-       "id": 42012,
-       "name": "IDM_EDIT_SPLIT_LINES"
-      },
-      {
-       "text": "Join Lines",
-       "id": 42013,
-       "name": "IDM_EDIT_JOIN_LINES"
-      },
-      {
-       "text": "Move Up Current Line",
-       "id": 42014,
-       "name": "IDM_EDIT_LINE_UP"
-      },
-      {
-       "text": "Move Down Current Line",
-       "id": 42015,
-       "name": "IDM_EDIT_LINE_DOWN"
-      },
-      {
-       "text": "Remove Empty Lines",
-       "id": 42055,
-       "name": "IDM_EDIT_REMOVEEMPTYLINES"
-      },
-      {
-       "text": "Remove Empty Lines (Containing Blank characters)",
-       "id": 42056,
-       "name": "IDM_EDIT_REMOVEEMPTYLINESWITHBLANK"
-      },
-      {
-       "text": "Insert Blank Line Above Current",
-       "id": 42057,
-       "name": "IDM_EDIT_BLANKLINEABOVECURRENT"
-      },
-      {
-       "text": "Insert Blank Line Below Current",
-       "id": 42058,
-       "name": "IDM_EDIT_BLANKLINEBELOWCURRENT"
-      },
-      {
-       "text": "Reverse Line Order",
-       "id": 42083,
-       "name": "IDM_EDIT_SORTLINES_REVERSE_ORDER"
-      },
-      {
-       "text": "Randomize Line Order",
-       "id": 42078,
-       "name": "IDM_EDIT_SORTLINES_RANDOMLY"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Sort Lines Lexicographically Ascending",
-       "id": 42059,
-       "name": "IDM_EDIT_SORTLINES_LEXICOGRAPHIC_ASCENDING"
-      },
-      {
-       "text": "Sort Lines Lex. Ascending Ignoring Case",
-       "id": 42080,
-       "name": "IDM_EDIT_SORTLINES_LEXICO_CASE_INSENS_ASCENDING"
-      },
-      {
-       "text": "Sort Lines In Locale Order Ascending",
-       "id": 42100,
-       "name": "IDM_EDIT_SORTLINES_LOCALE_ASCENDING"
-      },
-      {
-       "text": "Sort Lines As Integers Ascending",
-       "id": 42061,
-       "name": "IDM_EDIT_SORTLINES_INTEGER_ASCENDING"
-      },
-      {
-       "text": "Sort Lines As Decimals (Comma) Ascending",
-       "id": 42063,
-       "name": "IDM_EDIT_SORTLINES_DECIMALCOMMA_ASCENDING"
-      },
-      {
-       "text": "Sort Lines As Decimals (Dot) Ascending",
-       "id": 42065,
-       "name": "IDM_EDIT_SORTLINES_DECIMALDOT_ASCENDING"
-      },
-      {
-       "text": "Sort Lines By Length Ascending",
-       "id": 42104,
-       "name": "IDM_EDIT_SORTLINES_LENGTH_ASCENDING"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Sort Lines Lexicographically Descending",
-       "id": 42060,
-       "name": "IDM_EDIT_SORTLINES_LEXICOGRAPHIC_DESCENDING"
-      },
-      {
-       "text": "Sort Lines Lex. Descending Ignoring Case",
-       "id": 42081,
-       "name": "IDM_EDIT_SORTLINES_LEXICO_CASE_INSENS_DESCENDING"
-      },
-      {
-       "text": "Sort Lines In Locale Order Descending",
-       "id": 42101,
-       "name": "IDM_EDIT_SORTLINES_LOCALE_DESCENDING"
-      },
-      {
-       "text": "Sort Lines As Integers Descending",
-       "id": 42062,
-       "name": "IDM_EDIT_SORTLINES_INTEGER_DESCENDING"
-      },
-      {
-       "text": "Sort Lines As Decimals (Comma) Descending",
-       "id": 42064,
-       "name": "IDM_EDIT_SORTLINES_DECIMALCOMMA_DESCENDING"
-      },
-      {
-       "text": "Sort Lines As Decimals (Dot) Descending",
-       "id": 42066,
-       "name": "IDM_EDIT_SORTLINES_DECIMALDOT_DESCENDING"
-      },
-      {
-       "text": "Sort Lines By Length Descending",
-       "id": 42105,
-       "name": "IDM_EDIT_SORTLINES_LENGTH_DESCENDING"
-      }
-     ],
-     "key": "edit-lineOperations"
-    },
-    {
-     "text": "Co&mment/Uncomment",
-     "items": [
-      {
-       "text": "Toggle Single Line Comment",
-       "id": 42022,
-       "name": "IDM_EDIT_BLOCK_COMMENT"
-      },
-      {
-       "text": "Single Line Comment",
-       "id": 42035,
-       "name": "IDM_EDIT_BLOCK_COMMENT_SET"
-      },
-      {
-       "text": "Single Line Uncomment",
-       "id": 42036,
-       "name": "IDM_EDIT_BLOCK_UNCOMMENT"
-      },
-      {
-       "text": "Block Comment",
-       "id": 42023,
-       "name": "IDM_EDIT_STREAM_COMMENT"
-      },
-      {
-       "text": "Block Uncomment",
-       "id": 42047,
-       "name": "IDM_EDIT_STREAM_UNCOMMENT"
-      }
-     ],
-     "key": "edit-comment"
-    },
-    {
-     "text": "&Auto-Completion",
-     "items": [
-      {
-       "text": "Function Completion",
-       "id": 50000,
-       "name": "IDM_EDIT_AUTOCOMPLETE"
-      },
-      {
-       "text": "Word Completion",
-       "id": 50001,
-       "name": "IDM_EDIT_AUTOCOMPLETE_CURRENTFILE"
-      },
-      {
-       "text": "Function Parameters Hint",
-       "id": 50002,
-       "name": "IDM_EDIT_FUNCCALLTIP"
-      },
-      {
-       "text": "Function Parameters Previous Hint",
-       "id": 50010,
-       "name": "IDM_EDIT_FUNCCALLTIP_PREVIOUS"
-      },
-      {
-       "text": "Function Parameters Next Hint",
-       "id": 50011,
-       "name": "IDM_EDIT_FUNCCALLTIP_NEXT"
-      },
-      {
-       "text": "Path Completion",
-       "id": 50006,
-       "name": "IDM_EDIT_AUTOCOMPLETE_PATH"
-      }
-     ],
-     "key": "edit-autoCompletion"
-    },
-    {
-     "text": "&EOL Conversion",
-     "items": [
-      {
-       "text": "Windows (CR LF)",
-       "id": 45001,
-       "name": "IDM_FORMAT_TODOS"
-      },
-      {
-       "text": "Unix (LF)",
-       "id": 45002,
-       "name": "IDM_FORMAT_TOUNIX"
-      },
-      {
-       "text": "Macintosh (CR)",
-       "id": 45003,
-       "name": "IDM_FORMAT_TOMAC"
-      }
-     ],
-     "key": "edit-eolConversion"
-    },
-    {
-     "text": "&Blank Operations",
-     "items": [
-      {
-       "text": "Trim Trailing Space",
-       "id": 42024,
-       "name": "IDM_EDIT_TRIMTRAILING"
-      },
-      {
-       "text": "Trim Leading Space",
-       "id": 42042,
-       "name": "IDM_EDIT_TRIMLINEHEAD"
-      },
-      {
-       "text": "Trim Leading and Trailing Space",
-       "id": 42043,
-       "name": "IDM_EDIT_TRIM_BOTH"
-      },
-      {
-       "text": "EOL to Space",
-       "id": 42044,
-       "name": "IDM_EDIT_EOL2WS"
-      },
-      {
-       "text": "Trim both and EOL to Space",
-       "id": 42045,
-       "name": "IDM_EDIT_TRIMALL"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "TAB to Space",
-       "id": 42046,
-       "name": "IDM_EDIT_TAB2SW"
-      },
-      {
-       "text": "Space to TAB (All)",
-       "id": 42054,
-       "name": "IDM_EDIT_SW2TAB_ALL"
-      },
-      {
-       "text": "Space to TAB (Leading)",
-       "id": 42053,
-       "name": "IDM_EDIT_SW2TAB_LEADING"
-      }
-     ],
-     "key": "edit-blankOperations"
-    },
-    {
-     "text": "&Paste Special",
-     "items": [
-      {
-       "text": "Paste HTML Content",
-       "id": 42038,
-       "name": "IDM_EDIT_PASTE_AS_HTML"
-      },
-      {
-       "text": "Paste RTF Content",
-       "id": 42039,
-       "name": "IDM_EDIT_PASTE_AS_RTF"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Copy Binary Content",
-       "id": 42048,
-       "name": "IDM_EDIT_COPY_BINARY"
-      },
-      {
-       "text": "Cut Binary Content",
-       "id": 42049,
-       "name": "IDM_EDIT_CUT_BINARY"
-      },
-      {
-       "text": "Paste Binary Content",
-       "id": 42050,
-       "name": "IDM_EDIT_PASTE_BINARY"
-      }
-     ],
-     "key": "edit-pasteSpecial"
-    },
-    {
-     "text": "&On Selection",
-     "items": [
-      {
-       "text": "Open File",
-       "id": 42073,
-       "name": "IDM_EDIT_OPENSELECTEDFILETOEDIT"
-      },
-      {
-       "text": "Open Containing Folder in Explorer",
-       "id": 42074,
-       "name": "IDM_EDIT_OPENSELECTEDFILEFOLDERINEXPLORER"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "&Redact Selection █ (Shift: ●)",
-       "id": 42106,
-       "name": "IDM_EDIT_REDACT_SELECTION"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Search on Internet",
-       "id": 42075,
-       "name": "IDM_EDIT_SEARCHONINTERNET"
-      },
-      {
-       "text": "Change Search Engine...",
-       "id": 42076,
-       "name": "IDM_EDIT_CHANGESEARCHENGINE"
-      }
-     ],
-     "key": "edit-onSelection"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Multi-select All",
-     "items": [
-      {
-       "text": "Ignore Case && Whole Word",
-       "id": 42090,
-       "name": "IDM_EDIT_MULTISELECTALL"
-      },
-      {
-       "text": "Match Case Only",
-       "id": 42091,
-       "name": "IDM_EDIT_MULTISELECTALLMATCHCASE"
-      },
-      {
-       "text": "Match Whole Word Only",
-       "id": 42092,
-       "name": "IDM_EDIT_MULTISELECTALLWHOLEWORD"
-      },
-      {
-       "text": "Match Case && Whole Word",
-       "id": 42093,
-       "name": "IDM_EDIT_MULTISELECTALLMATCHCASEWHOLEWORD"
-      }
-     ],
-     "key": "edit-multiSelectALL"
-    },
-    {
-     "text": "Multi-select Next",
-     "items": [
-      {
-       "text": "Ignore Case && Whole Word",
-       "id": 42094,
-       "name": "IDM_EDIT_MULTISELECTNEXT"
-      },
-      {
-       "text": "Match Case Only",
-       "id": 42095,
-       "name": "IDM_EDIT_MULTISELECTNEXTMATCHCASE"
-      },
-      {
-       "text": "Match Whole Word Only",
-       "id": 42096,
-       "name": "IDM_EDIT_MULTISELECTNEXTWHOLEWORD"
-      },
-      {
-       "text": "Match Case && Whole Word",
-       "id": 42097,
-       "name": "IDM_EDIT_MULTISELECTNEXTMATCHCASEWHOLEWORD"
-      }
-     ],
-     "key": "edit-multiSelectNext"
-    },
-    {
-     "text": "Undo the Latest Added Multi-Select",
-     "id": 42098,
-     "name": "IDM_EDIT_MULTISELECTUNDO"
-    },
-    {
-     "text": "Skip Current && Go to Next Multi-select",
-     "id": 42099,
-     "name": "IDM_EDIT_MULTISELECTSSKIP"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Column Mode...",
-     "id": 42037,
-     "name": "IDM_EDIT_COLUMNMODETIP"
-    },
-    {
-     "text": "Colum&n Editor...",
-     "id": 42034,
-     "name": "IDM_EDIT_COLUMNMODE"
-    },
-    {
-     "text": "Character &Panel",
-     "id": 42051,
-     "name": "IDM_EDIT_CHAR_PANEL"
-    },
-    {
-     "text": "Clipboard &History",
-     "id": 42052,
-     "name": "IDM_EDIT_CLIPBOARDHISTORY_PANEL"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Read-&Only in Notepad++",
-     "items": [
-      {
-       "text": "Read-Only on Current Document",
-       "id": 42028,
-       "name": "IDM_EDIT_TOGGLEREADONLY"
-      },
-      {
-       "text": "Read-Only for All Documents",
-       "id": 42102,
-       "name": "IDM_EDIT_SETREADONLYFORALLDOCS"
-      },
-      {
-       "text": "Clear Read-Only for All Documents",
-       "id": 42103,
-       "name": "IDM_EDIT_CLEARREADONLYFORALLDOCS"
-      }
-     ],
-     "key": "edit-readonlyInNotepad++"
-    },
-    {
-     "text": "Read-Only Attribute in Windows",
-     "id": 42033,
-     "name": "IDM_EDIT_TOGGLESYSTEMREADONLY"
-    }
-   ],
-   "key": "edit"
-  },
-  {
-   "text": "&Search",
-   "items": [
-    {
-     "text": "&Find...",
-     "id": 43001,
-     "name": "IDM_SEARCH_FIND"
-    },
-    {
-     "text": "Find in Fi&les...",
-     "id": 43013,
-     "name": "IDM_SEARCH_FINDINFILES"
-    },
-    {
-     "text": "Find &Next",
-     "id": 43002,
-     "name": "IDM_SEARCH_FINDNEXT"
-    },
-    {
-     "text": "Find &Previous",
-     "id": 43010,
-     "name": "IDM_SEARCH_FINDPREV"
-    },
-    {
-     "text": "&Select and Find Next",
-     "id": 43048,
-     "name": "IDM_SEARCH_SETANDFINDNEXT"
-    },
-    {
-     "text": "&Select and Find Previous",
-     "id": 43049,
-     "name": "IDM_SEARCH_SETANDFINDPREV"
-    },
-    {
-     "text": "Find (&Volatile) Next",
-     "id": 43014,
-     "name": "IDM_SEARCH_VOLATILE_FINDNEXT"
-    },
-    {
-     "text": "Find (&Volatile) Previous",
-     "id": 43015,
-     "name": "IDM_SEARCH_VOLATILE_FINDPREV"
-    },
-    {
-     "text": "&Replace...",
-     "id": 43003,
-     "name": "IDM_SEARCH_REPLACE"
-    },
-    {
-     "text": "&Incremental Search",
-     "id": 43011,
-     "name": "IDM_SEARCH_FINDINCREMENT"
-    },
-    {
-     "text": "Search Results &Window",
-     "id": 43045,
-     "name": "IDM_FOCUS_ON_FOUND_RESULTS"
-    },
-    {
-     "text": "Next Search Resul&t",
-     "id": 43046,
-     "name": "IDM_SEARCH_GOTONEXTFOUND"
-    },
-    {
-     "text": "Previous Search Resul&t",
-     "id": 43047,
-     "name": "IDM_SEARCH_GOTOPREVFOUND"
-    },
-    {
-     "text": "&Go to...",
-     "id": 43004,
-     "name": "IDM_SEARCH_GOTOLINE"
-    },
-    {
-     "text": "Go to &Matching Brace",
-     "id": 43009,
-     "name": "IDM_SEARCH_GOTOMATCHINGBRACE"
-    },
-    {
-     "text": "Select All In-betw&een {} [] or ()",
-     "id": 43053,
-     "name": "IDM_SEARCH_SELECTMATCHINGBRACES"
-    },
-    {
-     "text": "Mar&k...",
-     "id": 43054,
-     "name": "IDM_SEARCH_MARK"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Change History",
-     "items": [
-      {
-       "text": "Go to Next Change",
-       "id": 43067,
-       "name": "IDM_SEARCH_CHANGED_NEXT"
-      },
-      {
-       "text": "Go to Previous Change",
-       "id": 43068,
-       "name": "IDM_SEARCH_CHANGED_PREV"
-      },
-      {
-       "text": "Clear Change History",
-       "id": 43069,
-       "name": "IDM_SEARCH_CLEAR_CHANGE_HISTORY"
-      }
-     ],
-     "key": "search-changeHistory"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Style &All Occurrences of Token",
-     "items": [
-      {
-       "text": "Using 1st Style",
-       "id": 43022,
-       "name": "IDM_SEARCH_MARKALLEXT1"
-      },
-      {
-       "text": "Using 2nd Style",
-       "id": 43024,
-       "name": "IDM_SEARCH_MARKALLEXT2"
-      },
-      {
-       "text": "Using 3rd Style",
-       "id": 43026,
-       "name": "IDM_SEARCH_MARKALLEXT3"
-      },
-      {
-       "text": "Using 4th Style",
-       "id": 43028,
-       "name": "IDM_SEARCH_MARKALLEXT4"
-      },
-      {
-       "text": "Using 5th Style",
-       "id": 43030,
-       "name": "IDM_SEARCH_MARKALLEXT5"
-      }
-     ],
-     "key": "search-markAll"
-    },
-    {
-     "text": "Style &One Token",
-     "items": [
-      {
-       "text": "Using 1st Style",
-       "id": 43062,
-       "name": "IDM_SEARCH_MARKONEEXT1"
-      },
-      {
-       "text": "Using 2nd Style",
-       "id": 43063,
-       "name": "IDM_SEARCH_MARKONEEXT2"
-      },
-      {
-       "text": "Using 3rd Style",
-       "id": 43064,
-       "name": "IDM_SEARCH_MARKONEEXT3"
-      },
-      {
-       "text": "Using 4th Style",
-       "id": 43065,
-       "name": "IDM_SEARCH_MARKONEEXT4"
-      },
-      {
-       "text": "Using 5th Style",
-       "id": 43066,
-       "name": "IDM_SEARCH_MARKONEEXT5"
-      }
-     ],
-     "key": "search-markOne"
-    },
-    {
-     "text": "Clear Style",
-     "items": [
-      {
-       "text": "Clear 1st Style",
-       "id": 43023,
-       "name": "IDM_SEARCH_UNMARKALLEXT1"
-      },
-      {
-       "text": "Clear 2nd Style",
-       "id": 43025,
-       "name": "IDM_SEARCH_UNMARKALLEXT2"
-      },
-      {
-       "text": "Clear 3rd Style",
-       "id": 43027,
-       "name": "IDM_SEARCH_UNMARKALLEXT3"
-      },
-      {
-       "text": "Clear 4th Style",
-       "id": 43029,
-       "name": "IDM_SEARCH_UNMARKALLEXT4"
-      },
-      {
-       "text": "Clear 5th Style",
-       "id": 43031,
-       "name": "IDM_SEARCH_UNMARKALLEXT5"
-      },
-      {
-       "text": "Clear all Styles",
-       "id": 43032,
-       "name": "IDM_SEARCH_CLEARALLMARKS"
-      }
-     ],
-     "key": "search-unmarkAll"
-    },
-    {
-     "text": "&Jump Up",
-     "items": [
-      {
-       "text": "1st Style",
-       "id": 43033,
-       "name": "IDM_SEARCH_GOPREVMARKER1"
-      },
-      {
-       "text": "2nd Style",
-       "id": 43034,
-       "name": "IDM_SEARCH_GOPREVMARKER2"
-      },
-      {
-       "text": "3rd Style",
-       "id": 43035,
-       "name": "IDM_SEARCH_GOPREVMARKER3"
-      },
-      {
-       "text": "4th Style",
-       "id": 43036,
-       "name": "IDM_SEARCH_GOPREVMARKER4"
-      },
-      {
-       "text": "5th Style",
-       "id": 43037,
-       "name": "IDM_SEARCH_GOPREVMARKER5"
-      },
-      {
-       "text": "Find Mark Style",
-       "id": 43038,
-       "name": "IDM_SEARCH_GOPREVMARKER_DEF"
-      }
-     ],
-     "key": "search-jumpUp"
-    },
-    {
-     "text": "Jump &Down",
-     "items": [
-      {
-       "text": "1st Style",
-       "id": 43039,
-       "name": "IDM_SEARCH_GONEXTMARKER1"
-      },
-      {
-       "text": "2nd Style",
-       "id": 43040,
-       "name": "IDM_SEARCH_GONEXTMARKER2"
-      },
-      {
-       "text": "3rd Style",
-       "id": 43041,
-       "name": "IDM_SEARCH_GONEXTMARKER3"
-      },
-      {
-       "text": "4th Style",
-       "id": 43042,
-       "name": "IDM_SEARCH_GONEXTMARKER4"
-      },
-      {
-       "text": "5th Style",
-       "id": 43043,
-       "name": "IDM_SEARCH_GONEXTMARKER5"
-      },
-      {
-       "text": "Find Mark Style",
-       "id": 43044,
-       "name": "IDM_SEARCH_GONEXTMARKER_DEF"
-      }
-     ],
-     "key": "search-jumpDown"
-    },
-    {
-     "text": "&Copy Styled Text",
-     "items": [
-      {
-       "text": "1st Style",
-       "id": 43055,
-       "name": "IDM_SEARCH_STYLE1TOCLIP"
-      },
-      {
-       "text": "2nd Style",
-       "id": 43056,
-       "name": "IDM_SEARCH_STYLE2TOCLIP"
-      },
-      {
-       "text": "3rd Style",
-       "id": 43057,
-       "name": "IDM_SEARCH_STYLE3TOCLIP"
-      },
-      {
-       "text": "4th Style",
-       "id": 43058,
-       "name": "IDM_SEARCH_STYLE4TOCLIP"
-      },
-      {
-       "text": "5th Style",
-       "id": 43059,
-       "name": "IDM_SEARCH_STYLE5TOCLIP"
-      },
-      {
-       "text": "All Styles",
-       "id": 43060,
-       "name": "IDM_SEARCH_ALLSTYLESTOCLIP"
-      },
-      {
-       "text": "Find Mark Style",
-       "id": 43061,
-       "name": "IDM_SEARCH_MARKEDTOCLIP"
-      }
-     ],
-     "key": "search-copyStyledText"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "&Bookmark",
-     "items": [
-      {
-       "text": "Toggle Bookmark",
-       "id": 43005,
-       "name": "IDM_SEARCH_TOGGLE_BOOKMARK"
-      },
-      {
-       "text": "Next Bookmark",
-       "id": 43006,
-       "name": "IDM_SEARCH_NEXT_BOOKMARK"
-      },
-      {
-       "text": "Previous Bookmark",
-       "id": 43007,
-       "name": "IDM_SEARCH_PREV_BOOKMARK"
-      },
-      {
-       "text": "Clear All Bookmarks",
-       "id": 43008,
-       "name": "IDM_SEARCH_CLEAR_BOOKMARKS"
-      },
-      {
-       "text": "Cut Bookmarked Lines",
-       "id": 43018,
-       "name": "IDM_SEARCH_CUTMARKEDLINES"
-      },
-      {
-       "text": "Copy Bookmarked Lines",
-       "id": 43019,
-       "name": "IDM_SEARCH_COPYMARKEDLINES"
-      },
-      {
-       "text": "Paste to (Replace) Bookmarked Lines",
-       "id": 43020,
-       "name": "IDM_SEARCH_PASTEMARKEDLINES"
-      },
-      {
-       "text": "Remove Bookmarked Lines",
-       "id": 43021,
-       "name": "IDM_SEARCH_DELETEMARKEDLINES"
-      },
-      {
-       "text": "Remove Non-Bookmarked Lines",
-       "id": 43051,
-       "name": "IDM_SEARCH_DELETEUNMARKEDLINES"
-      },
-      {
-       "text": "Inverse Bookmarks",
-       "id": 43050,
-       "name": "IDM_SEARCH_INVERSEMARKS"
-      }
-     ],
-     "key": "search-bookmark"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Find characters in rang&e...",
-     "id": 43052,
-     "name": "IDM_SEARCH_FINDCHARINRANGE"
-    }
-   ],
-   "key": "search"
-  },
-  {
-   "text": "&View",
-   "items": [
-    {
-     "text": "Always on &Top",
-     "id": 44034,
-     "name": "IDM_VIEW_ALWAYSONTOP"
-    },
-    {
-     "text": "To&ggle Full Screen Mode",
-     "id": 44032,
-     "name": "IDM_VIEW_FULLSCREENTOGGLE"
-    },
-    {
-     "text": "&Post-It",
-     "id": 44009,
-     "name": "IDM_VIEW_POSTIT"
-    },
-    {
-     "text": "D&istraction Free Mode",
-     "id": 44011,
-     "name": "IDM_VIEW_DISTRACTIONFREE"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "&View Current File in",
-     "items": [
-      {
-       "text": "&Firefox",
-       "id": 44100,
-       "name": "IDM_VIEW_IN_FIREFOX"
-      },
-      {
-       "text": "&Chrome",
-       "id": 44101,
-       "name": "IDM_VIEW_IN_CHROME"
-      },
-      {
-       "text": "&Edge",
-       "id": 44102,
-       "name": "IDM_VIEW_IN_EDGE"
-      },
-      {
-       "text": "&IE",
-       "id": 44103,
-       "name": "IDM_VIEW_IN_IE"
-      }
-     ],
-     "key": "view-currentFileIn"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Show S&ymbol",
-     "items": [
-      {
-       "text": "Show Space and Tab",
-       "id": 44025,
-       "name": "IDM_VIEW_TAB_SPACE"
-      },
-      {
-       "text": "Show End of Line",
-       "id": 44026,
-       "name": "IDM_VIEW_EOL"
-      },
-      {
-       "text": "Show Non-Printing Characters",
-       "id": 44130,
-       "name": "IDM_VIEW_NPC"
-      },
-      {
-       "text": "Show Control Characters && Unicode EOL",
-       "id": 44131,
-       "name": "IDM_VIEW_NPC_CCUNIEOL"
-      },
-      {
-       "text": "Show All Characters",
-       "id": 44019,
-       "name": "IDM_VIEW_ALL_CHARACTERS"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Show Indent Guide",
-       "id": 44020,
-       "name": "IDM_VIEW_INDENT_GUIDE"
-      },
-      {
-       "text": "Show Wrap Symbol",
-       "id": 44041,
-       "name": "IDM_VIEW_WRAP_SYMBOL"
-      }
-     ],
-     "key": "view-showSymbol"
-    },
-    {
-     "text": "&Zoom",
-     "items": [
-      {
-       "text": "Zoom &In (Ctrl+Mouse Wheel Up)",
-       "id": 44023,
-       "name": "IDM_VIEW_ZOOMIN"
-      },
-      {
-       "text": "Zoom &Out (Ctrl+Mouse Wheel Down)",
-       "id": 44024,
-       "name": "IDM_VIEW_ZOOMOUT"
-      },
-      {
-       "text": "&Restore Default Zoom",
-       "id": 44033,
-       "name": "IDM_VIEW_ZOOMRESTORE"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "&Synchronize Across Views",
-       "id": 44027,
-       "name": "IDM_VIEW_ZOOM_SYNC"
-      }
-     ],
-     "key": "view-zoom"
-    },
-    {
-     "text": "&Move/Clone Current Document",
-     "items": [
-      {
-       "text": "&Move to Other View",
-       "id": 10001,
-       "name": "IDM_VIEW_GOTO_ANOTHER_VIEW"
-      },
-      {
-       "text": "&Clone to Other View",
-       "id": 10002,
-       "name": "IDM_VIEW_CLONE_TO_ANOTHER_VIEW"
-      },
-      {
-       "text": "Mo&ve to New Instance",
-       "id": 10003,
-       "name": "IDM_VIEW_GOTO_NEW_INSTANCE"
-      },
-      {
-       "text": "&Open in New Instance",
-       "id": 10004,
-       "name": "IDM_VIEW_LOAD_IN_NEW_INSTANCE"
-      }
-     ],
-     "key": "view-moveCloneDocument"
-    },
-    {
-     "text": "Ta&b",
-     "items": [
-      {
-       "text": "1st Tab",
-       "id": 44086,
-       "name": "IDM_VIEW_TAB1"
-      },
-      {
-       "text": "2nd Tab",
-       "id": 44087,
-       "name": "IDM_VIEW_TAB2"
-      },
-      {
-       "text": "3rd Tab",
-       "id": 44088,
-       "name": "IDM_VIEW_TAB3"
-      },
-      {
-       "text": "4th Tab",
-       "id": 44089,
-       "name": "IDM_VIEW_TAB4"
-      },
-      {
-       "text": "5th Tab",
-       "id": 44090,
-       "name": "IDM_VIEW_TAB5"
-      },
-      {
-       "text": "6th Tab",
-       "id": 44091,
-       "name": "IDM_VIEW_TAB6"
-      },
-      {
-       "text": "7th Tab",
-       "id": 44092,
-       "name": "IDM_VIEW_TAB7"
-      },
-      {
-       "text": "8th Tab",
-       "id": 44093,
-       "name": "IDM_VIEW_TAB8"
-      },
-      {
-       "text": "9th Tab",
-       "id": 44094,
-       "name": "IDM_VIEW_TAB9"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "First Tab",
-       "id": 44116,
-       "name": "IDM_VIEW_TAB_START"
-      },
-      {
-       "text": "Last Tab",
-       "id": 44117,
-       "name": "IDM_VIEW_TAB_END"
-      },
-      {
-       "text": "Next Tab",
-       "id": 44095,
-       "name": "IDM_VIEW_TAB_NEXT"
-      },
-      {
-       "text": "Previous Tab",
-       "id": 44096,
-       "name": "IDM_VIEW_TAB_PREV"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Move to Start",
-       "id": 10005,
-       "name": "IDM_VIEW_GOTO_START"
-      },
-      {
-       "text": "Move to End",
-       "id": 10006,
-       "name": "IDM_VIEW_GOTO_END"
-      },
-      {
-       "text": "Move Tab Forward",
-       "id": 44098,
-       "name": "IDM_VIEW_TAB_MOVEFORWARD"
-      },
-      {
-       "text": "Move Tab Backward",
-       "id": 44099,
-       "name": "IDM_VIEW_TAB_MOVEBACKWARD"
-      },
-      {
-       "sep": true
-      },
-      {
-       "text": "Apply Color 1",
-       "id": 44111,
-       "name": "IDM_VIEW_TAB_COLOUR_1"
-      },
-      {
-       "text": "Apply Color 2",
-       "id": 44112,
-       "name": "IDM_VIEW_TAB_COLOUR_2"
-      },
-      {
-       "text": "Apply Color 3",
-       "id": 44113,
-       "name": "IDM_VIEW_TAB_COLOUR_3"
-      },
-      {
-       "text": "Apply Color 4",
-       "id": 44114,
-       "name": "IDM_VIEW_TAB_COLOUR_4"
-      },
-      {
-       "text": "Apply Color 5",
-       "id": 44115,
-       "name": "IDM_VIEW_TAB_COLOUR_5"
-      },
-      {
-       "text": "Remove Color",
-       "id": 44110,
-       "name": "IDM_VIEW_TAB_COLOUR_NONE"
-      }
-     ],
-     "key": "view-tab"
-    },
-    {
-     "text": "&Word wrap",
-     "id": 44022,
-     "name": "IDM_VIEW_WRAP"
-    },
-    {
-     "text": "Focus on &Another View",
-     "id": 44072,
-     "name": "IDM_VIEW_SWITCHTO_OTHER_VIEW"
-    },
-    {
-     "text": "&Hide Lines",
-     "id": 44042,
-     "name": "IDM_VIEW_HIDELINES"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Fold All",
-     "id": 44010,
-     "name": "IDM_VIEW_FOLDALL"
-    },
-    {
-     "text": "Unfold All",
-     "id": 44029,
-     "name": "IDM_VIEW_UNFOLDALL"
-    },
-    {
-     "text": "Fold Current Level",
-     "id": 44030,
-     "name": "IDM_VIEW_FOLD_CURRENT"
-    },
-    {
-     "text": "Unfold Current Level",
-     "id": 44031,
-     "name": "IDM_VIEW_UNFOLD_CURRENT"
-    },
-    {
-     "text": "Fold Level",
-     "items": [
-      {
-       "text": "1",
-       "id": 44051,
-       "name": "IDM_VIEW_FOLD_1"
-      },
-      {
-       "text": "2",
-       "id": 44052,
-       "name": "IDM_VIEW_FOLD_2"
-      },
-      {
-       "text": "3",
-       "id": 44053,
-       "name": "IDM_VIEW_FOLD_3"
-      },
-      {
-       "text": "4",
-       "id": 44054,
-       "name": "IDM_VIEW_FOLD_4"
-      },
-      {
-       "text": "5",
-       "id": 44055,
-       "name": "IDM_VIEW_FOLD_5"
-      },
-      {
-       "text": "6",
-       "id": 44056,
-       "name": "IDM_VIEW_FOLD_6"
-      },
-      {
-       "text": "7",
-       "id": 44057,
-       "name": "IDM_VIEW_FOLD_7"
-      },
-      {
-       "text": "8",
-       "id": 44058,
-       "name": "IDM_VIEW_FOLD_8"
-      }
-     ],
-     "key": "view-collapseLevel"
-    },
-    {
-     "text": "Unfold Level",
-     "items": [
-      {
-       "text": "1",
-       "id": 44061,
-       "name": "IDM_VIEW_UNFOLD_1"
-      },
-      {
-       "text": "2",
-       "id": 44062,
-       "name": "IDM_VIEW_UNFOLD_2"
-      },
-      {
-       "text": "3",
-       "id": 44063,
-       "name": "IDM_VIEW_UNFOLD_3"
-      },
-      {
-       "text": "4",
-       "id": 44064,
-       "name": "IDM_VIEW_UNFOLD_4"
-      },
-      {
-       "text": "5",
-       "id": 44065,
-       "name": "IDM_VIEW_UNFOLD_5"
-      },
-      {
-       "text": "6",
-       "id": 44066,
-       "name": "IDM_VIEW_UNFOLD_6"
-      },
-      {
-       "text": "7",
-       "id": 44067,
-       "name": "IDM_VIEW_UNFOLD_7"
-      },
-      {
-       "text": "8",
-       "id": 44068,
-       "name": "IDM_VIEW_UNFOLD_8"
-      }
-     ],
-     "key": "view-uncollapseLevel"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "&Summary...",
-     "id": 44049,
-     "name": "IDM_VIEW_SUMMARY"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Pro&ject Panels",
-     "items": [
-      {
-       "text": "Project Panel &1",
-       "id": 44081,
-       "name": "IDM_VIEW_PROJECT_PANEL_1"
-      },
-      {
-       "text": "Project Panel &2",
-       "id": 44082,
-       "name": "IDM_VIEW_PROJECT_PANEL_2"
-      },
-      {
-       "text": "Project Panel &3",
-       "id": 44083,
-       "name": "IDM_VIEW_PROJECT_PANEL_3"
-      }
-     ],
-     "key": "view-project"
-    },
-    {
-     "text": "Folder as Wor&kspace",
-     "id": 44085,
-     "name": "IDM_VIEW_FILEBROWSER"
-    },
-    {
-     "text": "&Document Map",
-     "id": 44080,
-     "name": "IDM_VIEW_DOC_MAP"
-    },
-    {
-     "text": "D&ocument List",
-     "id": 44070,
-     "name": "IDM_VIEW_DOCLIST"
-    },
-    {
-     "text": "Function &List",
-     "id": 44084,
-     "name": "IDM_VIEW_FUNC_LIST"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Sy&nchronize Vertical Scrolling",
-     "id": 44035,
-     "name": "IDM_VIEW_SYNSCROLLV"
-    },
-    {
-     "text": "Syn&chronize Horizontal Scrolling",
-     "id": 44036,
-     "name": "IDM_VIEW_SYNSCROLLH"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "T&ext Direction RTL",
-     "id": 42026,
-     "name": "IDM_EDIT_RTL"
-    },
-    {
-     "text": "Te&xt Direction LTR",
-     "id": 42027,
-     "name": "IDM_EDIT_LTR"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Monito&ring (tail -f)",
-     "id": 44097,
-     "name": "IDM_VIEW_MONITORING"
-    }
-   ],
-   "key": "view"
-  },
-  {
-   "text": "E&ncoding",
-   "items": [
-    {
-     "text": "ANSI",
-     "id": 45004,
-     "name": "IDM_FORMAT_ANSI"
-    },
-    {
-     "text": "UTF-8",
-     "id": 45008,
-     "name": "IDM_FORMAT_AS_UTF_8"
-    },
-    {
-     "text": "UTF-8-BOM",
-     "id": 45005,
-     "name": "IDM_FORMAT_UTF_8"
-    },
-    {
-     "text": "UTF-16 BE BOM",
-     "id": 45006,
-     "name": "IDM_FORMAT_UTF_16BE"
-    },
-    {
-     "text": "UTF-16 LE BOM",
-     "id": 45007,
-     "name": "IDM_FORMAT_UTF_16LE"
-    },
-    {
-     "text": "Character sets",
-     "items": [
-      {
-       "text": "Arabic",
-       "items": [
-        {
-         "text": "ISO 8859-6",
-         "id": 45034,
-         "name": "IDM_FORMAT_ISO_8859_6"
-        },
-        {
-         "text": "OEM 720",
-         "id": 45045,
-         "name": "IDM_FORMAT_DOS_720"
-        },
-        {
-         "text": "Windows-1256",
-         "id": 45026,
-         "name": "IDM_FORMAT_WIN_1256"
-        }
-       ],
-       "key": "encoding-arabic"
-      },
-      {
-       "text": "Baltic",
-       "items": [
-        {
-         "text": "ISO 8859-4",
-         "id": 45032,
-         "name": "IDM_FORMAT_ISO_8859_4"
-        },
-        {
-         "text": "ISO 8859-13",
-         "id": 45040,
-         "name": "IDM_FORMAT_ISO_8859_13"
-        },
-        {
-         "text": "OEM 775",
-         "id": 45047,
-         "name": "IDM_FORMAT_DOS_775"
-        },
-        {
-         "text": "Windows-1257",
-         "id": 45027,
-         "name": "IDM_FORMAT_WIN_1257"
-        }
-       ],
-       "key": "encoding-baltic"
-      },
-      {
-       "text": "Celtic",
-       "items": [
-        {
-         "text": "ISO 8859-14",
-         "id": 45041,
-         "name": "IDM_FORMAT_ISO_8859_14"
-        }
-       ],
-       "key": "encoding-celtic"
-      },
-      {
-       "text": "Cyrillic",
-       "items": [
-        {
-         "text": "ISO 8859-5",
-         "id": 45033,
-         "name": "IDM_FORMAT_ISO_8859_5"
-        },
-        {
-         "text": "KOI8-R",
-         "id": 45068,
-         "name": "IDM_FORMAT_KOI8R_CYRILLIC"
-        },
-        {
-         "text": "KOI8-U",
-         "id": 45067,
-         "name": "IDM_FORMAT_KOI8U_CYRILLIC"
-        },
-        {
-         "text": "Macintosh",
-         "id": 45066,
-         "name": "IDM_FORMAT_MAC_CYRILLIC"
-        },
-        {
-         "text": "OEM 855",
-         "id": 45050,
-         "name": "IDM_FORMAT_DOS_855"
-        },
-        {
-         "text": "OEM 866",
-         "id": 45058,
-         "name": "IDM_FORMAT_DOS_866"
-        },
-        {
-         "text": "Windows-1251",
-         "id": 45021,
-         "name": "IDM_FORMAT_WIN_1251"
-        }
-       ],
-       "key": "encoding-cyrillic"
-      },
-      {
-       "text": "Central European",
-       "items": [
-        {
-         "text": "OEM 852",
-         "id": 45049,
-         "name": "IDM_FORMAT_DOS_852"
-        },
-        {
-         "text": "Windows-1250",
-         "id": 45020,
-         "name": "IDM_FORMAT_WIN_1250"
-        }
-       ],
-       "key": "encoding-centralEuropean"
-      },
-      {
-       "text": "Chinese",
-       "items": [
-        {
-         "text": "Big5 (Traditional)",
-         "id": 45060,
-         "name": "IDM_FORMAT_BIG5"
-        },
-        {
-         "text": "GB2312 (Simplified)",
-         "id": 45061,
-         "name": "IDM_FORMAT_GB2312"
-        }
-       ],
-       "key": "encoding-chinese"
-      },
-      {
-       "text": "Eastern European",
-       "items": [
-        {
-         "text": "ISO 8859-2",
-         "id": 45030,
-         "name": "IDM_FORMAT_ISO_8859_2"
-        }
-       ],
-       "key": "encoding-easternEuropean"
-      },
-      {
-       "text": "Greek",
-       "items": [
-        {
-         "text": "ISO 8859-7",
-         "id": 45035,
-         "name": "IDM_FORMAT_ISO_8859_7"
-        },
-        {
-         "text": "OEM 737",
-         "id": 45046,
-         "name": "IDM_FORMAT_DOS_737"
-        },
-        {
-         "text": "OEM 869",
-         "id": 45059,
-         "name": "IDM_FORMAT_DOS_869"
-        },
-        {
-         "text": "Windows-1253",
-         "id": 45023,
-         "name": "IDM_FORMAT_WIN_1253"
-        }
-       ],
-       "key": "encoding-greek"
-      },
-      {
-       "text": "Hebrew",
-       "items": [
-        {
-         "text": "ISO 8859-8",
-         "id": 45036,
-         "name": "IDM_FORMAT_ISO_8859_8"
-        },
-        {
-         "text": "OEM 862",
-         "id": 45055,
-         "name": "IDM_FORMAT_DOS_862"
-        },
-        {
-         "text": "Windows-1255",
-         "id": 45025,
-         "name": "IDM_FORMAT_WIN_1255"
-        }
-       ],
-       "key": "encoding-hebrew"
-      },
-      {
-       "text": "Japanese",
-       "items": [
-        {
-         "text": "Shift-JIS",
-         "id": 45062,
-         "name": "IDM_FORMAT_SHIFT_JIS"
-        }
-       ],
-       "key": "encoding-japanese"
-      },
-      {
-       "text": "Korean",
-       "items": [
-        {
-         "text": "Windows 949",
-         "id": 45063,
-         "name": "IDM_FORMAT_KOREAN_WIN"
-        },
-        {
-         "text": "EUC-KR",
-         "id": 45064,
-         "name": "IDM_FORMAT_EUC_KR"
-        }
-       ],
-       "key": "encoding-korean"
-      },
-      {
-       "text": "North European",
-       "items": [
-        {
-         "text": "OEM 861 : Icelandic",
-         "id": 45054,
-         "name": "IDM_FORMAT_DOS_861"
-        },
-        {
-         "text": "OEM 865 : Nordic",
-         "id": 45057,
-         "name": "IDM_FORMAT_DOS_865"
-        }
-       ],
-       "key": "encoding-northEuropean"
-      },
-      {
-       "text": "Thai",
-       "items": [
-        {
-         "text": "TIS-620",
-         "id": 45065,
-         "name": "IDM_FORMAT_TIS_620"
-        }
-       ],
-       "key": "encoding-thai"
-      },
-      {
-       "text": "Turkish",
-       "items": [
-        {
-         "text": "ISO 8859-3",
-         "id": 45031,
-         "name": "IDM_FORMAT_ISO_8859_3"
-        },
-        {
-         "text": "ISO 8859-9",
-         "id": 45037,
-         "name": "IDM_FORMAT_ISO_8859_9"
-        },
-        {
-         "text": "OEM 857",
-         "id": 45051,
-         "name": "IDM_FORMAT_DOS_857"
-        },
-        {
-         "text": "Windows-1254",
-         "id": 45024,
-         "name": "IDM_FORMAT_WIN_1254"
-        }
-       ],
-       "key": "encoding-turkish"
-      },
-      {
-       "text": "Western European",
-       "items": [
-        {
-         "text": "ISO 8859-1",
-         "id": 45029,
-         "name": "IDM_FORMAT_ISO_8859_1"
-        },
-        {
-         "text": "ISO 8859-15",
-         "id": 45042,
-         "name": "IDM_FORMAT_ISO_8859_15"
-        },
-        {
-         "text": "OEM 850",
-         "id": 45048,
-         "name": "IDM_FORMAT_DOS_850"
-        },
-        {
-         "text": "OEM 858",
-         "id": 45052,
-         "name": "IDM_FORMAT_DOS_858"
-        },
-        {
-         "text": "OEM 860 : Portuguese",
-         "id": 45053,
-         "name": "IDM_FORMAT_DOS_860"
-        },
-        {
-         "text": "OEM 863 : French",
-         "id": 45056,
-         "name": "IDM_FORMAT_DOS_863"
-        },
-        {
-         "text": "OEM-US : CP437",
-         "id": 45044,
-         "name": "IDM_FORMAT_DOS_437"
-        },
-        {
-         "text": "Windows-1252",
-         "id": 45022,
-         "name": "IDM_FORMAT_WIN_1252"
-        }
-       ],
-       "key": "encoding-westernEuropean"
-      },
-      {
-       "text": "Vietnamese",
-       "items": [
-        {
-         "text": "Windows-1258",
-         "id": 45028,
-         "name": "IDM_FORMAT_WIN_1258"
-        }
-       ],
-       "key": "encoding-vietnamese"
-      }
-     ],
-     "key": "encoding-characterSets"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Convert to ANSI",
-     "id": 45009,
-     "name": "IDM_FORMAT_CONV2_ANSI"
-    },
-    {
-     "text": "Convert to UTF-8",
-     "id": 45010,
-     "name": "IDM_FORMAT_CONV2_AS_UTF_8"
-    },
-    {
-     "text": "Convert to UTF-8-BOM",
-     "id": 45011,
-     "name": "IDM_FORMAT_CONV2_UTF_8"
-    },
-    {
-     "text": "Convert to UTF-16 BE BOM",
-     "id": 45012,
-     "name": "IDM_FORMAT_CONV2_UTF_16BE"
-    },
-    {
-     "text": "Convert to UTF-16 LE BOM",
-     "id": 45013,
-     "name": "IDM_FORMAT_CONV2_UTF_16LE"
-    }
-   ],
-   "key": "encoding"
-  },
-  {
-   "text": "&Language",
-   "items": [
-    {
-     "text": "None (Normal Text)",
-     "id": 46016,
-     "name": "IDM_LANG_TEXT"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "A",
-     "items": [
-      {
-       "text": "ActionScript",
-       "id": 46028,
-       "name": "IDM_LANG_FLASH"
-      },
-      {
-       "text": "Ada",
-       "id": 46042,
-       "name": "IDM_LANG_ADA"
-      },
-      {
-       "text": "ASN.1",
-       "id": 46064,
-       "name": "IDM_LANG_ASN1"
-      },
-      {
-       "text": "ASP",
-       "id": 46009,
-       "name": "IDM_LANG_ASP"
-      },
-      {
-       "text": "Assembly",
-       "id": 46033,
-       "name": "IDM_LANG_ASM"
-      },
-      {
-       "text": "AutoIt",
-       "id": 46044,
-       "name": "IDM_LANG_AU3"
-      },
-      {
-       "text": "AviSynth",
-       "id": 46065,
-       "name": "IDM_LANG_AVS"
-      }
-     ]
-    },
-    {
-     "text": "B",
-     "items": [
-      {
-       "text": "BaanC",
-       "id": 46059,
-       "name": "IDM_LANG_BAANC"
-      },
-      {
-       "text": "Batch",
-       "id": 46022,
-       "name": "IDM_LANG_BATCH"
-      },
-      {
-       "text": "Blitzbasic",
-       "id": 46066,
-       "name": "IDM_LANG_BLITZBASIC"
-      }
-     ]
-    },
-    {
-     "text": "C",
-     "items": [
-      {
-       "text": "C",
-       "id": 46002,
-       "name": "IDM_LANG_C"
-      },
-      {
-       "text": "C#",
-       "id": 46023,
-       "name": "IDM_LANG_CS"
-      },
-      {
-       "text": "C++",
-       "id": 46003,
-       "name": "IDM_LANG_CPP"
-      },
-      {
-       "text": "Caml",
-       "id": 46040,
-       "name": "IDM_LANG_CAML"
-      },
-      {
-       "text": "CMake",
-       "id": 46048,
-       "name": "IDM_LANG_CMAKE"
-      },
-      {
-       "text": "COBOL",
-       "id": 46050,
-       "name": "IDM_LANG_COBOL"
-      },
-      {
-       "text": "CSound",
-       "id": 46069,
-       "name": "IDM_LANG_CSOUND"
-      },
-      {
-       "text": "CoffeeScript",
-       "id": 46056,
-       "name": "IDM_LANG_COFFEESCRIPT"
-      },
-      {
-       "text": "CSS",
-       "id": 46010,
-       "name": "IDM_LANG_CSS"
-      }
-     ]
-    },
-    {
-     "text": "D",
-     "items": [
-      {
-       "text": "D",
-       "id": 46051,
-       "name": "IDM_LANG_D"
-      },
-      {
-       "text": "Diff",
-       "id": 46034,
-       "name": "IDM_LANG_DIFF"
-      }
-     ]
-    },
-    {
-     "text": "E",
-     "items": [
-      {
-       "text": "Erlang",
-       "id": 46070,
-       "name": "IDM_LANG_ERLANG"
-      },
-      {
-       "text": "ErrorList",
-       "id": 46093,
-       "name": "IDM_LANG_ERRORLIST"
-      },
-      {
-       "text": "Escape Sequence (ANSI)",
-       "id": 46094,
-       "name": "IDM_LANG_ESCSEQ"
-      },
-      {
-       "text": "ESCRIPT",
-       "id": 46071,
-       "name": "IDM_LANG_ESCRIPT"
-      }
-     ]
-    },
-    {
-     "text": "F",
-     "items": [
-      {
-       "text": "Forth",
-       "id": 46072,
-       "name": "IDM_LANG_FORTH"
-      },
-      {
-       "text": "Fortran (free form)",
-       "id": 46026,
-       "name": "IDM_LANG_FORTRAN"
-      },
-      {
-       "text": "Fortran (fixed form)",
-       "id": 46058,
-       "name": "IDM_LANG_FORTRAN_77"
-      },
-      {
-       "text": "Freebasic",
-       "id": 46068,
-       "name": "IDM_LANG_FREEBASIC"
-      }
-     ]
-    },
-    {
-     "text": "G",
-     "items": [
-      {
-       "text": "GDScript",
-       "id": 46087,
-       "name": "IDM_LANG_GDSCRIPT"
-      },
-      {
-       "text": "Go",
-       "id": 46089,
-       "name": "IDM_LANG_GOLANG"
-      },
-      {
-       "text": "Gui4Cli",
-       "id": 46052,
-       "name": "IDM_LANG_GUI4CLI"
-      }
-     ]
-    },
-    {
-     "text": "H",
-     "items": [
-      {
-       "text": "Haskell",
-       "id": 46046,
-       "name": "IDM_LANG_HASKELL"
-      },
-      {
-       "text": "Hollywood",
-       "id": 46088,
-       "name": "IDM_LANG_HOLLYWOOD"
-      },
-      {
-       "text": "HTML",
-       "id": 46005,
-       "name": "IDM_LANG_HTML"
-      }
-     ]
-    },
-    {
-     "text": "I",
-     "items": [
-      {
-       "text": "INI file",
-       "id": 46019,
-       "name": "IDM_LANG_INI"
-      },
-      {
-       "text": "Inno Setup",
-       "id": 46047,
-       "name": "IDM_LANG_INNO"
-      },
-      {
-       "text": "Intel HEX",
-       "id": 46061,
-       "name": "IDM_LANG_IHEX"
-      }
-     ]
-    },
-    {
-     "text": "J",
-     "items": [
-      {
-       "text": "Java",
-       "id": 46004,
-       "name": "IDM_LANG_JAVA"
-      },
-      {
-       "text": "JavaScript",
-       "id": 46007,
-       "name": "IDM_LANG_JS"
-      },
-      {
-       "text": "JSON",
-       "id": 46057,
-       "name": "IDM_LANG_JSON"
-      },
-      {
-       "text": "JSON5",
-       "id": 46085,
-       "name": "IDM_LANG_JSON5"
-      },
-      {
-       "text": "JSP",
-       "id": 46055,
-       "name": "IDM_LANG_JSP"
-      }
-     ]
-    },
-    {
-     "text": "KIXtart",
-     "id": 46041,
-     "name": "IDM_LANG_KIX"
-    },
-    {
-     "text": "L",
-     "items": [
-      {
-       "text": "LaTeX",
-       "id": 46073,
-       "name": "IDM_LANG_LATEX"
-      },
-      {
-       "text": "LISP",
-       "id": 46031,
-       "name": "IDM_LANG_LISP"
-      },
-      {
-       "text": "Lua",
-       "id": 46024,
-       "name": "IDM_LANG_LUA"
-      }
-     ]
-    },
-    {
-     "text": "M",
-     "items": [
-      {
-       "text": "Makefile",
-       "id": 46018,
-       "name": "IDM_LANG_MAKEFILE"
-      },
-      {
-       "text": "Matlab",
-       "id": 46045,
-       "name": "IDM_LANG_MATLAB"
-      },
-      {
-       "text": "Microsoft Transact-SQL",
-       "id": 46086,
-       "name": "IDM_LANG_MSSQL"
-      },
-      {
-       "text": "MMIXAL",
-       "id": 46074,
-       "name": "IDM_LANG_MMIXAL"
-      },
-      {
-       "text": "MS-DOS Style",
-       "id": 46015,
-       "name": "IDM_LANG_ASCII"
-      }
-     ]
-    },
-    {
-     "text": "N",
-     "items": [
-      {
-       "text": "Nim",
-       "id": 46075,
-       "name": "IDM_LANG_NIM"
-      },
-      {
-       "text": "Nncrontab",
-       "id": 46076,
-       "name": "IDM_LANG_NNCRONTAB"
-      },
-      {
-       "text": "NSIS",
-       "id": 46029,
-       "name": "IDM_LANG_NSIS"
-      }
-     ]
-    },
-    {
-     "text": "O",
-     "items": [
-      {
-       "text": "Objective-C",
-       "id": 46014,
-       "name": "IDM_LANG_OBJC"
-      },
-      {
-       "text": "OScript",
-       "id": 46077,
-       "name": "IDM_LANG_OSCRIPT"
-      }
-     ]
-    },
-    {
-     "text": "P",
-     "items": [
-      {
-       "text": "Pascal",
-       "id": 46011,
-       "name": "IDM_LANG_PASCAL"
-      },
-      {
-       "text": "Perl",
-       "id": 46013,
-       "name": "IDM_LANG_PERL"
-      },
-      {
-       "text": "PHP",
-       "id": 46008,
-       "name": "IDM_LANG_PHP"
-      },
-      {
-       "text": "PostScript",
-       "id": 46036,
-       "name": "IDM_LANG_PS"
-      },
-      {
-       "text": "PowerShell",
-       "id": 46053,
-       "name": "IDM_LANG_POWERSHELL"
-      },
-      {
-       "text": "Properties",
-       "id": 46035,
-       "name": "IDM_LANG_PROPS"
-      },
-      {
-       "text": "Purebasic",
-       "id": 46067,
-       "name": "IDM_LANG_PUREBASIC"
-      },
-      {
-       "text": "Python",
-       "id": 46012,
-       "name": "IDM_LANG_PYTHON"
-      }
-     ]
-    },
-    {
-     "text": "R",
-     "items": [
-      {
-       "text": "R",
-       "id": 46054,
-       "name": "IDM_LANG_R"
-      },
-      {
-       "text": "Raku",
-       "id": 46090,
-       "name": "IDM_LANG_RAKU"
-      },
-      {
-       "text": "REBOL",
-       "id": 46078,
-       "name": "IDM_LANG_REBOL"
-      },
-      {
-       "text": "Registry",
-       "id": 46079,
-       "name": "IDM_LANG_REGISTRY"
-      },
-      {
-       "text": "Resource file",
-       "id": 46017,
-       "name": "IDM_LANG_RC"
-      },
-      {
-       "text": "Ruby",
-       "id": 46037,
-       "name": "IDM_LANG_RUBY"
-      },
-      {
-       "text": "Rust",
-       "id": 46080,
-       "name": "IDM_LANG_RUST"
-      }
-     ]
-    },
-    {
-     "text": "S",
-     "items": [
-      {
-       "text": "SAS",
-       "id": 46092,
-       "name": "IDM_LANG_SAS"
-      },
-      {
-       "text": "Shell",
-       "id": 46027,
-       "name": "IDM_LANG_BASH"
-      },
-      {
-       "text": "Scheme",
-       "id": 46032,
-       "name": "IDM_LANG_SCHEME"
-      },
-      {
-       "text": "Smalltalk",
-       "id": 46038,
-       "name": "IDM_LANG_SMALLTALK"
-      },
-      {
-       "text": "Spice",
-       "id": 46081,
-       "name": "IDM_LANG_SPICE"
-      },
-      {
-       "text": "SQL",
-       "id": 46020,
-       "name": "IDM_LANG_SQL"
-      },
-      {
-       "text": "Structured Text",
-       "id": 46095,
-       "name": "IDM_LANG_STTXT"
-      },
-      {
-       "text": "Swift",
-       "id": 46063,
-       "name": "IDM_LANG_SWIFT"
-      },
-      {
-       "text": "S-Record",
-       "id": 46060,
-       "name": "IDM_LANG_SREC"
-      }
-     ]
-    },
-    {
-     "text": "T",
-     "items": [
-      {
-       "text": "TCL",
-       "id": 46030,
-       "name": "IDM_LANG_TCL"
-      },
-      {
-       "text": "Tektronix extended HEX",
-       "id": 46062,
-       "name": "IDM_LANG_TEHEX"
-      },
-      {
-       "text": "TeX",
-       "id": 46025,
-       "name": "IDM_LANG_TEX"
-      },
-      {
-       "text": "TOML",
-       "id": 46091,
-       "name": "IDM_LANG_TOML"
-      },
-      {
-       "text": "txt2tags",
-       "id": 46082,
-       "name": "IDM_LANG_TXT2TAGS"
-      },
-      {
-       "text": "TypeScript",
-       "id": 46084,
-       "name": "IDM_LANG_TYPESCRIPT"
-      }
-     ]
-    },
-    {
-     "text": "V",
-     "items": [
-      {
-       "text": "Visual Basic",
-       "id": 46021,
-       "name": "IDM_LANG_VB"
-      },
-      {
-       "text": "Visual Prolog",
-       "id": 46083,
-       "name": "IDM_LANG_VISUALPROLOG"
-      },
-      {
-       "text": "VHDL",
-       "id": 46039,
-       "name": "IDM_LANG_VHDL"
-      },
-      {
-       "text": "Verilog",
-       "id": 46043,
-       "name": "IDM_LANG_VERILOG"
-      }
-     ]
-    },
-    {
-     "text": "XML",
-     "id": 46006,
-     "name": "IDM_LANG_XML"
-    },
-    {
-     "text": "YAML",
-     "id": 46049,
-     "name": "IDM_LANG_YAML"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "User Defined Language",
-     "items": [
-      {
-       "text": "Define your language...",
-       "id": 46250,
-       "name": "IDM_LANG_USER_DLG"
-      },
-      {
-       "text": "Open User Defined Language folder...",
-       "id": 46300,
-       "name": "IDM_LANG_OPENUDLDIR"
-      },
-      {
-       "text": "Notepad++ User Defined Languages Collection",
-       "id": 46301,
-       "name": "IDM_LANG_UDLCOLLECTION_PROJECT_SITE"
-      }
-     ],
-     "key": "language-userDefinedLanguage"
-    },
-    {
-     "text": "User-Defined",
-     "id": 46180,
-     "name": "IDM_LANG_USER"
-    }
-   ],
-   "key": "language"
-  },
-  {
-   "text": "Se&ttings",
-   "items": [
-    {
-     "text": "Preferences...",
-     "id": 48011,
-     "name": "IDM_SETTING_PREFERENCE"
-    },
-    {
-     "text": "Style Configurator...",
-     "id": 46001,
-     "name": "IDM_LANGSTYLE_CONFIG_DLG"
-    },
-    {
-     "text": "Shortcut Mapper...",
-     "id": 48009,
-     "name": "IDM_SETTING_SHORTCUT_MAPPER"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Import",
-     "items": [
-      {
-       "text": "Import plugin(s)...",
-       "id": 48005,
-       "name": "IDM_SETTING_IMPORTPLUGIN"
-      },
-      {
-       "text": "Import style theme(s)...",
-       "id": 48006,
-       "name": "IDM_SETTING_IMPORTSTYLETHEMES"
-      }
-     ],
-     "key": "settings-import"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Edit Popup ContextMenu",
-     "id": 48018,
-     "name": "IDM_SETTING_EDITCONTEXTMENU"
-    }
-   ],
-   "key": "settings"
-  },
-  {
-   "text": "T&ools",
-   "items": [
-    {
-     "text": "MD5",
-     "items": [
-      {
-       "text": "Generate...",
-       "id": 48501,
-       "name": "IDM_TOOL_MD5_GENERATE"
-      },
-      {
-       "text": "Generate from files...",
-       "id": 48502,
-       "name": "IDM_TOOL_MD5_GENERATEFROMFILE"
-      },
-      {
-       "text": "Generate from selection into clipboard",
-       "id": 48503,
-       "name": "IDM_TOOL_MD5_GENERATEINTOCLIPBOARD"
-      }
-     ],
-     "key": "tools-md5"
-    },
-    {
-     "text": "SHA-1",
-     "items": [
-      {
-       "text": "Generate...",
-       "id": 48507,
-       "name": "IDM_TOOL_SHA1_GENERATE"
-      },
-      {
-       "text": "Generate from files...",
-       "id": 48508,
-       "name": "IDM_TOOL_SHA1_GENERATEFROMFILE"
-      },
-      {
-       "text": "Generate from selection into clipboard",
-       "id": 48509,
-       "name": "IDM_TOOL_SHA1_GENERATEINTOCLIPBOARD"
-      }
-     ],
-     "key": "tools-sha1"
-    },
-    {
-     "text": "SHA-256",
-     "items": [
-      {
-       "text": "Generate...",
-       "id": 48504,
-       "name": "IDM_TOOL_SHA256_GENERATE"
-      },
-      {
-       "text": "Generate from files...",
-       "id": 48505,
-       "name": "IDM_TOOL_SHA256_GENERATEFROMFILE"
-      },
-      {
-       "text": "Generate from selection into clipboard",
-       "id": 48506,
-       "name": "IDM_TOOL_SHA256_GENERATEINTOCLIPBOARD"
-      }
-     ],
-     "key": "tools-sha256"
-    },
-    {
-     "text": "SHA-512",
-     "items": [
-      {
-       "text": "Generate...",
-       "id": 48510,
-       "name": "IDM_TOOL_SHA512_GENERATE"
-      },
-      {
-       "text": "Generate from files...",
-       "id": 48511,
-       "name": "IDM_TOOL_SHA512_GENERATEFROMFILE"
-      },
-      {
-       "text": "Generate from selection into clipboard",
-       "id": 48512,
-       "name": "IDM_TOOL_SHA512_GENERATEINTOCLIPBOARD"
-      }
-     ],
-     "key": "tools-sha512"
-    }
-   ],
-   "key": "tools"
-  },
-  {
-   "text": "&Macro",
-   "items": [
-    {
-     "text": "Start Re&cording",
-     "id": 42018,
-     "name": "IDM_MACRO_STARTRECORDINGMACRO"
-    },
-    {
-     "text": "S&top Recording",
-     "id": 42019,
-     "name": "IDM_MACRO_STOPRECORDINGMACRO"
-    },
-    {
-     "text": "&Playback",
-     "id": 42021,
-     "name": "IDM_MACRO_PLAYBACKRECORDEDMACRO"
-    },
-    {
-     "text": "&Save Current Recorded Macro...",
-     "id": 42025,
-     "name": "IDM_MACRO_SAVECURRENTMACRO"
-    },
-    {
-     "text": "&Run a Macro Multiple Times...",
-     "id": 42032,
-     "name": "IDM_MACRO_RUNMULTIMACRODLG"
-    }
-   ],
-   "key": "macro"
-  },
-  {
-   "text": "&Run",
-   "items": [
-    {
-     "text": "&Run...",
-     "id": 49000,
-     "name": "IDM_EXECUTE"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Validate shortcuts.xml",
-     "id": 49001,
-     "name": "IDM_EXECUTE_VALIDATE_SHORTCUTSXML"
-    }
-   ],
-   "key": "run"
-  },
-  {
-   "text": "&Plugins",
-   "items": [
-    {
-     "text": "Open Plugins Folder...",
-     "id": 48014,
-     "name": "IDM_SETTING_OPENPLUGINSDIR"
-    }
-   ],
-   "key": "Plugins"
-  },
-  {
-   "text": "&Window",
-   "items": [
-    {
-     "text": "Sort By",
-     "items": [
-      {
-       "text": "Name A to Z",
-       "id": 11002,
-       "name": "IDM_WINDOW_SORT_FN_ASC"
-      },
-      {
-       "text": "Name Z to A",
-       "id": 11003,
-       "name": "IDM_WINDOW_SORT_FN_DSC"
-      },
-      {
-       "text": "Path A to Z",
-       "id": 11004,
-       "name": "IDM_WINDOW_SORT_FP_ASC"
-      },
-      {
-       "text": "Path Z to A",
-       "id": 11005,
-       "name": "IDM_WINDOW_SORT_FP_DSC"
-      },
-      {
-       "text": "Type A to Z",
-       "id": 11006,
-       "name": "IDM_WINDOW_SORT_FT_ASC"
-      },
-      {
-       "text": "Type Z to A",
-       "id": 11007,
-       "name": "IDM_WINDOW_SORT_FT_DSC"
-      },
-      {
-       "text": "Content Length Ascending",
-       "id": 11008,
-       "name": "IDM_WINDOW_SORT_FS_ASC"
-      },
-      {
-       "text": "Content Length Descending",
-       "id": 11009,
-       "name": "IDM_WINDOW_SORT_FS_DSC"
-      },
-      {
-       "text": "Modified Time Ascending",
-       "id": 11010,
-       "name": "IDM_WINDOW_SORT_FD_ASC"
-      },
-      {
-       "text": "Modified Time Descending",
-       "id": 11011,
-       "name": "IDM_WINDOW_SORT_FD_DSC"
-      }
-     ],
-     "key": "window-sortby"
-    },
-    {
-     "text": "&Windows...",
-     "id": 11001,
-     "name": "IDM_WINDOW_WINDOWS"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Recent Window",
-     "id": 11020,
-     "name": "IDM_WINDOW_MRU_FIRST"
-    }
-   ],
-   "key": "Window"
-  },
-  {
-   "text": "&?",
-   "items": [
-    {
-     "text": "Command Line Arguments...",
-     "id": 47010,
-     "name": "IDM_CMDLINEARGUMENTS"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Notepad++ Home",
-     "id": 47001,
-     "name": "IDM_HOMESWEETHOME"
-    },
-    {
-     "text": "Notepad++ Project Page",
-     "id": 47002,
-     "name": "IDM_PROJECTPAGE"
-    },
-    {
-     "text": "Notepad++ Online User Manual",
-     "id": 47003,
-     "name": "IDM_ONLINEDOCUMENT"
-    },
-    {
-     "text": "Notepad++ Community (Forum)",
-     "id": 47004,
-     "name": "IDM_FORUM"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Update Notepad++",
-     "id": 47006,
-     "name": "IDM_UPDATE_NPP"
-    },
-    {
-     "text": "Set Updater Proxy...",
-     "id": 47009,
-     "name": "IDM_CONFUPDATERPROXY"
-    },
-    {
-     "sep": true
-    },
-    {
-     "text": "Debug Info...",
-     "id": 47012,
-     "name": "IDM_DEBUGINFO"
-    },
-    {
-     "text": "About Notepad++",
-     "id": 47000,
-     "name": "IDM_ABOUT"
-    }
-   ]
-  }
- ],
- "flatLanguages": [
-  {
-   "text": "None (Normal Text)",
-   "id": 46016,
-   "name": "IDM_LANG_TEXT"
-  },
-  {
-   "sep": true
-  },
-  {
-   "text": "ActionScript",
-   "id": 46028,
-   "name": "IDM_LANG_FLASH"
-  },
-  {
-   "text": "Ada",
-   "id": 46042,
-   "name": "IDM_LANG_ADA"
-  },
-  {
-   "text": "ASN.1",
-   "id": 46064,
-   "name": "IDM_LANG_ASN1"
-  },
-  {
-   "text": "ASP",
-   "id": 46009,
-   "name": "IDM_LANG_ASP"
-  },
-  {
-   "text": "Assembly",
-   "id": 46033,
-   "name": "IDM_LANG_ASM"
-  },
-  {
-   "text": "AutoIt",
-   "id": 46044,
-   "name": "IDM_LANG_AU3"
-  },
-  {
-   "text": "AviSynth",
-   "id": 46065,
-   "name": "IDM_LANG_AVS"
-  },
-  {
-   "text": "BaanC",
-   "id": 46059,
-   "name": "IDM_LANG_BAANC"
-  },
-  {
-   "text": "Batch",
-   "id": 46022,
-   "name": "IDM_LANG_BATCH"
-  },
-  {
-   "text": "Blitzbasic",
-   "id": 46066,
-   "name": "IDM_LANG_BLITZBASIC"
-  },
-  {
-   "text": "C",
-   "id": 46002,
-   "name": "IDM_LANG_C"
-  },
-  {
-   "text": "C#",
-   "id": 46023,
-   "name": "IDM_LANG_CS"
-  },
-  {
-   "text": "C++",
-   "id": 46003,
-   "name": "IDM_LANG_CPP"
-  },
-  {
-   "text": "Caml",
-   "id": 46040,
-   "name": "IDM_LANG_CAML"
-  },
-  {
-   "text": "CMake",
-   "id": 46048,
-   "name": "IDM_LANG_CMAKE"
-  },
-  {
-   "text": "COBOL",
-   "id": 46050,
-   "name": "IDM_LANG_COBOL"
-  },
-  {
-   "text": "CSound",
-   "id": 46069,
-   "name": "IDM_LANG_CSOUND"
-  },
-  {
-   "text": "CoffeeScript",
-   "id": 46056,
-   "name": "IDM_LANG_COFFEESCRIPT"
-  },
-  {
-   "text": "CSS",
-   "id": 46010,
-   "name": "IDM_LANG_CSS"
-  },
-  {
-   "text": "D",
-   "id": 46051,
-   "name": "IDM_LANG_D"
-  },
-  {
-   "text": "Diff",
-   "id": 46034,
-   "name": "IDM_LANG_DIFF"
-  },
-  {
-   "text": "Erlang",
-   "id": 46070,
-   "name": "IDM_LANG_ERLANG"
-  },
-  {
-   "text": "ErrorList",
-   "id": 46093,
-   "name": "IDM_LANG_ERRORLIST"
-  },
-  {
-   "text": "Escape Sequence (ANSI)",
-   "id": 46094,
-   "name": "IDM_LANG_ESCSEQ"
-  },
-  {
-   "text": "ESCRIPT",
-   "id": 46071,
-   "name": "IDM_LANG_ESCRIPT"
-  },
-  {
-   "text": "Forth",
-   "id": 46072,
-   "name": "IDM_LANG_FORTH"
-  },
-  {
-   "text": "Fortran (free form)",
-   "id": 46026,
-   "name": "IDM_LANG_FORTRAN"
-  },
-  {
-   "text": "Fortran (fixed form)",
-   "id": 46058,
-   "name": "IDM_LANG_FORTRAN_77"
-  },
-  {
-   "text": "Freebasic",
-   "id": 46068,
-   "name": "IDM_LANG_FREEBASIC"
-  },
-  {
-   "text": "GDScript",
-   "id": 46087,
-   "name": "IDM_LANG_GDSCRIPT"
-  },
-  {
-   "text": "Go",
-   "id": 46089,
-   "name": "IDM_LANG_GOLANG"
-  },
-  {
-   "text": "Gui4Cli",
-   "id": 46052,
-   "name": "IDM_LANG_GUI4CLI"
-  },
-  {
-   "text": "Haskell",
-   "id": 46046,
-   "name": "IDM_LANG_HASKELL"
-  },
-  {
-   "text": "Hollywood",
-   "id": 46088,
-   "name": "IDM_LANG_HOLLYWOOD"
-  },
-  {
-   "text": "HTML",
-   "id": 46005,
-   "name": "IDM_LANG_HTML"
-  },
-  {
-   "text": "INI file",
-   "id": 46019,
-   "name": "IDM_LANG_INI"
-  },
-  {
-   "text": "Inno Setup",
-   "id": 46047,
-   "name": "IDM_LANG_INNO"
-  },
-  {
-   "text": "Intel HEX",
-   "id": 46061,
-   "name": "IDM_LANG_IHEX"
-  },
-  {
-   "text": "Java",
-   "id": 46004,
-   "name": "IDM_LANG_JAVA"
-  },
-  {
-   "text": "JavaScript",
-   "id": 46007,
-   "name": "IDM_LANG_JS"
-  },
-  {
-   "text": "JSON",
-   "id": 46057,
-   "name": "IDM_LANG_JSON"
-  },
-  {
-   "text": "JSON5",
-   "id": 46085,
-   "name": "IDM_LANG_JSON5"
-  },
-  {
-   "text": "JSP",
-   "id": 46055,
-   "name": "IDM_LANG_JSP"
-  },
-  {
-   "text": "KIXtart",
-   "id": 46041,
-   "name": "IDM_LANG_KIX"
-  },
-  {
-   "text": "LISP",
-   "id": 46031,
-   "name": "IDM_LANG_LISP"
-  },
-  {
-   "text": "LaTeX",
-   "id": 46073,
-   "name": "IDM_LANG_LATEX"
-  },
-  {
-   "text": "Lua",
-   "id": 46024,
-   "name": "IDM_LANG_LUA"
-  },
-  {
-   "text": "Makefile",
-   "id": 46018,
-   "name": "IDM_LANG_MAKEFILE"
-  },
-  {
-   "text": "Matlab",
-   "id": 46045,
-   "name": "IDM_LANG_MATLAB"
-  },
-  {
-   "text": "Microsoft Transact-SQL",
-   "id": 46086,
-   "name": "IDM_LANG_MSSQL"
-  },
-  {
-   "text": "MMIXAL",
-   "id": 46074,
-   "name": "IDM_LANG_MMIXAL"
-  },
-  {
-   "text": "MS-DOS Style",
-   "id": 46015,
-   "name": "IDM_LANG_ASCII"
-  },
-  {
-   "text": "Nim",
-   "id": 46075,
-   "name": "IDM_LANG_NIM"
-  },
-  {
-   "text": "Nncrontab",
-   "id": 46076,
-   "name": "IDM_LANG_NNCRONTAB"
-  },
-  {
-   "text": "NSIS",
-   "id": 46029,
-   "name": "IDM_LANG_NSIS"
-  },
-  {
-   "text": "Objective-C",
-   "id": 46014,
-   "name": "IDM_LANG_OBJC"
-  },
-  {
-   "text": "OScript",
-   "id": 46077,
-   "name": "IDM_LANG_OSCRIPT"
-  },
-  {
-   "text": "Pascal",
-   "id": 46011,
-   "name": "IDM_LANG_PASCAL"
-  },
-  {
-   "text": "Perl",
-   "id": 46013,
-   "name": "IDM_LANG_PERL"
-  },
-  {
-   "text": "PHP",
-   "id": 46008,
-   "name": "IDM_LANG_PHP"
-  },
-  {
-   "text": "PostScript",
-   "id": 46036,
-   "name": "IDM_LANG_PS"
-  },
-  {
-   "text": "PowerShell",
-   "id": 46053,
-   "name": "IDM_LANG_POWERSHELL"
-  },
-  {
-   "text": "Properties",
-   "id": 46035,
-   "name": "IDM_LANG_PROPS"
-  },
-  {
-   "text": "Purebasic",
-   "id": 46067,
-   "name": "IDM_LANG_PUREBASIC"
-  },
-  {
-   "text": "Python",
-   "id": 46012,
-   "name": "IDM_LANG_PYTHON"
-  },
-  {
-   "text": "R",
-   "id": 46054,
-   "name": "IDM_LANG_R"
-  },
-  {
-   "text": "Raku",
-   "id": 46090,
-   "name": "IDM_LANG_RAKU"
-  },
-  {
-   "text": "REBOL",
-   "id": 46078,
-   "name": "IDM_LANG_REBOL"
-  },
-  {
-   "text": "Registry",
-   "id": 46079,
-   "name": "IDM_LANG_REGISTRY"
-  },
-  {
-   "text": "Resource file",
-   "id": 46017,
-   "name": "IDM_LANG_RC"
-  },
-  {
-   "text": "Ruby",
-   "id": 46037,
-   "name": "IDM_LANG_RUBY"
-  },
-  {
-   "text": "Rust",
-   "id": 46080,
-   "name": "IDM_LANG_RUST"
-  },
-  {
-   "text": "SAS",
-   "id": 46092,
-   "name": "IDM_LANG_SAS"
-  },
-  {
-   "text": "Shell",
-   "id": 46027,
-   "name": "IDM_LANG_BASH"
-  },
-  {
-   "text": "Scheme",
-   "id": 46032,
-   "name": "IDM_LANG_SCHEME"
-  },
-  {
-   "text": "Smalltalk",
-   "id": 46038,
-   "name": "IDM_LANG_SMALLTALK"
-  },
-  {
-   "text": "Spice",
-   "id": 46081,
-   "name": "IDM_LANG_SPICE"
-  },
-  {
-   "text": "SQL",
-   "id": 46020,
-   "name": "IDM_LANG_SQL"
-  },
-  {
-   "text": "Structured Text",
-   "id": 46095,
-   "name": "IDM_LANG_STTXT"
-  },
-  {
-   "text": "Swift",
-   "id": 46063,
-   "name": "IDM_LANG_SWIFT"
-  },
-  {
-   "text": "S-Record",
-   "id": 46060,
-   "name": "IDM_LANG_SREC"
-  },
-  {
-   "text": "TCL",
-   "id": 46030,
-   "name": "IDM_LANG_TCL"
-  },
-  {
-   "text": "Tektronix extended HEX",
-   "id": 46062,
-   "name": "IDM_LANG_TEHEX"
-  },
-  {
-   "text": "TeX",
-   "id": 46025,
-   "name": "IDM_LANG_TEX"
-  },
-  {
-   "text": "TOML",
-   "id": 46091,
-   "name": "IDM_LANG_TOML"
-  },
-  {
-   "text": "txt2tags",
-   "id": 46082,
-   "name": "IDM_LANG_TXT2TAGS"
-  },
-  {
-   "text": "TypeScript",
-   "id": 46084,
-   "name": "IDM_LANG_TYPESCRIPT"
-  },
-  {
-   "text": "Verilog",
-   "id": 46043,
-   "name": "IDM_LANG_VERILOG"
-  },
-  {
-   "text": "VHDL",
-   "id": 46039,
-   "name": "IDM_LANG_VHDL"
-  },
-  {
-   "text": "Visual Basic",
-   "id": 46021,
-   "name": "IDM_LANG_VB"
-  },
-  {
-   "text": "Visual Prolog",
-   "id": 46083,
-   "name": "IDM_LANG_VISUALPROLOG"
-  },
-  {
-   "text": "XML",
-   "id": 46006,
-   "name": "IDM_LANG_XML"
-  },
-  {
-   "text": "YAML",
-   "id": 46049,
-   "name": "IDM_LANG_YAML"
-  },
-  {
-   "sep": true
-  },
-  {
-   "text": "Define your language...",
-   "id": 46250,
-   "name": "IDM_LANG_USER_DLG"
-  },
-  {
-   "text": "Open User Defined Language folder...",
-   "id": 46300,
-   "name": "IDM_LANG_OPENUDLDIR"
-  },
-  {
-   "text": "Notepad++ User Defined Languages Collection",
-   "id": 46301,
-   "name": "IDM_LANG_UDLCOLLECTION_PROJECT_SITE"
-  },
-  {
-   "text": "User-Defined",
-   "id": 46180,
-   "name": "IDM_LANG_USER"
-  }
- ]
-}
+[
+ {"text": "&File", "key": "file", "items": [
+  {"text": "&New", "command": "NewFile"},
+  {"text": "&Open…", "command": "OpenFile"},
+  {"text": "Open folder as &workspace…", "command": "OpenWorkspace"},
+  {"text": "Show &location", "items": [
+   {"text": "In File &Explorer", "command": "ShowInExplorer"},
+   {"text": "In the &workspace panel", "command": "ParentFolderWorkspace"},
+   "-",
+   {"text": "&Command Prompt here", "command": "CommandPromptHere"},
+   {"text": "&PowerShell here", "command": "PowerShellHere"}
+  ]},
+  {"text": "Open with &default app", "command": "OpenWithDefaultApp"},
+  {"text": "&Reload from disk", "command": "Reload"},
+  "-",
+  {"text": "&Save", "command": "Save"},
+  {"text": "Save &as…", "command": "SaveAs"},
+  {"text": "Save a cop&y…", "command": "SaveCopy"},
+  {"text": "Save a&ll", "command": "SaveAll"},
+  {"text": "Rena&me…", "command": "RenameFile"},
+  "-",
+  {"text": "&Close", "command": "CloseFile"},
+  {"text": "Close &more", "items": [
+   {"text": "&All tabs", "command": "CloseAll"},
+   {"text": "All &other tabs", "command": "CloseOthers"},
+   {"text": "All &unpinned tabs", "command": "CloseUnpinned"},
+   {"text": "All &unchanged tabs", "command": "CloseUnchanged"},
+   {"text": "Tabs to the &left", "command": "CloseLeft"},
+   {"text": "Tabs to the &right", "command": "CloseRight"}
+  ]},
+  {"text": "Move to Recycle &Bin", "command": "RecycleFile"},
+  "-",
+  {"text": "Open sess&ion…", "command": "OpenSession"},
+  {"text": "Save sessio&n…", "command": "SaveSession"},
+  "-",
+  {"text": "&Print…", "command": "Print"},
+  {"text": "Print wi&thout asking", "command": "PrintNow"},
+  "-",
+  {"text": "E&xit", "command": "Exit"}
+ ]},
+ {"text": "&Edit", "key": "edit", "items": [
+  {"text": "&Undo", "command": "Undo"},
+  {"text": "&Redo", "command": "Redo"},
+  "-",
+  {"text": "Cu&t", "command": "Cut"},
+  {"text": "&Copy", "command": "Copy"},
+  {"text": "&Paste", "command": "Paste"},
+  {"text": "&Delete", "command": "DeleteSelection"},
+  {"text": "Paste and copy &more", "items": [
+   {"text": "Paste as &HTML source", "command": "PasteHtmlSource"},
+   {"text": "Paste as &RTF source", "command": "PasteRtfSource"},
+   "-",
+   {"text": "&Copy with null characters", "command": "CopyRaw"},
+   {"text": "C&ut with null characters", "command": "CutRaw"},
+   {"text": "&Paste with null characters", "command": "PasteRaw"}
+  ]},
+  {"text": "Copy file detai&ls", "items": [
+   {"text": "Full &path", "command": "CopyPath"},
+   {"text": "File &name", "command": "CopyName"},
+   {"text": "&Folder", "command": "CopyFolder"},
+   "-",
+   {"text": "Names of &all tabs", "command": "CopyAllNames"},
+   {"text": "Paths of a&ll tabs", "command": "CopyAllPaths"}
+  ]},
+  "-",
+  {"text": "Select &all", "command": "SelectAll"},
+  {"text": "Set selection start or &end", "command": "MarkSelectionEnds"},
+  {"text": "Set &block start or end", "command": "MarkColumnEnds"},
+  {"text": "Select every matc&h", "items": [
+   {"text": "&Any case, any position", "command": "SelectMatches"},
+   {"text": "Match &case", "command": "SelectMatchesCase"},
+   {"text": "Whole &words", "command": "SelectMatchesWord"},
+   {"text": "Match case and whole w&ords", "command": "SelectMatchesCaseWord"}
+  ]},
+  {"text": "Add ne&xt match", "items": [
+   {"text": "&Any case, any position", "command": "AddMatch"},
+   {"text": "Match &case", "command": "AddMatchCase"},
+   {"text": "Whole &words", "command": "AddMatchWord"},
+   {"text": "Match case and whole w&ords", "command": "AddMatchCaseWord"}
+  ]},
+  {"text": "Remove last added match", "command": "DropLastMatch"},
+  {"text": "Skip this match", "command": "SkipMatch"},
+  "-",
+  {"text": "L&ines", "items": [
+   {"text": "&Duplicate", "command": "DuplicateLine"},
+   {"text": "Move &up", "command": "MoveLineUp"},
+   {"text": "Move do&wn", "command": "MoveLineDown"},
+   {"text": "&Join", "command": "JoinLines"},
+   {"text": "&Split to window width", "command": "SplitLines"},
+   {"text": "Insert empty line &above", "command": "InsertLineAbove"},
+   {"text": "Insert empty line &below", "command": "InsertLineBelow"},
+   "-",
+   {"text": "Remove all duplicates", "command": "DropDuplicateLines"},
+   {"text": "Remove repeated neighbors", "command": "DropRepeatedLines"},
+   {"text": "Remove empty lines", "command": "DropEmptyLines"},
+   {"text": "Remove empty and blank lines", "command": "DropBlankLines"},
+   "-",
+   {"text": "Reverse order", "command": "ReverseLines"},
+   {"text": "Shuffle", "command": "ShuffleLines"}
+  ]},
+  {"text": "S&ort lines", "items": [
+   {"text": "By character code", "command": "SortText"},
+   {"text": "By character code, ignoring case", "command": "SortNoCase"},
+   {"text": "By the rules of your language", "command": "SortLocale"},
+   {"text": "By length", "command": "SortLength"},
+   {"text": "As whole numbers", "command": "SortWhole"},
+   {"text": "As decimals with a point", "command": "SortDot"},
+   {"text": "As decimals with a comma", "command": "SortComma"},
+   "-",
+   {"text": "By character code, descending", "command": "SortTextDown"},
+   {"text": "By character code, ignoring case, descending", "command": "SortNoCaseDown"},
+   {"text": "By the rules of your language, descending", "command": "SortLocaleDown"},
+   {"text": "By length, descending", "command": "SortLengthDown"},
+   {"text": "As whole numbers, descending", "command": "SortWholeDown"},
+   {"text": "As decimals with a point, descending", "command": "SortDotDown"},
+   {"text": "As decimals with a comma, descending", "command": "SortCommaDown"}
+  ]},
+  {"text": "Change ca&se", "items": [
+   {"text": "&UPPERCASE", "command": "UpperCase"},
+   {"text": "&lowercase", "command": "LowerCase"},
+   {"text": "&Title Case", "command": "TitleCase"},
+   {"text": "Title Case, &keeping capitals", "command": "TitleCaseKeep"},
+   {"text": "&Sentence case", "command": "SentenceCase"},
+   {"text": "Sentence case, k&eeping capitals", "command": "SentenceCaseKeep"},
+   {"text": "S&wap case", "command": "SwapCase"},
+   {"text": "&Random case", "command": "ShuffleCase"}
+  ]},
+  {"text": "Spaces and ta&bs", "items": [
+   {"text": "Trim line &ends", "command": "TrimLineEnds"},
+   {"text": "Trim line &starts", "command": "TrimLineStarts"},
+   {"text": "Trim &both", "command": "TrimLines"},
+   "-",
+   {"text": "&Line ends to spaces", "command": "LineEndsToSpaces"},
+   {"text": "Trim and put on &one line", "command": "TrimAndFlatten"},
+   "-",
+   {"text": "&Tabs to spaces", "command": "TabsToSpaces"},
+   {"text": "S&paces to tabs", "command": "SpacesToTabs"},
+   {"text": "Leadin&g spaces to tabs", "command": "LeadingSpacesToTabs"}
+  ]},
+  {"text": "Inde&nt", "items": [
+   {"text": "&More", "command": "IndentMore"},
+   {"text": "&Less", "command": "IndentLess"}
+  ]},
+  {"text": "Co&mments", "items": [
+   {"text": "&Toggle line comment", "command": "ToggleLineComment"},
+   {"text": "&Add line comment", "command": "AddLineComment"},
+   {"text": "&Remove line comment", "command": "RemoveLineComment"},
+   "-",
+   {"text": "Add &block comment", "command": "AddBlockComment"},
+   {"text": "Remove b&lock comment", "command": "RemoveBlockComment"}
+  ]},
+  {"text": "Line endin&gs", "key": "lineEnds", "items": [
+   {"text": "&Windows (CR LF)", "command": "EolWindows"},
+   {"text": "&Unix and macOS (LF)", "command": "EolUnix"},
+   {"text": "&Classic Mac OS (CR)", "command": "EolMac"}
+  ]},
+  "-",
+  {"text": "Suggestions and hints", "items": [
+   {"text": "&Functions and keywords", "command": "CompleteFunction"},
+   {"text": "&Words in this document", "command": "CompleteWord"},
+   {"text": "File &paths", "command": "CompletePath"},
+   "-",
+   {"text": "Parameter &hint", "command": "ParameterHint"},
+   {"text": "P&revious hint", "command": "PreviousHint"},
+   {"text": "&Next hint", "command": "NextHint"}
+  ]},
+  {"text": "Insert date and time", "items": [
+   {"text": "&Short", "command": "InsertShortDate"},
+   {"text": "&Long", "command": "InsertLongDate"},
+   {"text": "&Custom", "command": "InsertCustomDate"}
+  ]},
+  {"text": "With the selection", "items": [
+   {"text": "&Open it as a file", "command": "OpenSelectedPath"},
+   {"text": "&Show it in File Explorer", "command": "ShowSelectedPath"},
+   "-",
+   {"text": "Search the &web", "command": "WebSearch"},
+   {"text": "&Choose the search engine…", "command": "ChooseWebSearch"},
+   "-",
+   {"text": "&Black it out", "command": "Redact"}
+  ]},
+  "-",
+  {"text": "Column editor…", "command": "ColumnEditor"},
+  {"text": "How to select columns", "command": "ColumnHelp"},
+  {"text": "Characters", "command": "CharacterPanel"},
+  {"text": "Clipboard history", "command": "ClipboardPanel"},
+  "-",
+  {"text": "Write protection", "items": [
+   {"text": "&Lock this tab", "command": "ToggleLock"},
+   {"text": "Lock &all tabs", "command": "LockAll"},
+   {"text": "&Unlock all tabs", "command": "UnlockAll"},
+   "-",
+   {"text": "Read-only &file attribute", "command": "ToggleFileAttribute"}
+  ]}
+ ]},
+ {"text": "&Search", "key": "search", "items": [
+  {"text": "&Find…", "command": "Find"},
+  {"text": "&Replace…", "command": "Replace"},
+  {"text": "Find in f&iles…", "command": "FindInFiles"},
+  {"text": "&Mark…", "command": "MarkMatches"},
+  {"text": "Find while &typing", "command": "QuickFind"},
+  "-",
+  {"text": "Find &next", "command": "FindNext"},
+  {"text": "Find &previous", "command": "FindPrevious"},
+  {"text": "Select word and find next", "command": "PickNext"},
+  {"text": "Select word and find previous", "command": "PickPrevious"},
+  {"text": "Next match of this word", "command": "WordNext"},
+  {"text": "Previous match of this word", "command": "WordPrevious"},
+  "-",
+  {"text": "Search res&ults", "command": "ResultsPanel"},
+  {"text": "Next result", "command": "NextResult"},
+  {"text": "Previous result", "command": "PreviousResult"},
+  "-",
+  {"text": "&Go to line…", "command": "GoToLine"},
+  {"text": "Go to matching &brace", "command": "GoToBrace"},
+  {"text": "&Select between braces", "command": "SelectInBraces"},
+  {"text": "&Changes", "items": [
+   {"text": "&Next", "command": "NextChange"},
+   {"text": "&Previous", "command": "PreviousChange"},
+   "-",
+   {"text": "&Forget all changes", "command": "ForgetChanges"}
+  ]},
+  {"text": "Boo&kmarks", "items": [
+   {"text": "&Set or remove", "command": "ToggleBookmark"},
+   {"text": "&Next", "command": "NextBookmark"},
+   {"text": "&Previous", "command": "PreviousBookmark"},
+   {"text": "Remove &all", "command": "ClearBookmarks"},
+   {"text": "&Invert", "command": "InvertBookmarks"},
+   "-",
+   {"text": "Cu&t these lines", "command": "CutBookmarked"},
+   {"text": "&Copy these lines", "command": "CopyBookmarked"},
+   {"text": "&Replace these lines with the clipboard", "command": "ReplaceBookmarked"},
+   {"text": "&Delete these lines", "command": "DeleteBookmarked"},
+   {"text": "Delete all &other lines", "command": "KeepBookmarked"}
+  ]},
+  "-",
+  {"text": "&Highlight every match", "items": [
+   {"text": "With color &1", "command": "HighlightAll1"},
+   {"text": "With color &2", "command": "HighlightAll2"},
+   {"text": "With color &3", "command": "HighlightAll3"},
+   {"text": "With color &4", "command": "HighlightAll4"},
+   {"text": "With color &5", "command": "HighlightAll5"}
+  ]},
+  {"text": "Highlight the selection", "items": [
+   {"text": "With color &1", "command": "HighlightOne1"},
+   {"text": "With color &2", "command": "HighlightOne2"},
+   {"text": "With color &3", "command": "HighlightOne3"},
+   {"text": "With color &4", "command": "HighlightOne4"},
+   {"text": "With color &5", "command": "HighlightOne5"}
+  ]},
+  {"text": "Next highlight", "items": [
+   {"text": "Color &1", "command": "NextHighlight1"},
+   {"text": "Color &2", "command": "NextHighlight2"},
+   {"text": "Color &3", "command": "NextHighlight3"},
+   {"text": "Color &4", "command": "NextHighlight4"},
+   {"text": "Color &5", "command": "NextHighlight5"},
+   {"text": "&Marked matches", "command": "NextFindMark"}
+  ]},
+  {"text": "Previous highlight", "items": [
+   {"text": "Color &1", "command": "PreviousHighlight1"},
+   {"text": "Color &2", "command": "PreviousHighlight2"},
+   {"text": "Color &3", "command": "PreviousHighlight3"},
+   {"text": "Color &4", "command": "PreviousHighlight4"},
+   {"text": "Color &5", "command": "PreviousHighlight5"},
+   {"text": "&Marked matches", "command": "PreviousFindMark"}
+  ]},
+  {"text": "Copy highlighted text", "items": [
+   {"text": "Color &1", "command": "CopyHighlighted1"},
+   {"text": "Color &2", "command": "CopyHighlighted2"},
+   {"text": "Color &3", "command": "CopyHighlighted3"},
+   {"text": "Color &4", "command": "CopyHighlighted4"},
+   {"text": "Color &5", "command": "CopyHighlighted5"},
+   {"text": "&All colors", "command": "CopyAllHighlighted"},
+   {"text": "&Marked matches", "command": "CopyFindMarks"}
+  ]},
+  {"text": "Remove highlights", "items": [
+   {"text": "Color &1", "command": "ClearHighlight1"},
+   {"text": "Color &2", "command": "ClearHighlight2"},
+   {"text": "Color &3", "command": "ClearHighlight3"},
+   {"text": "Color &4", "command": "ClearHighlight4"},
+   {"text": "Color &5", "command": "ClearHighlight5"},
+   {"text": "&All colors", "command": "ClearHighlights"}
+  ]},
+  "-",
+  {"text": "Find characters by code…", "command": "FindCharacters"}
+ ]},
+ {"text": "&View", "key": "view", "items": [
+  {"text": "&Word wrap", "command": "WordWrap"},
+  {"text": "Sho&w", "items": [
+   {"text": "&Spaces and tabs", "command": "ShowBlanks"},
+   {"text": "Line &ends", "command": "ShowLineEnds"},
+   {"text": "&Invisible characters", "command": "ShowInvisible"},
+   {"text": "&Control characters", "command": "ShowControls"},
+   {"text": "&All of these", "command": "ShowEverything"},
+   "-",
+   {"text": "Indent &guides", "command": "IndentGuides"},
+   {"text": "&Wrap marks", "command": "ShowWrapMarks"}
+  ]},
+  {"text": "&Zoom", "items": [
+   {"text": "&In", "command": "ZoomIn"},
+   {"text": "&Out", "command": "ZoomOut"},
+   {"text": "&Reset", "command": "ZoomReset"},
+   "-",
+   {"text": "&Same zoom everywhere", "command": "SyncZoom"}
+  ]},
+  "-",
+  {"text": "&Function list", "command": "FunctionList"},
+  {"text": "&Document map", "command": "DocumentMap"},
+  {"text": "Document &list", "command": "DocumentList"},
+  {"text": "Folder wor&kspace", "command": "WorkspacePanel"},
+  {"text": "&Projects", "items": [
+   {"text": "Panel &1", "command": "Project1"},
+   {"text": "Panel &2", "command": "Project2"},
+   {"text": "Panel &3", "command": "Project3"}
+  ]},
+  "-",
+  {"text": "Fold &all", "command": "FoldAll"},
+  {"text": "&Unfold all", "command": "UnfoldAll"},
+  {"text": "Fold this block", "command": "FoldHere"},
+  {"text": "Unfold this block", "command": "UnfoldHere"},
+  {"text": "Fold one level", "items": [
+   {"text": "Level &1", "command": "FoldLevel1"},
+   {"text": "Level &2", "command": "FoldLevel2"},
+   {"text": "Level &3", "command": "FoldLevel3"},
+   {"text": "Level &4", "command": "FoldLevel4"},
+   {"text": "Level &5", "command": "FoldLevel5"},
+   {"text": "Level &6", "command": "FoldLevel6"},
+   {"text": "Level &7", "command": "FoldLevel7"},
+   {"text": "Level &8", "command": "FoldLevel8"}
+  ]},
+  {"text": "Unfold one level", "items": [
+   {"text": "Level &1", "command": "UnfoldLevel1"},
+   {"text": "Level &2", "command": "UnfoldLevel2"},
+   {"text": "Level &3", "command": "UnfoldLevel3"},
+   {"text": "Level &4", "command": "UnfoldLevel4"},
+   {"text": "Level &5", "command": "UnfoldLevel5"},
+   {"text": "Level &6", "command": "UnfoldLevel6"},
+   {"text": "Level &7", "command": "UnfoldLevel7"},
+   {"text": "Level &8", "command": "UnfoldLevel8"}
+  ]},
+  {"text": "&Hide lines", "command": "HideLines"},
+  "-",
+  {"text": "&Tabs", "items": [
+   {"text": "&Next", "command": "NextTab"},
+   {"text": "&Previous", "command": "PreviousTab"},
+   {"text": "&First", "command": "FirstTab"},
+   {"text": "&Last", "command": "LastTab"},
+   "-",
+   {"text": "Move for&ward", "command": "TabForward"},
+   {"text": "Move &backward", "command": "TabBackward"},
+   {"text": "Move to the &start", "command": "TabToStart"},
+   {"text": "Move to the &end", "command": "TabToEnd"},
+   "-",
+   {"text": "Tab &1", "command": "GoToTab1"},
+   {"text": "Tab &2", "command": "GoToTab2"},
+   {"text": "Tab &3", "command": "GoToTab3"},
+   {"text": "Tab &4", "command": "GoToTab4"},
+   {"text": "Tab &5", "command": "GoToTab5"},
+   {"text": "Tab &6", "command": "GoToTab6"},
+   {"text": "Tab &7", "command": "GoToTab7"},
+   {"text": "Tab &8", "command": "GoToTab8"},
+   {"text": "Tab &9", "command": "GoToTab9"},
+   "-",
+   {"text": "Color 1", "command": "TabColor1"},
+   {"text": "Color 2", "command": "TabColor2"},
+   {"text": "Color 3", "command": "TabColor3"},
+   {"text": "Color 4", "command": "TabColor4"},
+   {"text": "Color 5", "command": "TabColor5"},
+   {"text": "No color", "command": "TabNoColor"}
+  ]},
+  {"text": "&Split view", "items": [
+   {"text": "&Move tab to the other view", "command": "MoveToOtherView"},
+   {"text": "&Show tab in both views", "command": "CloneToOtherView"},
+   {"text": "&Go to the other view", "command": "FocusOtherView"},
+   "-",
+   {"text": "Scroll together, &vertically", "command": "SyncVertical"},
+   {"text": "Scroll together, &horizontally", "command": "SyncHorizontal"},
+   "-",
+   {"text": "Move tab to a &new window", "command": "MoveToNewWindow"},
+   {"text": "&Open tab in a new window too", "command": "OpenInNewWindow"}
+  ]},
+  "-",
+  {"text": "Full scr&een", "command": "FullScreen"},
+  {"text": "Fo&cus mode", "command": "FocusMode"},
+  {"text": "&Note mode", "command": "NoteMode"},
+  {"text": "Alwa&ys on top", "command": "AlwaysOnTop"},
+  "-",
+  {"text": "Open in &browser", "items": [
+   {"text": "&Edge", "command": "ViewInEdge"},
+   {"text": "&Chrome", "command": "ViewInChrome"},
+   {"text": "&Firefox", "command": "ViewInFirefox"},
+   {"text": "&Internet Explorer", "command": "ViewInInternetExplorer"}
+  ]},
+  {"text": "Text direction", "items": [
+   {"text": "&Left to right", "command": "LeftToRight"},
+   {"text": "&Right to left", "command": "RightToLeft"}
+  ]},
+  {"text": "Follow changes to this file", "command": "FollowFile"},
+  {"text": "Statistics…", "command": "Statistics"}
+ ]},
+ {"text": "E&ncoding", "key": "encoding", "items": [
+  {"text": "Read as &UTF-8", "command": "ReadUtf8"},
+  {"text": "Read as UTF-8 with &BOM", "command": "ReadUtf8Bom"},
+  {"text": "Read as UTF-16 &LE with BOM", "command": "ReadUtf16LE"},
+  {"text": "Read as UTF-16 B&E with BOM", "command": "ReadUtf16BE"},
+  {"text": "Read as &ANSI", "command": "ReadAnsi"},
+  {"text": "Read as another &character set", "items": [
+   {"fill": "charsets"}
+  ]},
+  "-",
+  {"text": "Convert to U&TF-8", "command": "ToUtf8"},
+  {"text": "Convert to UTF-8 with B&OM", "command": "ToUtf8Bom"},
+  {"text": "Convert to UTF-16 LE with BOM", "command": "ToUtf16LE"},
+  {"text": "Convert to UTF-16 BE with BOM", "command": "ToUtf16BE"},
+  {"text": "Convert to A&NSI", "command": "ToAnsi"}
+ ]},
+ {"text": "&Language", "key": "language", "items": [
+  {"fill": "languages"},
+  "-",
+  {"text": "Your own languages", "items": [
+   {"text": "&Define a language…", "command": "DefineLanguage"},
+   {"text": "Open the &folder", "command": "LanguageFolder"},
+   {"text": "Languages made by &others", "command": "LanguageCollection"}
+  ]},
+  {"text": "Your first language", "command": "LanguageCustom"}
+ ]},
+ {"text": "Se&ttings", "key": "settings", "items": [
+  {"text": "&Preferences…", "command": "Preferences"},
+  {"text": "&Styles and themes…", "command": "StyleSettings"},
+  {"text": "&Keyboard shortcuts…", "command": "Shortcuts"},
+  {"text": "Edit the &right-click menu", "command": "EditContextMenu"},
+  "-",
+  {"text": "Import a &plugin…", "command": "ImportPlugin"},
+  {"text": "Import a &theme…", "command": "ImportTheme"}
+ ]},
+ {"text": "T&ools", "key": "tools", "items": [
+  {"text": "&SHA-256", "items": [
+   {"text": "Of a &text…", "command": "Sha256Text"},
+   {"text": "Of &files…", "command": "Sha256Files"},
+   {"text": "Of the selection, to the &clipboard", "command": "Sha256Copy"}
+  ]},
+  {"text": "SHA-&512", "items": [
+   {"text": "Of a &text…", "command": "Sha512Text"},
+   {"text": "Of &files…", "command": "Sha512Files"},
+   {"text": "Of the selection, to the &clipboard", "command": "Sha512Copy"}
+  ]},
+  {"text": "SHA-&1", "items": [
+   {"text": "Of a &text…", "command": "Sha1Text"},
+   {"text": "Of &files…", "command": "Sha1Files"},
+   {"text": "Of the selection, to the &clipboard", "command": "Sha1Copy"}
+  ]},
+  {"text": "&MD5", "items": [
+   {"text": "Of a &text…", "command": "Md5Text"},
+   {"text": "Of &files…", "command": "Md5Files"},
+   {"text": "Of the selection, to the &clipboard", "command": "Md5Copy"}
+  ]}
+ ]},
+ {"text": "&Macro", "key": "macro", "items": [
+  {"text": "Start &recording", "command": "StartRecording"},
+  {"text": "S&top recording", "command": "StopRecording"},
+  {"text": "&Play", "command": "PlayMacro"},
+  {"text": "Play &many times…", "command": "RepeatMacro"},
+  {"text": "&Save the recording…", "command": "SaveMacro"}
+ ]},
+ {"text": "&Run", "key": "run", "items": [
+  {"text": "&Run…", "command": "Run"},
+  "-",
+  {"text": "&Check shortcuts.xml", "command": "CheckShortcutsFile"}
+ ]},
+ {"text": "&Plugins", "key": "plugins", "items": [
+  {"text": "Open the plugins &folder", "command": "PluginFolder"}
+ ]},
+ {"text": "&Window", "key": "window", "items": [
+  {"text": "&Last used tab", "command": "LastUsedTab"},
+  {"text": "&Sort tabs", "items": [
+   {"text": "By &name", "command": "SortTabsName"},
+   {"text": "By name, descending", "command": "SortTabsNameDown"},
+   {"text": "By &path", "command": "SortTabsPath"},
+   {"text": "By path, descending", "command": "SortTabsPathDown"},
+   {"text": "By &type", "command": "SortTabsType"},
+   {"text": "By type, descending", "command": "SortTabsTypeDown"},
+   {"text": "By &size", "command": "SortTabsSize"},
+   {"text": "By size, descending", "command": "SortTabsSizeDown"},
+   {"text": "By &date changed", "command": "SortTabsDate"},
+   {"text": "By date changed, descending", "command": "SortTabsDateDown"}
+  ]},
+  {"text": "&All open documents…", "command": "WindowList"}
+ ]},
+ {"text": "&Help", "key": "help", "items": [
+  {"text": "&Command line options", "command": "CommandLineHelp"},
+  {"text": "&Project website", "command": "ProjectSite"},
+  "-",
+  {"text": "Check for &updates", "command": "CheckForUpdate"},
+  {"text": "Update pro&xy…", "command": "UpdateProxy"},
+  "-",
+  {"text": "&Details for a bug report", "command": "DebugInfo"},
+  {"text": "&About", "command": "About"}
+ ]}
+]

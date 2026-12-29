@@ -75,7 +75,7 @@ public sealed partial class EditorView : Grid
     public void ApplyWrap() => Ed.Send(SCI_SETWRAPMODE, Current?.Large == true && S.LargeFileNoWrap && S.LargeFileRestriction ? 0 : Current?.Wrap ?? S.WordWrap ? SC_WRAP_WORD : 0);
     void WordChars(DocBuffer d)
     {
-        var w = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"; if (d.Lang.Props?.GetValueOrDefault("@wordchars") is { } x) w = x; if (!S.UseDefaultWordChars) w += S.ExtraWordChars;
+        var w = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_"; w += d.Lang.WordCharacters; if (!S.UseDefaultWordChars) w += S.ExtraWordChars;
         Ed.Send(SCI_SETCHARSDEFAULT); Ed.Send(SCI_SETWORDCHARS, 0, w);
     }
     void Margins()
@@ -101,7 +101,7 @@ public sealed partial class EditorView : Grid
     /// <summary>The page colour sits behind the transparent editor so Mica and acrylic can show through.</summary>
     void Background_()
     {
-        var t = App.Themes.Current; bool native = t.Name is "Default" or "DarkModeDefault"; double o = S.Backdrop == Backdrop.None || t.IsDark != CaretWindow.IsDark ? 1 : native ? S.EditorOpacity : Math.Max(.85, S.EditorOpacity);
+        var t = App.Themes.Current; bool native = t.Name is "Default" or "Dark"; double o = S.Backdrop == Backdrop.None || t.IsDark != CaretWindow.IsDark ? 1 : native ? S.EditorOpacity : Math.Max(.85, S.EditorOpacity);
         uint bg = t.Default.Bg ?? 0xFFFFFF; if (native && S.Backdrop != Backdrop.None && o < .3) { _border.Background = (Microsoft.UI.Xaml.Media.Brush)Ui_.Brush(CaretWindow.IsDark ? 0x3A3A3Au : 0xFFFFFFu, CaretWindow.IsDark ? (byte)76 : (byte)128); return; }
         _border.Background = Ui_.Brush(bg, (byte)(Math.Clamp(o, 0, 1) * 255));
     }

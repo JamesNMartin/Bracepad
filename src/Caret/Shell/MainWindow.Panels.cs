@@ -1,5 +1,4 @@
 using Caret.Core;
-using static Caret.Core.Cmd;
 namespace Caret;
 
 public sealed partial class MainWindow
@@ -8,7 +7,7 @@ public sealed partial class MainWindow
     void RegisterPanels()
     {
         Workspace = new(this); Results = new(this); _projects = [new(this, 1), new(this, 2), new(this, 3)]; foreach (var p in new CaretPanel[] { Workspace, Results, new FunctionPanel(this), new DocListPanel(this), new ClipboardPanel(this), new CharPanel(this), new MapPanel(this) }.Concat(_projects)) { _panels[p.Id] = p; if (p.CommandId != 0) On(p.CommandId, () => Dock.Toggle(p), () => Dock.IsShown(p)); }
-        foreach (var (id, key) in new[] { (IDM_VIEW_SWITCHTO_PROJECT_PANEL_1, "Project1"), (IDM_VIEW_SWITCHTO_PROJECT_PANEL_2, "Project2"), (IDM_VIEW_SWITCHTO_PROJECT_PANEL_3, "Project3"), (IDM_VIEW_SWITCHTO_FILEBROWSER, "FileBrowser"), (IDM_VIEW_SWITCHTO_FUNC_LIST, "Functions"), (IDM_VIEW_SWITCHTO_DOCLIST, "DocList") }) On(id, () => { Dock.Show(_panels[key]); _panels[key].FocusContent(); });
+        foreach (var (id, key) in new[] { (CommandId.FocusProject1, "Project1"), (CommandId.FocusProject2, "Project2"), (CommandId.FocusProject3, "Project3"), (CommandId.FocusWorkspace, "FileBrowser"), (CommandId.FocusFunctionList, "Functions"), (CommandId.FocusDocumentList, "DocList") }) On(id, () => { Dock.Show(_panels[key]); _panels[key].FocusContent(); });
         Dock.Changed += () => { if (_started) { UpdateMenuState(); App.SaveSettings(); } };
     }
     public IEnumerable<string> ProjectFiles(int i) => _projects[i].Files();

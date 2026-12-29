@@ -9,7 +9,7 @@ public sealed partial class ShortcutWindow : ToolWindow
     sealed record Entry(string Name, Func<List<KeyCombo>> Get, Action<List<KeyCombo>> Set, string Scope, Func<List<KeyCombo>>? Defaults = null, Action? Delete = null, Action<string>? Rename = null);
     readonly SelectorBar _tabs = new(); readonly ListView _l = new() { SelectionMode = ListViewSelectionMode.Single }; readonly TextBox _filter = new() { PlaceholderText = Ui_.L("Filter by name or keys") }; readonly TextBlock _info = Ui_.Styled("", "Subtle"); readonly Button _mod, _clear, _reset, _del; List<Entry> _all = []; int _tab;
     static readonly string[] Names = ["Main menu", "Macros", "Run commands", "Plugin commands", "Scintilla commands"];
-    public ShortcutWindow(MainWindow m, int tab) : base("Shortcut Mapper", 820, 620, m)
+    public ShortcutWindow(MainWindow m, int tab) : base("Keyboard shortcuts", 820, 620, m)
     {
         foreach (var n in Names) _tabs.Items.Add(new SelectorBarItem { Text = Ui_.L(n) }); _tabs.SelectionChanged += (_, _) => { _tab = _tabs.Items.IndexOf(_tabs.SelectedItem); Fill(); }; _filter.TextChanged += (_, _) => Fill(); _l.SelectionChanged += (_, _) => Select(); _l.DoubleTapped += (_, _) => _ = App.Run(ModifyAsync);
         _mod = Ui_.Btn("Modify…", ModifyAsync, true); _clear = Ui_.Btn("Clear", () => { if (Cur is { } e) { e.Set([]); Save(); } }); _reset = Ui_.Btn("Reset", () => { if (Cur is { Defaults: { } d } e) { e.Set([.. d()]); Save(); } }); _del = Ui_.Btn("Delete", async () => { if (Cur is { Delete: { } x } e && await ConfirmAsync("Delete", $"Delete \"{e.Name}\"?", "Delete")) { x(); Save(); } });

@@ -1,53 +1,17 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!-- ==========================================================================\
-|
-|   To learn how to make your own language parser, please check the following
-|   link:
-|       https://npp-user-manual.org/docs/function-list/
-|
-\=========================================================================== -->
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
-	<functionList>
-		<!-- ========================================================== [ C# ] -->
-
-		<!--
-		|   Based on:
-		|       http://sourceforge.net/p/notepad-plus/patches/613/
-		\-->
-		<parser
-			displayName="C#"
-			id         ="csharp_class"
-			commentExpr="(?s:/\*.*?\*/)|(?m-s://.*?$)"
-		>
-			<classRange
-				mainExpr    ="^[\t\x20]*((public|protected|private|internal)\s+)?(\w+\s*)?(class|struct|interface)[\t\x20]+[^\{]+\{"
-				openSymbole ="\{"
-				closeSymbole="\}"
-			>
-				<className>
-					<nameExpr expr="(class|struct|interface)[\t\x20]+\w+" />
-					<nameExpr expr="[\t\x20]+\w+" />
-					<nameExpr expr="\w+" />
-				</className>
-				<function
-					mainExpr="^[^\S\r\n]*(?&lt;modifier1&gt;(?:public|protected|internal|private)\s*)?(?&lt;modifier2&gt;(?:new|static|virtual|sealed|override|abstract|extern)\s*)?(partial\s*)?(?&lt;type&gt;(?!(return|if|else))\w+(?&lt;genericType&gt;&lt;[\w,\s&lt;&gt;]+&gt;)?\s+)(?&lt;name&gt;\w+(?&lt;genericNameType&gt;&lt;[\w,\s&lt;&gt;]+&gt;)?\s?)\((?&lt;params&gt;[\w\s,&lt;&gt;\[\]\:=\.]*)\)(?&lt;ctorChain&gt;\s*\:\s*(?:base|this)\s*\((?&lt;ctorParams&gt;[\w\s,&lt;&gt;\[\]\:=\.]*)\))?[\w\s&lt;&gt;\:,\(\)\[\]]*(?:\{|;)"
-				>
-					<functionName>
-						<funcNameExpr expr="(\w+(&lt;[\w,\s&lt;&gt;]+&gt;)?\s?)\(" />
-						<funcNameExpr expr="(\w+(&lt;[\w,\s&lt;&gt;]+&gt;)?\s?)" />
-					</functionName>
-				</function>
-			</classRange>
-			<function
-				mainExpr="^[\t\x20]*((static|const|virtual)\s+)?\w+(\s+\w+)?(\s+|(\*|\*\*|&amp;)\s+|\s+(\*|\*\*|&amp;)|\s+(\*|\*\*|&amp;)\s+)(\w+\s*::)?(?!(if|while|for))\w+\s*\([^\)\(]*\)(\s*const\s*)?[\n\s]*\{">
-				<functionName>
-					<nameExpr expr="(?!(if|while|for))\w+\s*\(" />
-					<nameExpr expr="(?!(if|while|for))\w+" />
-				</functionName>
-				<className>
-					<nameExpr expr="\w+(?=\s*::)" />
-				</className>
-			</function>
-		</parser>
-	</functionList>
+  <functionList>
+    <parser displayName="cs" id="cs" commentExpr="/\*.*?\*/|//[^\n]*">
+      <classRange mainExpr="(?-i)^[ \t]*(?:\[[^\]\n]*\]\s*)*(?:(?:public|protected|private|internal|static|sealed|abstract|partial|readonly|ref|unsafe|file|new)\s+)*(?:class|interface|struct|enum|record(?:\s+(?:class|struct))?)\s+\w+[^;{]*\{" openSymbole="\{" closeSymbole="\}">
+        <className>
+          <nameExpr expr="(?-i)\b(?:class|interface|struct|enum|record)\s+(?!class\b|struct\b)\K\w+(?:&lt;[^&gt;{]*&gt;)?"/>
+        </className>
+        <function mainExpr="(?-i)(?:^|(?&lt;=[{};]))[ \t]*(?:@\w[\w.]*(?:\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\))?\s*)*(?:(?:public|protected|private|static|final|abstract|synchronized|native|default|strictfp|internal|virtual|override|sealed|async|unsafe|extern|partial|new|readonly)\s+)*(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;\s*)?(?:(?!(?:return|new|throw|else|await|yield|case|goto|using|in|is|as|record|class|struct|interface|enum)\b)[\w.]+\??(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?[\w.]*(?:\[(?:[^\[\]]|\[(?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*\])*\])*\??\s+)?(?!(?:if|for|foreach|while|switch|catch|return|else|new|throw|using|lock|fixed|sizeof|delete|do|case|goto|await|yield|synchronized|when|and|or|not|in|is|as|typeof|function|assert|defined)\b)[A-Za-z_]\w*(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?\s*\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)\s*(?:throws\s+[\w.,\s]+|where\s+[^{;]+|:\s*(?:base|this)\s*\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\))?\s*(?=\{|=&gt;)|(?:^|(?&lt;=[{};]))[ \t]*(?:@\w[\w.]*(?:\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\))?\s*)*(?:(?:public|protected|private|static|final|abstract|synchronized|native|default|strictfp|internal|virtual|override|sealed|async|unsafe|extern|partial|new|readonly)\s+)*(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;\s*)?(?:(?!(?:return|new|throw|else|await|yield|case|goto|using|in|is|as|record|class|struct|interface|enum)\b)[\w.]+\??(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?[\w.]*(?:\[(?:[^\[\]]|\[(?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*\])*\])*\??\s+)(?!(?:if|for|foreach|while|switch|catch|return|else|new|throw|using|lock|fixed|sizeof|delete|do|case|goto|await|yield|synchronized|when|and|or|not|in|is|as|typeof|function|assert|defined)\b)[A-Za-z_]\w*(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?\s*\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)\s*(?:throws\s+[\w.,\s]+|where\s+[^{;]+|:\s*(?:base|this)\s*\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\))?\s*(?=;)">
+          <functionName>
+            <funcNameExpr expr="(?-i)[A-Za-z_]\w*(?=\s*(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?\s*\()"/>
+          </functionName>
+        </function>
+      </classRange>
+    </parser>
+  </functionList>
 </NotepadPlus>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="lisp" id="lisp" commentExpr="#\|.*?\|#|;[^\n]*">
+      <function mainExpr="^[ \t]*\((?:defun|defmacro|defmethod|defgeneric|defclass|defstruct|define-\w+|defvar|defparameter|defconstant)\s+[^\s()]+">
+        <functionName>
+          <nameExpr expr="\S+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

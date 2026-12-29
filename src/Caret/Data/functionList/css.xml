@@ -1,19 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!-- ==========================================================================\
-|
-|   To learn how to make your own language parser, please check the following
-|   link:
-|       https://npp-user-manual.org/docs/function-list/
-|
-\=========================================================================== -->
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
-    <functionList>
-        <parser id="css_function" displayName="CSS">
-            <function mainExpr="^([^\n\{]+)\s*\{">
-                <functionName>
-                    <nameExpr expr="[^\n\{]+"/>
-                </functionName>
-            </function>
-        </parser>
-    </functionList>
+  <functionList>
+    <parser displayName="css" id="css" commentExpr="/\*.*?\*/">
+      <function mainExpr="[^\s{};@/][^{};]*(?=\{)|@(?:media|keyframes|font-face|supports|container|layer|page|property)\b[^{};]*(?=\{)">
+        <functionName>
+          <nameExpr expr=".+"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
 </NotepadPlus>

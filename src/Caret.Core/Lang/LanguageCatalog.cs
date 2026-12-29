@@ -1,45 +1,41 @@
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Xml.Linq;
 namespace Caret.Core;
 
+/// <summary>A language as Data/languages.json describes it. tools/languages.py writes that file.</summary>
 public sealed class LanguageInfo
 {
-    public string Name { get; set; } = ""; public string Short { get; set; } = ""; public string Desc { get; set; } = ""; public string Type { get; set; } = "";
-    public string Lexer { get; set; } = "null"; public int Menu { get; set; } public int Lists { get; set; } public int[]? Sub { get; set; } public Dictionary<string, string>? Props { get; set; }
-    public int LangId { get; set; }
-    public string[] Extensions { get; set; } = []; public string CommentLine { get; set; } = ""; public string CommentStart { get; set; } = ""; public string CommentEnd { get; set; } = "";
-    public Dictionary<string, string> Keywords { get; } = [];
-    public int TabSettings { get; set; } = -1;
+    public string Name { get; init; } = ""; public string Label { get; init; } = ""; public string Lexer { get; init; } = "null"; public int Command { get; init; }
+    public string[] Extensions { get; init; } = []; public string LineComment { get; init; } = ""; public string[] BlockComment { get; init; } = [];
+    public string CommentStart => BlockComment.ElementAtOrDefault(0) ?? ""; public string CommentEnd => BlockComment.ElementAtOrDefault(1) ?? "";
+    /// <summary>Keyword lists in the order in which the lexer takes them.</summary>
+    [JsonPropertyName("keywords")] public string[] Lists { get; init; } = [];
+    /// <summary>The base style that takes the user's own word lists, and how many lists there are.</summary>
+    public int[]? WordStyles { get; init; }
+    public int Tab { get; init; } public bool Spaces { get; init; } public string WordCharacters { get; init; } = ""; public Dictionary<string, string> Properties { get; init; } = [];
+
+    static readonly string[] General = ["instre1", "instre2", "type1", "type2", "type3", "type4", "type5", "type6", "type7"], CLike = ["instre1", "type1", "type2", "instre2"];
+    /// <summary>The class names that theme files give to the keyword lists.</summary>
+    public string[] ListClasses => Lexer == "cpp" ? CLike : General;
+    /// <summary>The words of a keyword class, or nothing.</summary>
+    public string Words(string listClass) => Array.IndexOf(ListClasses, listClass) is >= 0 and var i && i < Lists.Length ? Lists[i] : "";
 }
 
 public sealed class LanguageCatalog
 {
-    public static readonly string[] KeywordClasses = ["instre1", "instre2", "type1", "type2", "type3", "type4", "type5", "type6", "type7", "substyle1", "substyle2", "substyle3", "substyle4", "substyle5", "substyle6", "substyle7", "substyle8"];
-    public List<LanguageInfo> All { get; } = [];
+    public List<LanguageInfo> All { get; }
     readonly Dictionary<string, LanguageInfo> _byName = new(StringComparer.OrdinalIgnoreCase), _byExt = new(StringComparer.OrdinalIgnoreCase);
     public LanguageInfo Normal => _byName["normal"];
 
     public LanguageCatalog(string dataDir)
     {
         All = JsonSerializer.Deserialize<List<LanguageInfo>>(File.ReadAllText(Path.Combine(dataDir, "languages.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
-        for (int i = 0; i < All.Count; i++) { All[i].LangId = i; _byName.TryAdd(All[i].Name, All[i]); }
-        // "javascript.js" is the standalone JavaScript language; langs.model.xml describes it under that name.
-        foreach (var l in XDocument.Load(Path.Combine(dataDir, "langs.model.xml")).Descendants("Language"))
-        {
-            if (!_byName.TryGetValue((string?)l.Attribute("name") ?? "", out var li)) continue;
-            li.Extensions = ((string?)l.Attribute("ext") ?? "").Split(' ', StringSplitOptions.RemoveEmptyEntries);
-            li.CommentLine = (string?)l.Attribute("commentLine") ?? ""; li.CommentStart = (string?)l.Attribute("commentStart") ?? ""; li.CommentEnd = (string?)l.Attribute("commentEnd") ?? "";
-            if (int.TryParse((string?)l.Attribute("tabSettings"), out int ts)) li.TabSettings = ts;
-            foreach (var k in l.Elements("Keywords")) if ((string?)k.Attribute("name") is { } n) li.Keywords[n] = k.Value;
-            foreach (var e in li.Extensions) _byExt.TryAdd(e, li);
-        }
-        // For HTML family pages every embedded language shares the hypertext lexer.
-        foreach (var n in new[] { "php", "asp", "jsp" }) if (_byName.TryGetValue(n, out var x)) x.Lexer = "hypertext";
-        if (_byName.TryGetValue("objc", out var oc)) oc.Lexer = "cpp";   // Lexilla has no separate Objective-C lexer
+        foreach (var l in All) { _byName.TryAdd(l.Name, l); foreach (var e in l.Extensions) _byExt.TryAdd(e, l); }
     }
 
     public LanguageInfo? ByName(string? n) => n != null && _byName.TryGetValue(n, out var l) ? l : null;
-    public LanguageInfo? ByMenu(int id) => All.FirstOrDefault(l => l.Menu == id);
+    public LanguageInfo? ByMenu(int id) => All.FirstOrDefault(l => l.Command == id);
 
     static readonly Dictionary<string, string> SpecialNames = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -99,14 +95,15 @@ public sealed class StyleDef
 
 public sealed class LexerStyles { public string Name = "", Desc = ""; public string UserExt = ""; public List<StyleDef> Styles = []; public XElement? Source; }
 
-/// <summary>A Notepad++ theme file. Colours are 0xRRGGBB.</summary>
+/// <summary>A theme file in the format of Notepad++, so people can bring their own. Colours are 0xRRGGBB.</summary>
 public sealed class ThemeFile
 {
     public string Path { get; } public string Name { get; } readonly XDocument _doc;
     public List<LexerStyles> Lexers { get; } = []; public List<StyleDef> Globals { get; } = [];
-    public ThemeFile(string path, string name)
+    public ThemeFile(string path, string name) : this(XDocument.Load(path), path, name) { }
+    internal ThemeFile(XDocument doc, string path, string name)
     {
-        Path = path; Name = name; _doc = XDocument.Load(path);
+        Path = path; Name = name; _doc = doc;
         foreach (var l in _doc.Descendants("LexerType"))
             Lexers.Add(new() { Name = (string?)l.Attribute("name") ?? "", Desc = (string?)l.Attribute("desc") ?? "", UserExt = (string?)l.Attribute("ext") ?? "", Source = l, Styles = [.. l.Elements("WordsStyle").Select(StyleDef.Read)] });
         Globals = [.. _doc.Descendants("WidgetStyle").Select(StyleDef.Read)];

@@ -4,7 +4,6 @@ using Caret;
 using Caret.Core;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
-using static Caret.Core.Cmd;
 using static Caret.Core.Sci;
 namespace CaretUiTests;
 
@@ -13,19 +12,19 @@ public sealed partial class Suite
 {
     readonly List<string> _outside = [];
     /// <summary>Commands that would leave the test: quitting is covered by the restart test, printing by the PDF test and the preview test.</summary>
-    static readonly int[] Elsewhere = [IDM_FILE_EXIT, IDM_FILE_PRINT, IDM_FILE_PRINTNOW];
+    static readonly int[] Elsewhere = [CommandId.Exit, CommandId.Print, CommandId.PrintNow];
 
     static string Sample => string.Concat(Enumerable.Range(0, 9).Select(i => new string('\t', i) + $"if (alpha{i}) {{\n")) + "\t\talpha beta alpha gamma Alpha   \n\n\n   \nzeta = 10,5;\nzeta = 9.25;\nzeta = 9.25;\n/* note */ beta(alpha, 1);\n// line\n        spaced beta\n" + string.Concat(Enumerable.Range(0, 9).Reverse().Select(i => new string('\t', i) + "}\n")) + "alpha end https://example.com\n";
     async Task Fresh(int scenario)
     {
-        foreach (var w in CaretWindow.All.Where(w => w != M).ToList()) w.Close(); foreach (var d in M.AllDocs) { d.Dirty = d.ForceDirty = d.EncodingChanged = false; d.Pinned = false; if (d.Path != "" && File.Exists(d.Path)) File.SetAttributes(d.Path, FileAttributes.Normal); } await M.ExecuteAsync(IDM_FILE_CLOSEALL);
+        foreach (var w in CaretWindow.All.Where(w => w != M).ToList()) w.Close(); foreach (var d in M.AllDocs) { d.Dirty = d.ForceDirty = d.EncodingChanged = false; d.Pinned = false; if (d.Path != "" && File.Exists(d.Path)) File.SetAttributes(d.Path, FileAttributes.Normal); } await M.ExecuteAsync(CommandId.CloseAll);
         var dir = Path.Combine(_dir, "commands"); Directory.CreateDirectory(dir); foreach (var f in Directory.GetFiles(dir)) { File.SetAttributes(f, FileAttributes.Normal); File.Delete(f); }
         foreach (var (n, t) in new[] { ("left.txt", "left alpha\n"), ("current.cpp", Sample), ("right.txt", "right alpha\n"), ("last.txt", "x\n") }) File.WriteAllText(Path.Combine(dir, n), t); int age = 0; foreach (var n in new[] { "right.txt", "left.txt", "last.txt", "current.cpp" }) File.SetLastWriteTimeUtc(Path.Combine(dir, n), DateTime.UtcNow.AddMinutes(-10 * ++age));
-        await M.OpenAsync([Path.Combine(dir, "left.txt")]); await M.OpenAsync([Path.Combine(dir, "current.cpp")]); await M.OpenAsync([Path.Combine(dir, "right.txt")]); await M.OpenAsync([Path.Combine(dir, "last.txt")]); if (scenario == 2) await M.ExecuteAsync(IDM_VIEW_GOTO_ANOTHER_VIEW);
+        await M.OpenAsync([Path.Combine(dir, "left.txt")]); await M.OpenAsync([Path.Combine(dir, "current.cpp")]); await M.OpenAsync([Path.Combine(dir, "right.txt")]); await M.OpenAsync([Path.Combine(dir, "last.txt")]); if (scenario == 2) await M.ExecuteAsync(CommandId.MoveToOtherView);
         M.Activate(M.Find(Path.Combine(dir, "current.cpp"))!, M.Views.First(v => v.Docs.Contains(M.Find(Path.Combine(dir, "current.cpp"))!))); int line = E.LineCount; for (int i = 0; i < line; i++) if (E.LineText(i).Contains("beta alpha")) { line = i; break; }
-        E.GoTo(0); E.ReplaceSel("alpha first\n"); E.GoTo(E.Length); E.ReplaceSel("alpha last\n"); E.Send(SCI_UNDO); line++; int[] style = [IDM_SEARCH_MARKONEEXT1, IDM_SEARCH_MARKONEEXT2, IDM_SEARCH_MARKONEEXT3, IDM_SEARCH_MARKONEEXT4, IDM_SEARCH_MARKONEEXT5];
+        E.GoTo(0); E.ReplaceSel("alpha first\n"); E.GoTo(E.Length); E.ReplaceSel("alpha last\n"); E.Send(SCI_UNDO); line++; int[] style = [CommandId.HighlightOne1, CommandId.HighlightOne2, CommandId.HighlightOne3, CommandId.HighlightOne4, CommandId.HighlightOne5];
         for (int k = 0; k < 5; k++) foreach (int l in new[] { 1 + k, line + 4 + k }) { E.GoTo(E.LineStart(l) + (l < line ? l + 3 : 1)); await M.ExecuteAsync(style[k]); } foreach (int l in new[] { 1, line + 6 }) E.FillIndicator(31, E.LineStart(l), 2);
-        foreach (int l in new[] { 2, line + 5 }) { E.GoTo(E.LineStart(l)); await M.ExecuteAsync(IDM_SEARCH_TOGGLE_BOOKMARK); }
+        foreach (int l in new[] { 2, line + 5 }) { E.GoTo(E.LineStart(l)); await M.ExecuteAsync(CommandId.ToggleBookmark); }
         if (scenario == 1) E.Select(E.LineStart(line), E.LineEnd(line + 9)); else if (scenario == 3) { int a = E.GetText().IndexOf("https"); E.Select(a, a + 19); } else E.GoTo(E.LineStart(line) + 4);
         Outside.Clipboard!.Clear(); foreach (var (f, t) in new[] { (Native.Html, "Version:0.9\r\nStartHTML:0\r\n<b>x</b>\0"), (Native.Rtf, "{\\rtf1 x}\0"), (Native.Binary, "\x3\0\0\0"), (Native.RawText, "a\0b") }) Outside.Clipboard[f] = Encoding.Latin1.GetBytes(t); Outside.Clipboard[13] = Encoding.Unicode.GetBytes("pasted\0"); M.FlashText = ""; await Idle(15); _outside.Clear();
     }
@@ -45,32 +44,32 @@ public sealed partial class Suite
         async Task First(params int[] ids) { foreach (int i in ids) await M.ExecuteAsync(i); } void At(string t, int plus = 0) => E.GoTo(E.GetText().IndexOf(t, StringComparison.Ordinal) + plus);
         switch (id)
         {
-            case IDM_EDIT_SPLIT_LINES: { int l = E.CurLine; E.ReplaceSel(string.Concat(Enumerable.Repeat("many words ", 120))); E.Select(E.LineStart(l), E.LineEnd(l)); break; }
-            case IDM_EDIT_STREAM_UNCOMMENT: At("/* note", 4); break;
-            case IDM_EDIT_AUTOCOMPLETE or IDM_EDIT_AUTOCOMPLETE_CURRENTFILE: E.GoTo(E.Length); E.ReplaceSel("\nal"); break;
-            case IDM_EDIT_FUNCCALLTIP: E.GoTo(E.Length); E.ReplaceSel("\nprintf("); break;
-            case IDM_EDIT_FUNCCALLTIP_PREVIOUS or IDM_EDIT_FUNCCALLTIP_NEXT: M.SetLanguage(M.Doc, App.Languages.ByName("perl")!); E.GoTo(E.Length); E.ReplaceSel("\nabs("); await First(IDM_EDIT_FUNCCALLTIP); break;
-            case IDM_FORMAT_TOUNIX: await First(IDM_FORMAT_TODOS); break;
-            case IDM_EDIT_MULTISELECTUNDO or IDM_EDIT_MULTISELECTSSKIP: await First(IDM_EDIT_MULTISELECTNEXT, IDM_EDIT_MULTISELECTNEXT, IDM_EDIT_MULTISELECTNEXT); break;
+            case CommandId.SplitLines: { int l = E.CurLine; E.ReplaceSel(string.Concat(Enumerable.Repeat("many words ", 120))); E.Select(E.LineStart(l), E.LineEnd(l)); break; }
+            case CommandId.RemoveBlockComment: At("/* note", 4); break;
+            case CommandId.CompleteFunction or CommandId.CompleteWord: E.GoTo(E.Length); E.ReplaceSel("\nal"); break;
+            case CommandId.ParameterHint: E.GoTo(E.Length); E.ReplaceSel("\nprintf("); break;
+            case CommandId.PreviousHint or CommandId.NextHint: M.SetLanguage(M.Doc, App.Languages.ByName("perl")!); E.GoTo(E.Length); E.ReplaceSel("\nabs("); await First(CommandId.ParameterHint); break;
+            case CommandId.EolUnix: await First(CommandId.EolWindows); break;
+            case CommandId.DropLastMatch or CommandId.SkipMatch: await First(CommandId.AddMatch, CommandId.AddMatch, CommandId.AddMatch); break;
             case 42103: await First(42102); break;
-            case IDM_FOCUS_ON_FOUND_RESULTS or IDM_SEARCH_GOTONEXTFOUND or IDM_SEARCH_GOTOPREVFOUND: M.FindAll(new() { Find = "alpha" }, [M.Doc], false); if (id == IDM_FOCUS_ON_FOUND_RESULTS) M.Dock.Hide(M.Results); break;
-            case IDM_SEARCH_GOTOMATCHINGBRACE or IDM_SEARCH_SELECTMATCHINGBRACES: At("(alpha, 1)"); break;
-            case IDM_VIEW_ZOOMRESTORE: await First(IDM_VIEW_ZOOMIN); break;
-            case >= IDM_VIEW_TAB1 and <= IDM_VIEW_TAB9: for (int i = 0; i < 6; i++) M.NewDoc(); await First(id == IDM_VIEW_TAB1 ? IDM_VIEW_TAB2 : IDM_VIEW_TAB1); break;
-            case IDM_VIEW_TAB_COLOUR_NONE: await First(IDM_VIEW_TAB_COLOUR_1); break;
-            case IDM_VIEW_UNFOLDALL: await First(IDM_VIEW_FOLDALL); break; case IDM_VIEW_UNFOLD_CURRENT: await First(IDM_VIEW_FOLD_CURRENT); break;
-            case >= IDM_VIEW_UNFOLD_1 and <= IDM_VIEW_UNFOLD_1 + 7: await First(id - IDM_VIEW_UNFOLD_1 + IDM_VIEW_FOLD_1); break;
-            case IDM_EDIT_LTR: await First(IDM_EDIT_RTL); break; case IDM_FORMAT_AS_UTF_8 or IDM_FORMAT_CONV2_AS_UTF_8: await First(IDM_FORMAT_ANSI); break;
-            case IDM_LANG_CPP: await First(IDM_LANG_TEXT); break; case IDM_WINDOW_SORT_FD_ASC: await First(IDM_WINDOW_SORT_FD_DSC); break;
-            case IDM_MACRO_STOPRECORDINGMACRO: await First(IDM_MACRO_STARTRECORDINGMACRO); break;
-            case IDM_MACRO_PLAYBACKRECORDEDMACRO or IDM_MACRO_SAVECURRENTMACRO or IDM_MACRO_RUNMULTIMACRODLG: await First(IDM_MACRO_STARTRECORDINGMACRO, IDM_EDIT_DUP_LINE, IDM_MACRO_STOPRECORDINGMACRO); break;
+            case CommandId.ResultsPanel or CommandId.NextResult or CommandId.PreviousResult: M.FindAll(new() { Find = "alpha" }, [M.Doc], false); if (id == CommandId.ResultsPanel) M.Dock.Hide(M.Results); break;
+            case CommandId.GoToBrace or CommandId.SelectInBraces: At("(alpha, 1)"); break;
+            case CommandId.ZoomReset: await First(CommandId.ZoomIn); break;
+            case >= CommandId.GoToTab1 and <= CommandId.GoToTab9: for (int i = 0; i < 6; i++) M.NewDoc(); await First(id == CommandId.GoToTab1 ? CommandId.GoToTab2 : CommandId.GoToTab1); break;
+            case CommandId.TabNoColor: await First(CommandId.TabColor1); break;
+            case CommandId.UnfoldAll: await First(CommandId.FoldAll); break; case CommandId.UnfoldHere: await First(CommandId.FoldHere); break;
+            case >= CommandId.UnfoldLevel1 and <= CommandId.UnfoldLevel1 + 7: await First(id - CommandId.UnfoldLevel1 + CommandId.FoldLevel1); break;
+            case CommandId.LeftToRight: await First(CommandId.RightToLeft); break; case CommandId.ReadUtf8 or CommandId.ToUtf8: await First(CommandId.ReadAnsi); break;
+            case CommandId.LanguageCpp: await First(CommandId.LanguagePlain); break; case CommandId.SortTabsDate: await First(CommandId.SortTabsDateDown); break;
+            case CommandId.StopRecording: await First(CommandId.StartRecording); break;
+            case CommandId.PlayMacro or CommandId.SaveMacro or CommandId.RepeatMacro: await First(CommandId.StartRecording, CommandId.DuplicateLine, CommandId.StopRecording); break;
         }
         _outside.Clear();
     }
     /// <summary>Runs one command to the end, closing whatever it opens. Returns what it opened, or null when it never finished.</summary>
     async Task<List<string>?> Drive(int id)
     {
-        var seen = new List<string>(); var t = M.ExecuteAsync(id); if (E.Send(SCI_AUTOCACTIVE) != 0) { seen.Add("completion list"); E.Send(SCI_AUTOCCANCEL); } if (id is IDM_EDIT_FUNCCALLTIP or IDM_EDIT_FUNCCALLTIP_PREVIOUS or IDM_EDIT_FUNCCALLTIP_NEXT && E.Send(SCI_CALLTIPACTIVE) != 0) { seen.Add("hint " + M.Active.HintText); E.Send(SCI_CALLTIPCANCEL); }
+        var seen = new List<string>(); var t = M.ExecuteAsync(id); if (E.Send(SCI_AUTOCACTIVE) != 0) { seen.Add("completion list"); E.Send(SCI_AUTOCCANCEL); } if (id is CommandId.ParameterHint or CommandId.PreviousHint or CommandId.NextHint && E.Send(SCI_CALLTIPACTIVE) != 0) { seen.Add("hint " + M.Active.HintText); E.Send(SCI_CALLTIPCANCEL); }
         for (int i = 0; i < 100; i++)
         {
             await Idle(i < 3 ? 12 : 40);
@@ -83,7 +82,7 @@ public sealed partial class Suite
     async Task EveryCommand()
     {
         var dir = Path.Combine(_dir, "commands"); var session = Path.Combine(_dir, "sample-session.xml"); File.WriteAllText(session, $"<NotepadPlus><Session activeView=\"0\"><mainView activeIndex=\"0\"><File filename=\"{Path.Combine(dir, "left.txt")}\" lang=\"None\" /></mainView><subView activeIndex=\"0\" /></Session></NotepadPlus>");
-        var theme = Path.Combine(AppPaths.Data, "themes", "Zenburn.xml"); int saved = 0; Outside.Log = _outside.Add; Outside.Clipboard = []; bool mute = App.Settings.MuteSounds; App.Settings.MuteSounds = true;
+        var theme = Path.Combine(_dir, "Zenburn.xml"); new BuiltInThemes(AppPaths.Data, App.Languages).Create("Zenburn")!.Save(theme); int saved = 0; Outside.Log = _outside.Add; Outside.Clipboard = []; bool mute = App.Settings.MuteSounds; App.Settings.MuteSounds = true;
         Outside.Pick = (kind, types) => { _outside.Add("pick " + kind); return kind == "folder" ? [dir] : kind == "save" ? [Path.Combine(dir, $"saved{++saved}.txt")] : types.Any(x => x.Contains("dll")) ? [] : types is [".xml", "*"] ? [session] : types.Any(x => x.Contains("xml")) ? [File.Exists(theme) ? theme : session] : [Path.Combine(dir, "last.txt")]; };
         var report = new List<string>(); int ran = 0; var logFile = Path.Combine(AppPaths.Config, "bracepad.log");
         try
@@ -99,11 +98,11 @@ public sealed partial class Suite
                     var after = State(); if (opened.Count > 0) effect = string.Join(", ", opened); else if (after != before) { var a = before.Split("\n"); effect = after.Split("\n").Where((x, i) => i >= a.Length || a[i] != x).Select(x => x.Split(' ')[0]).FirstOrDefault() ?? "changed"; }
                     if (M.CheckStates() != "" && (after.Contains("\nticks ") && M.CheckStates().Split(',').Contains(id.ToString())) && !before.Split("\nticks ")[1].Split('\n')[0].Split(',').Contains(id.ToString())) await Drive(id);   // switch a toggle back off
                 }
-                if (id == IDM_MACRO_STARTRECORDINGMACRO) await M.ExecuteAsync(IDM_MACRO_STOPRECORDINGMACRO); ran++; bool failed = File.Exists(logFile) && new FileInfo(logFile).Length > log;
+                if (id == CommandId.StartRecording) await M.ExecuteAsync(CommandId.StopRecording); ran++; bool failed = File.Exists(logFile) && new FileInfo(logFile).Length > log;
                 var verdict = stuck ? "STUCK" : failed ? "ERROR" : !enabled ? "DISABLED" : effect == null ? "NOTHING" : "ok"; if (verdict == "ok") _ok++; else { _bad++; _log.AppendLine($"{verdict} {id} {path}"); } report.Add($"{verdict}\t{id}\t{path}\t{effect}");
             }
         }
         finally { File.WriteAllLines(Path.Combine(_dir, "commands.txt"), report); Outside.Log = null; Outside.Pick = null; Outside.Clipboard = null; App.Settings.MuteSounds = mute; }
-        Eq("commands run", ran > 450, true); await Fresh2(); async Task Fresh2() { foreach (var d in M.AllDocs) d.Dirty = d.ForceDirty = d.EncodingChanged = false; await M.ExecuteAsync(IDM_FILE_CLOSEALL); }
+        Eq("commands run", ran > 450, true); await Fresh2(); async Task Fresh2() { foreach (var d in M.AllDocs) d.Dirty = d.ForceDirty = d.EncodingChanged = false; await M.ExecuteAsync(CommandId.CloseAll); }
     }
 }

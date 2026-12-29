@@ -6,9 +6,9 @@ namespace Caret;
 public sealed partial class PluginWindow : ToolWindow
 {
     readonly StackPanel _list = new() { Spacing = 8 };
-    public PluginWindow(MainWindow m) : base("Plugins Admin", 680, 560, m)
+    public PluginWindow(MainWindow m) : base("Manage plugins", 680, 560, m)
     {
-        Layout(Scroll(Stack(12, Styled("Bracepad loads .NET plugins built on Caret.PluginApi. Notepad++'s own plugins are native programs and can't be loaded. Changes take effect after a restart.", "Subtle"), _list)), Btn("Import…", () => { m.Execute(Core.Cmd.IDM_SETTING_IMPORTPLUGIN); }), Btn("Open folder", () => m.Execute(Core.Cmd.IDM_SETTING_OPENPLUGINSDIR)), Btn("Close", Close)); Fill();
+        Layout(Scroll(Stack(12, Styled("Bracepad loads .NET plugins built on Caret.PluginApi. Notepad++'s own plugins are native programs and can't be loaded. Changes take effect after a restart.", "Subtle"), _list)), Btn("Import…", () => { m.Execute(Core.CommandId.ImportPlugin); }), Btn("Open folder", () => m.Execute(Core.CommandId.PluginFolder)), Btn("Close", Close)); Fill();
     }
     void Fill()
     {

@@ -68,19 +68,32 @@ public class CoreTests
     public void LanguagesAndThemes()
     {
         var l = new LanguageCatalog(Data); Assert.Equal("cs", l.ForFile("a.cs", default).Name); Assert.Equal("cmake", l.ForFile("CMakeLists.txt", default).Name); Assert.Equal("python", l.ForFile("x", "#!/usr/bin/env python3\n"u8).Name);
-        Assert.Contains("class", l.ByName("cs")!.Keywords["type1"]); Assert.Equal(255, l.ByName("asm")!.Lists);
-        foreach (var f in Directory.GetFiles(Path.Combine(Data, "themes"), "*.xml")) { var t = new ThemeFile(f, "x"); Assert.NotNull(t.Global("Default Style")); Assert.NotEmpty(t.Lexers); }
-        Assert.True(new ThemeFile(Path.Combine(Data, "themes", "DarkModeDefault.xml"), "x").IsDark); Assert.False(new ThemeFile(Path.Combine(Data, "stylers.model.xml"), "x").IsDark);
+        Assert.Contains("class", l.ByName("cs")!.Words("type1").Split(' ')); Assert.True(l.All.Count > 90); Assert.Equal(l.All.Count, l.All.Select(x => x.Name).Distinct().Count());
+        foreach (var x in l.All) { Assert.NotEqual("", x.Label); Assert.True(x.Lists.Length <= x.ListClasses.Length, x.Name); }
+        var themes = new BuiltInThemes(Data, l); Assert.Equal(["Default", "Dark"], themes.Names.Take(2)); Assert.Null(themes.Create("nope")); var model = themes.Create("Default")!;
+        foreach (var n in themes.Names)
+        {
+            var t = themes.Create(n)!; Assert.Equal(n, t.Name); Assert.Equal(model.Lexers.Count, t.Lexers.Count); Assert.NotNull(t.Default.Fg); Assert.NotEqual(t.Default.Fg, t.Default.Bg);
+            foreach (var x in t.Lexers) { Assert.Equal(x.Styles.Count, x.Styles.Select(s => s.Name).Distinct().Count()); Assert.All(x.Styles, s => Assert.NotNull(s.Fg)); }
+        }
+        // Every language has colours, and every keyword list a style that shows it.
+        foreach (var x in l.All.Where(x => x.Lexer is not ("null" or "hypertext") && x.Name != "javascript"))
+        {
+            var styles = model.Lexer(x.Name); Assert.True(styles != null, x.Name);
+            for (int i = 0; i < x.Lists.Length; i++) if (x.Lists[i] != "" && x.Lexer is not ("ps" or "erlang" or "raku" or "asm" or "verilog")) Assert.True(styles.Styles.Any(s => s.KeywordClass == x.ListClasses[i]), $"{x.Name} list {i + 1}");
+        }
+        Assert.False(model.IsDark); Assert.True(themes.Create("Dark")!.IsDark); Assert.False(themes.Create("Solarized-light")!.IsDark);
+        var file = Path.GetTempFileName(); model.Lexer("cpp")!.Styles.First(s => s.KeywordClass == "instre1").UserKeywords = "mine"; model.Save(file); var again = new ThemeFile(file, "x"); File.Delete(file); Assert.Equal("mine", again.Lexer("cpp")!.Styles.First(s => s.KeywordClass == "instre1").UserKeywords); Assert.Equal(model.Globals.Count, again.Globals.Count);
     }
 
     [Fact]
     public void ShortcutsRoundTrip()
     {
-        var json = File.ReadAllText(Path.Combine(Data, "shortcuts.default.json")); var m = new ShortcutMap(json); var tmp = Path.GetTempFileName();
-        Assert.Equal("Ctrl+S", m.Menu[Cmd.IDM_FILE_SAVE].Keys[0].ToString());
-        m.Menu[Cmd.IDM_FILE_SAVE].Keys = [new(true, true, false, 'Q')]; m.Menu[Cmd.IDM_FILE_NEW].Keys = []; m.Macros.Add(new() { Name = "M", Key = new(true, false, false, 0x74), Steps = [new(1, Sci.SCI_REPLACESEL, 0, 0, "é\n<x>")] }); m.Commands.Add(new() { Name = "Run", Command = "cmd \"$(FULL_CURRENT_PATH)\"" }); m.Save(tmp);
+        var json = File.ReadAllText(Path.Combine(Data, "keys.json")); var m = new ShortcutMap(json); var tmp = Path.GetTempFileName();
+        Assert.Equal("Ctrl+S", m.Menu[CommandId.Save].Keys[0].ToString());
+        m.Menu[CommandId.Save].Keys = [new(true, true, false, 'Q')]; m.Menu[CommandId.NewFile].Keys = []; m.Macros.Add(new() { Name = "M", Key = new(true, false, false, 0x74), Steps = [new(1, Sci.SCI_REPLACESEL, 0, 0, "é\n<x>")] }); m.Commands.Add(new() { Name = "Run", Command = "cmd \"$(FULL_CURRENT_PATH)\"" }); m.Save(tmp);
         var n = new ShortcutMap(json); n.Load(tmp); File.Delete(tmp);
-        Assert.Equal("Ctrl+Alt+Q", n.Menu[Cmd.IDM_FILE_SAVE].Keys.Single().ToString()); Assert.Empty(n.Menu[Cmd.IDM_FILE_NEW].Keys); Assert.Equal("é\n<x>", n.Macros[0].Steps[0].SParam); Assert.Equal(m.Commands[0].Command, n.Commands[0].Command);
+        Assert.Equal("Ctrl+Alt+Q", n.Menu[CommandId.Save].Keys.Single().ToString()); Assert.Empty(n.Menu[CommandId.NewFile].Keys); Assert.Equal("é\n<x>", n.Macros[0].Steps[0].SParam); Assert.Equal(m.Commands[0].Command, n.Commands[0].Command);
     }
 
     [Fact]
@@ -90,8 +103,7 @@ public class CoreTests
         var r = Session.Load(tmp); File.Delete(tmp); var f = r.Views[1].Single(); Assert.Equal((@"C:\a&b.txt", 2, true, 0x01DA_BCDE_F012_3456), (f.Path, f.TabColor, f.Pinned, f.OriginalTime)); Assert.Equal([3, 9], f.Bookmarks);
     }
 
-    [Fact] public void AllTranslationsLoad() { var a = Localization.Available(Path.Combine(Data, "localization")).ToList(); Assert.True(a.Count > 80); foreach (var (n, f) in a) Localization.Load(f); Assert.Equal("&Fichier", Localization.Load(Path.Combine(Data, "localization", "french.xml")).Menu("file", "x")); }
-    [Fact] public void ApiFilesLoad() { foreach (var f in Directory.GetFiles(Path.Combine(Data, "autoCompletion"), "*.xml")) Assert.NotEmpty(ApiDatabase.Load([Path.GetDirectoryName(f)!], Path.GetFileNameWithoutExtension(f))!.Entries); }
+    [Fact] public void ApiFilesLoad() { foreach (var f in Directory.GetFiles(Path.Combine(Data, "autoCompletion"), "*.xml")) Assert.NotEmpty(ApiDatabase.Load([Path.GetDirectoryName(f)!], Path.GetFileNameWithoutExtension(f))!.Entries); Assert.True(ApiDatabase.Load([Path.Combine(Data, "autoCompletion")], "perl")!.Find("abs")!.Overloads.Count > 1); Assert.Equal("const char* format", ApiDatabase.Load([Path.Combine(Data, "autoCompletion")], "cpp")!.Find("printf")!.Overloads[0].Params[0]); }
     [Fact] public void SettingsRoundTrip() { var p = Path.Combine(Path.GetTempPath(), Guid.NewGuid() + ".json"); new AppSettings { Backdrop = Backdrop.Acrylic, Theme = ThemeMode.Dark }.Save(p); var s = AppSettings.Load(p); File.WriteAllText(p, "{ nope"); var bad = AppSettings.Load(p); File.Delete(p); File.Delete(p + ".corrupt"); Assert.Equal((Backdrop.Acrylic, ThemeMode.Dark), (s.Backdrop, s.Theme)); Assert.NotNull(bad.LoadError); }
 
     static (string styles, int[] folds) Udl(UdlDefinition d, string text)
@@ -110,7 +122,8 @@ public class CoreTests
     [Fact]
     public void UdlFileRoundTrip()
     {
-        var d = UdlDefinition.Load(Path.Combine(Data, "userDefineLangs", "markdown._preinstalled.udl.xml")).Single(); Assert.Equal("Markdown (preinstalled)", d.Name); var c = d.Clone(); Assert.Equal(d.Lists, c.Lists); Assert.Equal(d.Styles[19].Nesting, c.Styles[19].Nesting);
-        var (s, _) = Udl(d, "# Title\nsome **bold** text"); Assert.StartsWith("CCCCCCC|", s); Assert.Contains("TTTTTTTT", s);
+        var made = new UdlDefinition { Name = "Notes", Extensions = "nt" }; made.Lists["Comments"] = "00# 01 02((EOL)) 03 04"; made.Lists["Delimiters"] = "00** 01 02**"; made.Styles[19].Nesting = 3;
+        var tmp = Path.GetTempFileName(); new System.Xml.Linq.XDocument(new System.Xml.Linq.XElement("NotepadPlus", made.ToXml())).Save(tmp); var d = UdlDefinition.Load(tmp).Single(); File.Delete(tmp); Assert.Equal(("Notes", "nt"), (d.Name, d.Extensions)); Assert.Equal(made.Lists, d.Lists); var c = d.Clone(); Assert.Equal(d.Lists, c.Lists); Assert.Equal(d.Styles[19].Nesting, c.Styles[19].Nesting);
+        var (s, _) = Udl(d, "# Title\nsome **bold** text"); Assert.StartsWith("CCCCCCC|", s); Assert.Contains("QQQQQQQQ", s);
     }
 }

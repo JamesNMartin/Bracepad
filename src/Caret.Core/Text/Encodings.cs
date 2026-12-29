@@ -35,22 +35,22 @@ public static class CharacterSets
 {
     public static readonly CharacterSet[] All =
     [
-        new("Arabic", "ISO 8859-6", 28596, Cmd.IDM_FORMAT_ISO_8859_6), new("Arabic", "OEM 720", 720, Cmd.IDM_FORMAT_DOS_720), new("Arabic", "Windows-1256", 1256, Cmd.IDM_FORMAT_WIN_1256),
-        new("Baltic", "ISO 8859-4", 28594, Cmd.IDM_FORMAT_ISO_8859_4), new("Baltic", "ISO 8859-13", 28603, Cmd.IDM_FORMAT_ISO_8859_13), new("Baltic", "OEM 775", 775, Cmd.IDM_FORMAT_DOS_775), new("Baltic", "Windows-1257", 1257, Cmd.IDM_FORMAT_WIN_1257),
-        new("Celtic", "ISO 8859-14", 28604, Cmd.IDM_FORMAT_ISO_8859_14),
-        new("Cyrillic", "ISO 8859-5", 28595, Cmd.IDM_FORMAT_ISO_8859_5), new("Cyrillic", "KOI8-R", 20866, Cmd.IDM_FORMAT_KOI8R_CYRILLIC), new("Cyrillic", "KOI8-U", 21866, Cmd.IDM_FORMAT_KOI8U_CYRILLIC), new("Cyrillic", "Macintosh", 10007, Cmd.IDM_FORMAT_MAC_CYRILLIC), new("Cyrillic", "OEM 855", 855, Cmd.IDM_FORMAT_DOS_855), new("Cyrillic", "OEM 866", 866, Cmd.IDM_FORMAT_DOS_866), new("Cyrillic", "Windows-1251", 1251, Cmd.IDM_FORMAT_WIN_1251),
-        new("Central European", "OEM 852", 852, Cmd.IDM_FORMAT_DOS_852), new("Central European", "Windows-1250", 1250, Cmd.IDM_FORMAT_WIN_1250),
-        new("Chinese", "Big5 (Traditional)", 950, Cmd.IDM_FORMAT_BIG5), new("Chinese", "GB2312 (Simplified)", 936, Cmd.IDM_FORMAT_GB2312),
-        new("Eastern European", "ISO 8859-2", 28592, Cmd.IDM_FORMAT_ISO_8859_2),
-        new("Greek", "ISO 8859-7", 28597, Cmd.IDM_FORMAT_ISO_8859_7), new("Greek", "OEM 737", 737, Cmd.IDM_FORMAT_DOS_737), new("Greek", "OEM 869", 869, Cmd.IDM_FORMAT_DOS_869), new("Greek", "Windows-1253", 1253, Cmd.IDM_FORMAT_WIN_1253),
-        new("Hebrew", "ISO 8859-8", 28598, Cmd.IDM_FORMAT_ISO_8859_8), new("Hebrew", "OEM 862", 862, Cmd.IDM_FORMAT_DOS_862), new("Hebrew", "Windows-1255", 1255, Cmd.IDM_FORMAT_WIN_1255),
-        new("Japanese", "Shift-JIS", 932, Cmd.IDM_FORMAT_SHIFT_JIS),
-        new("Korean", "Windows 949", 949, Cmd.IDM_FORMAT_KOREAN_WIN), new("Korean", "EUC-KR", 51949, Cmd.IDM_FORMAT_EUC_KR),
-        new("North European", "OEM 861 : Icelandic", 861, Cmd.IDM_FORMAT_DOS_861), new("North European", "OEM 865 : Nordic", 865, Cmd.IDM_FORMAT_DOS_865),
-        new("Thai", "TIS-620", 874, Cmd.IDM_FORMAT_TIS_620),
-        new("Turkish", "ISO 8859-3", 28593, Cmd.IDM_FORMAT_ISO_8859_3), new("Turkish", "ISO 8859-9", 28599, Cmd.IDM_FORMAT_ISO_8859_9), new("Turkish", "OEM 857", 857, Cmd.IDM_FORMAT_DOS_857), new("Turkish", "Windows-1254", 1254, Cmd.IDM_FORMAT_WIN_1254),
-        new("Western European", "ISO 8859-1", 28591, Cmd.IDM_FORMAT_ISO_8859_1), new("Western European", "ISO 8859-15", 28605, Cmd.IDM_FORMAT_ISO_8859_15), new("Western European", "OEM 850", 850, Cmd.IDM_FORMAT_DOS_850), new("Western European", "OEM 858", 858, Cmd.IDM_FORMAT_DOS_858), new("Western European", "OEM 860 : Portuguese", 860, Cmd.IDM_FORMAT_DOS_860), new("Western European", "OEM 863 : French", 863, Cmd.IDM_FORMAT_DOS_863), new("Western European", "OEM-US : CP437", 437, Cmd.IDM_FORMAT_DOS_437), new("Western European", "Windows-1252", 1252, Cmd.IDM_FORMAT_WIN_1252),
-        new("Vietnamese", "Windows-1258", 1258, Cmd.IDM_FORMAT_WIN_1258),
+        new("Arabic", "ISO 8859-6", 28596, CommandId.CharsetIso6), new("Arabic", "OEM 720", 720, CommandId.CharsetOem720), new("Arabic", "Windows-1256", 1256, CommandId.CharsetWindows1256),
+        new("Baltic", "ISO 8859-4", 28594, CommandId.CharsetIso4), new("Baltic", "ISO 8859-13", 28603, CommandId.CharsetIso13), new("Baltic", "OEM 775", 775, CommandId.CharsetOem775), new("Baltic", "Windows-1257", 1257, CommandId.CharsetWindows1257),
+        new("Celtic", "ISO 8859-14", 28604, CommandId.CharsetIso14),
+        new("Cyrillic", "ISO 8859-5", 28595, CommandId.CharsetIso5), new("Cyrillic", "KOI8-R", 20866, CommandId.CharsetKoi8R), new("Cyrillic", "KOI8-U", 21866, CommandId.CharsetKoi8U), new("Cyrillic", "Macintosh", 10007, CommandId.CharsetMacCyrillic), new("Cyrillic", "OEM 855", 855, CommandId.CharsetOem855), new("Cyrillic", "OEM 866", 866, CommandId.CharsetOem866), new("Cyrillic", "Windows-1251", 1251, CommandId.CharsetWindows1251),
+        new("Central European", "OEM 852", 852, CommandId.CharsetOem852), new("Central European", "Windows-1250", 1250, CommandId.CharsetWindows1250),
+        new("Chinese", "Big5 (Traditional)", 950, CommandId.CharsetBig5), new("Chinese", "GB2312 (Simplified)", 936, CommandId.CharsetGb2312),
+        new("Eastern European", "ISO 8859-2", 28592, CommandId.CharsetIso2),
+        new("Greek", "ISO 8859-7", 28597, CommandId.CharsetIso7), new("Greek", "OEM 737", 737, CommandId.CharsetOem737), new("Greek", "OEM 869", 869, CommandId.CharsetOem869), new("Greek", "Windows-1253", 1253, CommandId.CharsetWindows1253),
+        new("Hebrew", "ISO 8859-8", 28598, CommandId.CharsetIso8), new("Hebrew", "OEM 862", 862, CommandId.CharsetOem862), new("Hebrew", "Windows-1255", 1255, CommandId.CharsetWindows1255),
+        new("Japanese", "Shift-JIS", 932, CommandId.CharsetShiftJis),
+        new("Korean", "Windows 949", 949, CommandId.CharsetWindows949), new("Korean", "EUC-KR", 51949, CommandId.CharsetEucKr),
+        new("North European", "OEM 861 : Icelandic", 861, CommandId.CharsetOem861), new("North European", "OEM 865 : Nordic", 865, CommandId.CharsetOem865),
+        new("Thai", "TIS-620", 874, CommandId.CharsetTis620),
+        new("Turkish", "ISO 8859-3", 28593, CommandId.CharsetIso3), new("Turkish", "ISO 8859-9", 28599, CommandId.CharsetIso9), new("Turkish", "OEM 857", 857, CommandId.CharsetOem857), new("Turkish", "Windows-1254", 1254, CommandId.CharsetWindows1254),
+        new("Western European", "ISO 8859-1", 28591, CommandId.CharsetIso1), new("Western European", "ISO 8859-15", 28605, CommandId.CharsetIso15), new("Western European", "OEM 850", 850, CommandId.CharsetOem850), new("Western European", "OEM 858", 858, CommandId.CharsetOem858), new("Western European", "OEM 860 : Portuguese", 860, CommandId.CharsetOem860), new("Western European", "OEM 863 : French", 863, CommandId.CharsetOem863), new("Western European", "OEM-US : CP437", 437, CommandId.CharsetOem437), new("Western European", "Windows-1252", 1252, CommandId.CharsetWindows1252),
+        new("Vietnamese", "Windows-1258", 1258, CommandId.CharsetWindows1258),
     ];
 }
 

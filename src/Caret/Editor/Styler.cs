@@ -19,7 +19,7 @@ public static class Styler
     }
     static string Words(LanguageInfo l, LexerStyles? s, string cls)
     {
-        var w = l.Keywords.GetValueOrDefault(cls, ""); var u = s?.Styles.Where(x => x.KeywordClass == cls).Select(x => x.UserKeywords).FirstOrDefault(x => x != "");
+        var w = l.Words(cls); var u = s?.Styles.Where(x => x.KeywordClass == cls).Select(x => x.UserKeywords).FirstOrDefault(x => x != "");
         return u == null ? w : w + " " + u;
     }
 
@@ -30,7 +30,7 @@ public static class Styler
         var s = App.Settings; e.Send(SCI_SETCODEPAGE, 65001); if (e.Send(SCI_GETLINECHARACTERINDEX) == 0) e.Send(SCI_ALLOCATELINECHARACTERINDEX, SC_LINECHARACTERINDEX_UTF16);
         e.Eol = d.Eol; bool noStyle = d.Large && s.LargeFileRestriction; d.UdlLexer = null;
         if (d.Udl != null && !noStyle) { e.Send(SCI_SETILEXER, 0, 0); d.UdlLexer = new(d.Udl); d.UdlStates = [UdlLexer.State.Root]; }
-        else if (noStyle || d.Lang.Lexer is "null" or "user" or "searchResult" || !e.SetLexer(d.Lang.Lexer)) e.SetLexer("null");
+        else if (noStyle || d.Lang.Lexer == "null" || !e.SetLexer(d.Lang.Lexer)) e.SetLexer("null");
         else SetupLexer(e, d.Lang);
         ApplyIndent(e, d); e.Send(SCI_STARTSTYLING, 0); if (!noStyle) e.Send(SCI_COLOURISE, 0, Math.Min(e.Length, 200_000)); d.Prepared = true;
     }
@@ -41,7 +41,7 @@ public static class Styler
         if (d.Udl == null)
         {
             if (s.LanguageTabs.TryGetValue(d.Lang.Name, out int v)) { w = v & 0x7F; sp = (v & 0x80) != 0; }
-            else if (d.Lang.TabSettings > 0) { w = d.Lang.TabSettings & 0x7F; sp = (d.Lang.TabSettings & 0x80) != 0; }
+            else if (d.Lang.Tab > 0) { w = d.Lang.Tab; sp = d.Lang.Spaces; }
         }
         return (Math.Max(1, w), sp, s.BackspaceUnindents);
     }
@@ -56,7 +56,7 @@ public static class Styler
         if (l.Lexer == "cpp")
         {
             var js = l.Name is "javascript.js" or "javascript"; Kw(e, 0, W("instre1")); Kw(e, 1, W("type1"));
-            if (l.Name != "rc") Kw(e, 2, App.Languages.ByName("cpp")!.Keywords.GetValueOrDefault("type2", "")); Kw(e, 3, W("instre2"));
+            if (l.Name != "rc") Kw(e, 2, App.Languages.ByName("cpp")!.Words("type2")); Kw(e, 3, W("instre2"));
             Prop(e, "fold.cpp.comment.explicit", "0"); Prop(e, "fold.preprocessor", "1"); Prop(e, "lexer.cpp.track.preprocessor", "0");
             if (l.Name == "go" || js || l.Name == "typescript") Prop(e, "lexer.cpp.backquoted.strings", l.Name == "go" ? "1" : "2");
             if (l.Name is "cs" or "java" or "actionscript" or "swift" or "go" or "typescript" || js) Prop(e, "lexer.cpp.digit.separator", "_");
@@ -70,11 +70,9 @@ public static class Styler
         else if (l.Lexer == "xml") { Kw(e, 5, W("instre1")); Prop(e, "lexer.xml.allow.scripts", "0"); Prop(e, "fold.html", "1"); Prop(e, "fold.hypertext.comment", "1"); }
         else if (l.Lexer == "phpscript") { Kw(e, 4, W("instre1")); }
         else if (l.Lexer == "json") { var j = App.Languages.ByName("json")!; Kw(e, 0, Words(j, s, "instre1")); Kw(e, 1, Words(j, s, "instre2")); Prop(e, "lexer.json.escape.sequence", "1"); if (l.Name == "json5") Prop(e, "lexer.json.allow.comments", "1"); }
-        else if (l.Lexer == "tcl") { string[] o = ["instre1", "type1", "instre2", "type2", "type3", "type4", "type5", "type6", "type7"]; for (int i = 0; i < o.Length; i++) Kw(e, i, W(o[i])); }
-        else if (l.Lexer == "bash") Kw(e, 0, W("instre1"));
-        else for (int i = 0; i < 9; i++) if ((l.Lists >> i & 1) != 0) Kw(e, i, W(LanguageCatalog.KeywordClasses[i]));
+        else for (int i = 0; i < l.ListClasses.Length; i++) if (W(l.ListClasses[i]) is { Length: > 1 } w) Kw(e, i, w);
         if (l.Lexer == "sql") { Prop(e, "sql.backslash.escapes", App.Settings.SqlBackslashEscape ? "1" : "0"); Prop(e, "lexer.sql.backticks.identifier", "1"); }
-        foreach (var (k, v) in l.Props ?? []) if (!k.StartsWith('@')) Prop(e, k, v);
+        foreach (var (k, v) in l.Properties) Prop(e, k, v);
         foreach (var (b, n, name, first) in SubStyles(l))
         {
             long id = e.Send(SCI_ALLOCATESUBSTYLES, b, n); if (id < 0) continue; var ls = T.Lexer(name) ?? App.Themes.Model.Lexer(name); var src = App.Languages.ByName(name) ?? l;
@@ -86,7 +84,7 @@ public static class Styler
     static IEnumerable<(int Base, int Count, string Styler, int First)> SubStyles(LanguageInfo l) => l.Lexer switch
     {
         "cpp" => [(11, 8, StylerName(l), 1)], "hypertext" => [(1, 4, "html", 1), (3, 4, "html", 5), (46, 8, "javascript", 1), (121, 8, "php", 1), (74, 8, "asp", 1)], "xml" => [(3, 8, "xml", 1)], "bash" => [(8, 4, "bash", 1), (9, 4, "bash", 5)],
-        _ => l.Sub is [var b, var n] ? [(b, n, StylerName(l), 1)] : []
+        _ => l.WordStyles is [var b, var n] ? [(b, n, StylerName(l), 1)] : []
     };
 
     // ---- view level ----------------------------------------------------------------------------
