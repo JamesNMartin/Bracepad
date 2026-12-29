@@ -4,7 +4,7 @@ using Xunit;
 
 namespace Caret.Core.Tests;
 
-/// <summary>Caret's own windows look up Notepad++'s translations by their English wording.</summary>
+/// <summary>Bracepad's own windows look up Notepad++'s translations by their English wording.</summary>
 public class TranslationTests
 {
     static Localization Pair(string en, string other)

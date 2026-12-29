@@ -3,9 +3,9 @@
   <PropertyGroup>
     <TargetFramework>net11.0-windows</TargetFramework>
     <OutputType>WinExe</OutputType>
-    <AssemblyName>Caret-Setup</AssemblyName>
+    <AssemblyName>Bracepad-Setup</AssemblyName>
     <RootNamespace>Caret.Setup</RootNamespace>
-    <AssemblyTitle>Caret Setup</AssemblyTitle>
+    <AssemblyTitle>Bracepad Setup</AssemblyTitle>
     <CaretIcon Condition="'$(CaretIcon)' == ''">braces</CaretIcon>
     <ApplicationIcon>..\..\art\icons\$(CaretIcon).ico</ApplicationIcon>
     <PublishSingleFile>true</PublishSingleFile>

@@ -47,7 +47,7 @@ public partial class App : Application
     public static UdlDefinition? Udl(string name) => Udls.Where(u => u.Name.Equals(name, StringComparison.OrdinalIgnoreCase)).OrderByDescending(u => u.DarkModeTheme == Themes.Current.IsDark).FirstOrDefault();
     public static uint AccentRgb { get { var c = new Windows.UI.ViewManagement.UISettings().GetColorValue(CaretWindow.IsDark ? Windows.UI.ViewManagement.UIColorType.AccentDark1 : Windows.UI.ViewManagement.UIColorType.Accent); return (uint)(c.R << 16 | c.G << 8 | c.B); } }
 
-    public static void Log(string m) { if (AppPaths.Config == "") return; try { File.AppendAllText(System.IO.Path.Combine(AppPaths.Config, "caret.log"), $"{DateTime.Now:s} {m}{Environment.NewLine}"); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
+    public static void Log(string m) { if (AppPaths.Config == "") return; try { File.AppendAllText(System.IO.Path.Combine(AppPaths.Config, "bracepad.log"), $"{DateTime.Now:s} {m}{Environment.NewLine}"); } catch (IOException) { } catch (UnauthorizedAccessException) { } }
     public static void Report(Exception e) { if (e is not InvalidOperationException { InnerException: null } x || !x.Message.StartsWith("This document is too large")) Log(e.ToString()); if (Main is { IsClosed: false }) Main.DispatcherQueue.TryEnqueue(() => Main.Flash(e.Message, true)); }
     /// <summary>Runs a UI command and surfaces any failure instead of losing it in an async void.</summary>
     public static async Task Run(Func<Task> f) { try { await f(); } catch (OperationCanceledException) { } catch (Exception e) { Report(e); } }

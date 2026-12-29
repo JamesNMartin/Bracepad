@@ -10,7 +10,7 @@ namespace Caret;
 public static class Program
 {
     public static readonly System.Diagnostics.Stopwatch Clock = System.Diagnostics.Stopwatch.StartNew(); static Mutex? _mutex; static string _pipe = "";
-    /// <summary>"--setup" or "--uninstall" when Caret was started for that alone.</summary>
+    /// <summary>"--setup" or "--uninstall" when Bracepad was started for that alone.</summary>
     public static string? SetupTask { get; private set; }
     [STAThread]
     static int Main(string[] args)
@@ -21,9 +21,9 @@ public static class Program
             var folder = Array.IndexOf(args, "--folder") is > 0 and var at && at + 1 < args.Length ? args[at + 1] : null; if (args.Contains("--silent")) return SetupWindow.RunSilently(args[0] == "--uninstall", folder);
             SetupTask = args[0]; Run(); return 0;
         }
-        var cl = CommandLine.Parse(args, Environment.CurrentDirectory); AppPaths.Init(cl.SettingsDir); App.Settings = AppSettings.Load(AppPaths.Settings); App.Args = cl;
+        var cl = CommandLine.Parse(args, Environment.CurrentDirectory); AppPaths.Init(cl.SettingsDir); App.Settings = AppSettings.Load(AppPaths.Settings); App.Settings.LoadError ??= AppPaths.ImportError; App.Args = cl;
         // One instance per user and settings folder.
-        _pipe = "Caret-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.UserName + "|" + AppPaths.Config.ToLowerInvariant())))[..16];
+        _pipe = "Bracepad-" + Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(Environment.UserName + "|" + AppPaths.Config.ToLowerInvariant())))[..16];
         _mutex = new Mutex(true, @"Local\" + _pipe, out bool first); App.FirstInstance = first; bool multi = cl.MultiInstance || App.Settings.MultiInstance == 2 || App.Settings.MultiInstance == 1 && cl.OpenSession;
         if (!first && !multi && Forward(args)) return 0;
         Run(); return 0;

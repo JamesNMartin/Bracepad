@@ -20,7 +20,7 @@ public sealed partial class Suite
     async Task Extras()
     {
         var f = Environment.GetEnvironmentVariable("CARET_UIOUT")!; _dir = Path.GetDirectoryName(f)!; await Task.Delay(900); foreach (var (n, t) in new (string, Func<Task>)[] { ("windows", Windows_), ("memory", Memory), ("large", LargeFiles), ("tray", Tray), ("file types", FileTypes), ("map", MapPeek), ("import", Import), ("options", Options), ("print", PrintPreview) }) if (Environment.GetEnvironmentVariable("CARET_EXTRAS") is not { Length: > 0 } only || only.Split(',').Contains(n)) await Try(n, t);
-        var log = Path.Combine(AppPaths.Config, "caret.log"); if (File.Exists(log)) { _bad++; _log.AppendLine("LOG\n" + File.ReadAllText(log)); } File.WriteAllText(f, _log + $"{_ok} passed, {_bad} failed (extras)\n"); foreach (var d in M.AllDocs) d.Dirty = d.ForceDirty = d.EncodingChanged = false; Environment.Exit(_bad == 0 ? 0 : 1);
+        var log = Path.Combine(AppPaths.Config, "bracepad.log"); if (File.Exists(log)) { _bad++; _log.AppendLine("LOG\n" + File.ReadAllText(log)); } File.WriteAllText(f, _log + $"{_ok} passed, {_bad} failed (extras)\n"); foreach (var d in M.AllDocs) d.Dirty = d.ForceDirty = d.EncodingChanged = false; Environment.Exit(_bad == 0 ? 0 : 1);
     }
 
     /// <summary>Windows caps a program at 10,000 GDI objects, so a closed window has to give its own back.</summary>
@@ -79,11 +79,11 @@ public sealed partial class Suite
         const string ext = ".carettest", at = @"Software\Classes\" + ext + @"\OpenWithProgids"; bool menu = FileAssociation.InContextMenu;
         try
         {
-            FileAssociation.Add([ext]); using (var k = Registry.CurrentUser.OpenSubKey(at)) Eq("type offers Caret", k?.GetValueNames().Contains("Caret.Document"), true); using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Classes\Caret.Document\shell\open\command")) Eq("command", (string?)k?.GetValue(""), $"\"{Environment.ProcessPath}\" \"%1\"");
-            FileAssociation.Remove([ext]); using (var k = Registry.CurrentUser.OpenSubKey(at)) Eq("type no longer offers Caret", k?.GetValueNames().Contains("Caret.Document") ?? false, false);
-            FileAssociation.InContextMenu = true; Eq("Explorer entry on", FileAssociation.InContextMenu, true); using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Classes\*\shell\Caret\command")) Eq("Explorer command", ((string?)k?.GetValue(""))?.Contains("Caret.exe"), true); FileAssociation.InContextMenu = false; Eq("Explorer entry off", FileAssociation.InContextMenu, false);
+            FileAssociation.Add([ext]); using (var k = Registry.CurrentUser.OpenSubKey(at)) Eq("type offers Bracepad", k?.GetValueNames().Contains("Bracepad.Document"), true); using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Classes\Bracepad.Document\shell\open\command")) Eq("command", (string?)k?.GetValue(""), $"\"{Environment.ProcessPath}\" \"%1\"");
+            FileAssociation.Remove([ext]); using (var k = Registry.CurrentUser.OpenSubKey(at)) Eq("type no longer offers Bracepad", k?.GetValueNames().Contains("Bracepad.Document") ?? false, false);
+            FileAssociation.InContextMenu = true; Eq("Explorer entry on", FileAssociation.InContextMenu, true); using (var k = Registry.CurrentUser.OpenSubKey(@"Software\Classes\*\shell\Bracepad\command")) Eq("Explorer command", ((string?)k?.GetValue(""))?.Contains("Bracepad.exe"), true); FileAssociation.InContextMenu = false; Eq("Explorer entry off", FileAssociation.InContextMenu, false);
         }
-        finally { FileAssociation.InContextMenu = menu; Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\" + ext, false); Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\Caret.Document", false); }
+        finally { FileAssociation.InContextMenu = menu; Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\" + ext, false); Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\Bracepad.Document", false); }
         return Task.CompletedTask;
     }
 
@@ -114,7 +114,7 @@ public sealed partial class Suite
     void Capture(nint h, string name) { GetWindowRect(h, out var r); if (r.R <= r.L || r.B <= r.T) return; using var b = new System.Drawing.Bitmap(r.R - r.L, r.B - r.T); using (var g = System.Drawing.Graphics.FromImage(b)) { var dc = g.GetHdc(); PrintWindow(h, dc, 2); g.ReleaseHdc(dc); } b.Save(Path.Combine(_dir, name + ".png")); }
     async Task PrintPreview()
     {
-        New("#include <stdio.h>\n\nint main()\n{\n\tprintf(\"Printed by Caret\"); // comment\n\treturn 0;\n}\n" + string.Concat(Enumerable.Range(1, 90).Select(i => $"int value{i} = {i};\n")), "cpp"); var before = Tops(); int pages = M.PreviewedPages; var t = M.ExecuteAsync(IDM_FILE_PRINT); for (int i = 0; i < 60 && M.PreviewedPages == pages; i++) await Idle(150); await Idle(2500);
-        Eq("Windows asked for preview pages", M.PreviewedPages > pages, true); int shot = 0; foreach (var (w, title) in Tops().Except(before)) if (title.Contains("Print") || title.Contains("Caret")) { Note($"print window: \"{title}\""); Capture(w, $"print-{++shot}"); PostMessageW(w, 0x10, 0, 0); } Eq("print window found", shot > 0, true); for (int i = 0; i < 40 && !t.IsCompleted; i++) await Idle(150); Note("print command finished: " + t.IsCompleted);
+        New("#include <stdio.h>\n\nint main()\n{\n\tprintf(\"Printed by Bracepad\"); // comment\n\treturn 0;\n}\n" + string.Concat(Enumerable.Range(1, 90).Select(i => $"int value{i} = {i};\n")), "cpp"); var before = Tops(); int pages = M.PreviewedPages; var t = M.ExecuteAsync(IDM_FILE_PRINT); for (int i = 0; i < 60 && M.PreviewedPages == pages; i++) await Idle(150); await Idle(2500);
+        Eq("Windows asked for preview pages", M.PreviewedPages > pages, true); int shot = 0; foreach (var (w, title) in Tops().Except(before)) if (title.Contains("Print") || title.Contains("Bracepad")) { Note($"print window: \"{title}\""); Capture(w, $"print-{++shot}"); PostMessageW(w, 0x10, 0, 0); } Eq("print window found", shot > 0, true); for (int i = 0; i < 40 && !t.IsCompleted; i++) await Idle(150); Note("print command finished: " + t.IsCompleted);
     }
 }

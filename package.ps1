@@ -21,10 +21,10 @@ try {
         $rid = "win-$a"
         $work = Join-Path $out "build-$a"
         if (Test-Path $work) { Remove-Item -Recurse -Force $work }
-        $program = Join-Path $work 'Caret'
+        $program = Join-Path $work 'Bracepad'
         # The usual output folder is shared by both architectures, so packaging uses one of its own.
         Publish 'Caret' $program @("-p:Platform=$(if ($a -eq 'arm64') { 'ARM64' } else { 'x64' })", "-p:OutputPath=$work/bin/")
-        foreach ($file in 'Caret.exe', 'Lexilla.dll', 'WinUIEditor.dll', 'Caret.pri', 'Assets/caret.png', 'Data/langs.model.xml') {
+        foreach ($file in 'Bracepad.exe', 'Lexilla.dll', 'WinUIEditor.dll', 'Bracepad.pri', 'Assets/caret.png', 'Data/langs.model.xml') {
             if (-not (Test-Path "$program/$file")) { throw "$file is missing from the published program." }
         }
         Get-ChildItem $program -Recurse -Filter *.pdb | Remove-Item   # nearly 100 MB that only a debugger reads
@@ -35,11 +35,11 @@ try {
         $payload = Join-Path $work 'program.zip'
         [IO.Compression.ZipFile]::CreateFromDirectory($program, $payload, 'Optimal', $false)
         Publish 'Caret.Setup' "$work/setup" @("-p:Payload=$payload", "-p:OutputPath=$work/setup-bin/")
-        Copy-Item "$work/setup/Caret-Setup.exe" "$out/Caret-$Version-$a-Setup.exe" -Force
+        Copy-Item "$work/setup/Bracepad-Setup.exe" "$out/Bracepad-$Version-$a-Setup.exe" -Force
 
-        # With this file beside it, Caret keeps its settings in its own folder, as Notepad++ does.
+        # With this file beside it, Bracepad keeps its settings in its own folder, as Notepad++ does.
         New-Item -ItemType File "$program/doLocalConf.xml" | Out-Null
-        $zip = "$out/Caret-$Version-$a-Portable.zip"
+        $zip = "$out/Bracepad-$Version-$a-Portable.zip"
         if (Test-Path $zip) { Remove-Item $zip }
         [IO.Compression.ZipFile]::CreateFromDirectory($program, $zip, 'Optimal', $true)
         Remove-Item -Recurse -Force $work
@@ -47,4 +47,4 @@ try {
 } finally {
     foreach ($folder in $setupLeftovers) { if (Test-Path $folder) { Remove-Item -Recurse -Force $folder } }
 }
-Get-ChildItem $out -File -Filter "Caret-$Version-*" | ForEach-Object { '{0}  {1:N1} MB  SHA-256 {2}' -f $_.Name, ($_.Length / 1MB), (Get-FileHash $_).Hash }
+Get-ChildItem $out -File -Filter "Bracepad-$Version-*" | ForEach-Object { '{0}  {1:N1} MB  SHA-256 {2}' -f $_.Name, ($_.Length / 1MB), (Get-FileHash $_).Hash }

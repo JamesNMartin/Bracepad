@@ -1,7 +1,7 @@
 using System.Diagnostics;
 namespace Caret;
 
-/// <summary>The places where Caret acts on something other than itself. The UI tests replace them, so running every command opens no browser and leaves the user's clipboard alone.</summary>
+/// <summary>The places where Bracepad acts on something other than itself. The UI tests replace them, so running every command opens no browser and leaves the user's clipboard alone.</summary>
 static class Outside
 {
     /// <summary>Receives a line per action instead of performing it.</summary>

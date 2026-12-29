@@ -82,7 +82,7 @@ jobs:
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: Caret-${{ steps.version.outputs.version }}
+          name: Bracepad-${{ steps.version.outputs.version }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 7
@@ -97,7 +97,7 @@ jobs:
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Caret-${{ needs.build.outputs.version }}
+          name: Bracepad-${{ needs.build.outputs.version }}
           path: release
 
       - name: Create the release
@@ -110,7 +110,7 @@ jobs:
             echo "::notice::Release v$VERSION was published by another run in the meantime."
             exit 0
           fi
-          notes="**Setup** installs Caret for your account, without administrator rights, and updates an earlier version. **Portable** runs from any folder and keeps its settings there. Take **x64** for most PCs and **arm64** for PCs with an Arm processor.
+          notes="**Setup** installs Bracepad for your account, without administrator rights, and updates an earlier version, including Caret 1.0.0, as Bracepad was named before. **Portable** runs from any folder and keeps its settings there. Take **x64** for most PCs and **arm64** for PCs with an Arm processor.
 
           The files are not signed, so Windows may warn you: choose More info, then Run anyway. \`SHA256SUMS.txt\` has their checksums."
-          gh release create "v$VERSION" release/* --target "$GITHUB_SHA" --title "Caret $VERSION" --notes "$notes" --generate-notes
+          gh release create "v$VERSION" release/* --target "$GITHUB_SHA" --title "Bracepad $VERSION" --notes "$notes" --generate-notes

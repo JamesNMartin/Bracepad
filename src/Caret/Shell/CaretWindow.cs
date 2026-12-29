@@ -122,7 +122,7 @@ public static class Ui_
     static Style St(string k) => (Style)Application.Current.Resources[k];
     /// <summary>Texts that had no translation, for the UI tests; null when nobody is collecting.</summary>
     internal static HashSet<string>? Missing = null;
-    /// <summary>Translates a text of Caret's own windows.</summary>
+    /// <summary>Translates a text of Bracepad's own windows.</summary>
     public static string L(string t) { var r = App.Loc.Text(t); if (Missing != null && ReferenceEquals(r, t) && t.Any(char.IsLetter)) Missing.Add(t); return r; }
     public static TextBlock Text(string t, string? style = null) => new() { Text = L(t), TextWrapping = TextWrapping.Wrap, Style = style == null ? null : St(style) };
     public static TextBlock Styled(string t, string style) => Text(t, style);
