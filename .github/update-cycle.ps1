@@ -1,5 +1,6 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Windows.Forms, System.Drawing
+Add-Type -Namespace U -Name W -MemberDefinition '[DllImport("user32")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);'
 $auto = [Windows.Automation.AutomationElement]; $tree = [Windows.Automation.TreeScope]
 $root = (Get-Location).Path; $shots = "$root/shots"; $web = "$env:RUNNER_TEMP/web"; New-Item -ItemType Directory -Force $shots, $web | Out-Null
 $home_ = "$env:LOCALAPPDATA\Programs\Caret"; $exe = "$home_\Caret.exe"; $cfg = "$env:APPDATA\Caret"
@@ -43,7 +44,9 @@ Set-Content "$web/SHA256SUMS.txt" $good -NoNewline
 Expect 'Caret still runs' @(Get-Process Caret).Count 1; Expect 'version' (Version_) '0.9.1'; Expect 'downloads left' (Leftovers) 0; StopCaret
 
 '3. The installation fails after Caret closed'; Settings $true; $before = (Start-Process $exe -PassThru).Id; $lock = [IO.File]::Open("$home_\NOTICE.md", 'Open', 'Read', 'None')
-Press Caret 'Install'; See 'Caret-0.9.2-x64-Setup' 'could not be updated' 120; Shot 3; "    $(Text_ 'Caret-0.9.2-x64-Setup')"; $lock.Dispose(); Press 'Caret-0.9.2-x64-Setup' 'No'
+Press Caret 'Install'; $box = 'Caret-0.9.2-x64-Setup'; $all = [Windows.Automation.Condition]::TrueCondition
+Wait 'the message of setup' 120 { (Windows_ $box | ForEach-Object { $_.FindAll($tree::Descendants, $all) } | ForEach-Object { $_.Current.Name }) -like '*could not be updated*' }; Shot 3; $lock.Dispose()
+$no = Windows_ $box | ForEach-Object { $_.FindAll($tree::Descendants, $all) } | Where-Object { $_.Current.Name -in 'No', '&No' }; [U.W]::SendMessage([IntPtr]$no.Current.NativeWindowHandle, 0xF5, 0, 0) | Out-Null   # classic buttons are only panes here
 $now = Wait 'Caret reopened' 30 { Get-Process Caret -ErrorAction Ignore | Where-Object { $_.Path -eq $exe -and $_.Id -ne $before } }; Expect 'reopened from' $now.Path $exe; StopCaret
 $p = Start-Process artifacts/Caret-0.9.1-x64-Setup.exe '--silent' -PassThru -Wait; Expect 'back to' (Version_) '0.9.1'
 
