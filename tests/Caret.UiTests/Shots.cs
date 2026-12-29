@@ -5,7 +5,7 @@ using Caret.PluginApi;
 using static Caret.Core.Cmd;
 namespace CaretUiTests;
 
-/// <summary>Takes pictures of Caret's own windows when CARET_SHOTS names a folder.</summary>
+/// <summary>Takes pictures of Bracepad's own windows when CARET_SHOTS names a folder.</summary>
 public sealed partial class Shots : ICaretPlugin
 {
     public string Name => "Screenshots"; public IReadOnlyList<PluginCommand> Commands => []; public void Initialize(ICaretHost host) { }

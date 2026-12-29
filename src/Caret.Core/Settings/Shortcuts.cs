@@ -104,15 +104,15 @@ public sealed class Localization
         static string Nth(XElement c) { int n = c.ElementsBeforeSelf(c.Name).Count(), all = n + 1 + c.ElementsAfterSelf(c.Name).Count(); return all == 1 ? "" : $"{n + 1} of {all}"; }
         var root = d.Descendants("Native-Langue").FirstOrDefault(); if (root == null) yield break; foreach (var part in new[] { "Dialog", "MiscStrings", "MessageBox" }.SelectMany(n => root.Elements(n)).Concat(root.Elements().Where(e => e.Name.LocalName is not ("Dialog" or "MiscStrings" or "MessageBox")))) foreach (var x in F(part, part.Name.LocalName)) yield return x;
     }
-    /// <summary>Pairs the English file with another language, so Caret's own dialogs can look texts up by their English wording.</summary>
+    /// <summary>Pairs the English file with another language, so Bracepad's own dialogs can look texts up by their English wording.</summary>
     public void Pair(string englishFile, string file)
     {
         var to = new Dictionary<string, string>(); foreach (var (p, t) in Texts(XDocument.Load(file))) to.TryAdd(p, t);
         // A short text such as "Enable" occurs in several places, not always translated alike; take the commonest.
         foreach (var g in Texts(XDocument.Load(englishFile)).Where(x => Key(x.Text) != "" && to.GetValueOrDefault(x.Place, "").Trim() != "").GroupBy(x => Key(x.Text), x => (English: x.Text, Other: Plain(to[x.Place]))))
-            if (g.GroupBy(x => x.Other).MaxBy(v => v.Count())!.First() is var best && best.Other != best.English) _text.TryAdd(g.Key, best.Other.Replace("Notepad++", "Caret"));
+            if (g.GroupBy(x => x.Other).MaxBy(v => v.Count())!.First() is var best && best.Other != best.English) _text.TryAdd(g.Key, best.Other.Replace("Notepad++", "Bracepad"));
     }
-    /// <summary>The translation of a text in Caret's windows, or the text itself.</summary>
+    /// <summary>The translation of a text in Bracepad's windows, or the text itself.</summary>
     public string Text(string english)
     {
         if (_text.Count == 0 || english.Length is 0 or > 400) return english; if (!_text.TryGetValue(Key(english), out var t) && !(UiAliases.Map.TryGetValue(english, out var a) && _text.TryGetValue(Key(a), out t))) return english;
@@ -123,7 +123,7 @@ public sealed class Localization
         var l = new Localization();
         foreach (var i in XDocument.Load(file).Descendants("Menu").Descendants("Item"))
         {
-            if ((string?)i.Attribute("name") is not { } n) continue; n = n.Replace("Notepad++", "Caret");
+            if ((string?)i.Attribute("name") is not { } n) continue; n = n.Replace("Notepad++", "Bracepad");
             if ((int?)Num(i, "id") is { } id) l._cmd.TryAdd(id, n); else if (((string?)i.Attribute("menuId") ?? (string?)i.Attribute("subMenuId")) is { } k) l._menu.TryAdd(k, n);
         }
         return l;

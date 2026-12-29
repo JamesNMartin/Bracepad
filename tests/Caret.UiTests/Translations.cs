@@ -5,7 +5,7 @@ namespace CaretUiTests;
 
 public sealed partial class Suite
 {
-    /// <summary>Opens every window in another language and reports how much of Caret's own text is translated. The rest goes to untranslated.txt.</summary>
+    /// <summary>Opens every window in another language and reports how much of Bracepad's own text is translated. The rest goes to untranslated.txt.</summary>
     async Task Translations()
     {
         App.Settings.UiLanguage = "german"; App.LoadLocalization(); var all = Ui_.Missing = []; M.RebuildMenu(); New("text");

@@ -1,6 +1,6 @@
 namespace Caret.PluginApi;
 
-/// <summary>A Caret plugin. Put MyPlugin.dll in %APPDATA%\Caret\plugins\MyPlugin and give it one public class with this interface.</summary>
+/// <summary>A Bracepad plugin. Put MyPlugin.dll in %APPDATA%\Bracepad\plugins\MyPlugin and give it one public class with this interface.</summary>
 public interface ICaretPlugin
 {
     string Name { get; }
@@ -23,7 +23,7 @@ public sealed record PluginCommand(string Name, Action? Run, string Shortcut = "
 /// <summary>A run of text with one look. Colours are 0xRRGGBB.</summary>
 public sealed record StyledRun(string Text, uint Fore, uint Back, bool Bold, bool Italic, bool Underline, string Font, double Size);
 
-/// <summary>What Caret offers to plugins. Call it on the UI thread; use <see cref="Post"/> from other threads.</summary>
+/// <summary>What Bracepad offers to plugins. Call it on the UI thread; use <see cref="Post"/> from other threads.</summary>
 public interface ICaretHost
 {
     /// <summary>Full path of the current document, or its tab name while it is untitled.</summary>

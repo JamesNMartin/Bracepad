@@ -71,15 +71,15 @@ public sealed partial class Suite : ICaretPlugin
         await Try("print to pdf", async () => { New("int main()\n{\n\treturn 0; // é\n}\n" + string.Concat(Enumerable.Range(1, 120).Select(i => $"int v{i} = {i}; // {new string('x', i)}\n")), "cpp"); var f = Path.Combine(_dir, "print.pdf"); File.Delete(f); await M.PrintNowAsync(M.StyledRuns(false), 4, 0, "sample.cpp", "Microsoft Print to PDF", f); for (int i = 0; i < 40 && !(File.Exists(f) && new FileInfo(f).Length > 0); i++) await Idle(250); Eq("pdf made", File.Exists(f) && new FileInfo(f).Length > 1000, true); });
         await Try("every command", EveryCommand);
         await Try("keys", Keys);
-        var log = Path.Combine(AppPaths.Config, "caret.log"); if (File.Exists(log)) { _bad++; _log.AppendLine("LOG\n" + File.ReadAllText(log)); }
+        var log = Path.Combine(AppPaths.Config, "bracepad.log"); if (File.Exists(log)) { _bad++; _log.AppendLine("LOG\n" + File.ReadAllText(log)); }
     }
 
     // ---- real key strokes ------------------------------------------------------------------------
     [System.Runtime.InteropServices.DllImport("user32")] static extern nint GetForegroundWindow(); [System.Runtime.InteropServices.DllImport("user32")] static extern void keybd_event(byte vk, byte scan, uint f, nint x);
-    /// <summary>Only types while one of Caret's own windows has the focus.</summary>
+    /// <summary>Only types while one of Bracepad's own windows has the focus.</summary>
     static async Task Press(string keys, int wait = 60)
     {
-        if (!CaretWindow.All.Any(w => w.Hwnd == GetForegroundWindow())) throw new InvalidOperationException("Caret is not in front; no keys sent.");
+        if (!CaretWindow.All.Any(w => w.Hwnd == GetForegroundWindow())) throw new InvalidOperationException("Bracepad is not in front; no keys sent.");
         var vk = keys.Split('+').Select(k => (byte)(k switch { "Ctrl" => 0x11, "Shift" => 0x10, "Alt" => 0x12, "Enter" => 0x0D, "Esc" => 0x1B, "Tab" => 9, "Down" => 0x28, "Home" => 0x24, "End" => 0x23, "Back" => 8, "Space" => 0x20, _ when k.Length > 1 && k[0] == 'F' => 0x6F + int.Parse(k[1..]), _ => k[0] })).ToArray();
         foreach (var k in vk) keybd_event(k, 0, 0, 0); foreach (var k in vk.Reverse()) keybd_event(k, 0, 2, 0); await Task.Delay(wait);
     }
@@ -87,7 +87,7 @@ public sealed partial class Suite : ICaretPlugin
     async Task Keys()
     {
         foreach (var w in CaretWindow.All.Where(w => w != M).ToList()) w.Close(); New("", "normal"); M.Activate(); M.Active.FocusEditor(); await Idle(500);
-        if (GetForegroundWindow() != M.Hwnd) { _log.AppendLine("SKIPPED keys: Windows did not bring Caret to the front"); return; }
+        if (GetForegroundWindow() != M.Hwnd) { _log.AppendLine("SKIPPED keys: Windows did not bring Bracepad to the front"); return; }
         App.Settings.AutoComplete = false; await Type("one two\nThree"); Eq("typing", E.GetText(), "one two\nThree"); await Press("Ctrl+D"); Eq("Ctrl+D", E.GetText(), "one two\nThree\nThree"); await Press("Ctrl+Shift+U"); await Press("Ctrl+Z"); Eq("Ctrl+Z", E.GetText(), "one two\nThree"); await Press("Ctrl+A"); await Press("Ctrl+U"); Eq("Ctrl+U", E.GetText(), "one two\nthree"); await Press("End"); await Press("Tab"); Eq("Tab key", E.GetText(), "one two\nthree\t"); await Press("Back");
         int n = CaretWindow.All.Count; await Press("Ctrl+F", 700); Eq("Ctrl+F opens Find", CaretWindow.All.Count, n + 1); await Press("Esc", 300); Eq("Esc closes Find", CaretWindow.All.Count, n); await Idle(300);
         int docs = M.AllDocs.Count(); await Press("Ctrl+N", 300); Eq("Ctrl+N", M.AllDocs.Count(), docs + 1); await Press("Ctrl+W", 300); Eq("Ctrl+W", M.AllDocs.Count(), docs);

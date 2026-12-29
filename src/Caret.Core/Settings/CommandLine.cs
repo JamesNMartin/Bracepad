@@ -30,10 +30,10 @@ public sealed class CommandLine
         void File_(string f) { f = f.Trim('"'); if (f.Length == 0) return; try { c.Files.Add(Path.GetFullPath(f, cwd)); } catch (ArgumentException) { c.Files.Add(f); } }
     }
     public const string HelpText = """
-        Caret [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl="My UDL Name"] [-LlangCode] [-nLineNumber] [-cColumnNumber] [-pPosition] [-xLeftPos] [-yTopPos] [-monitor] [-nosession] [-notabbar] [-systemtray] [-ro] [-fullReadOnly] [-fullReadOnlySavingForbidden] [-loadingTime] [-alwaysOnTop] [-openSession] [-r] [-quickPrint] [-qn="Easter egg name" | -qt="a text to display" | -qf="file.txt"] [-qSpeed1|2|3] [-settingsDir="d:\your settings dir\"] [-openFoldersAsWorkspace] [-titleAdd="additional title bar text"] [filePath]
+        Bracepad [--help] [-multiInst] [-noPlugin] [-lLanguage] [-udl="My UDL Name"] [-LlangCode] [-nLineNumber] [-cColumnNumber] [-pPosition] [-xLeftPos] [-yTopPos] [-monitor] [-nosession] [-notabbar] [-systemtray] [-ro] [-fullReadOnly] [-fullReadOnlySavingForbidden] [-loadingTime] [-alwaysOnTop] [-openSession] [-r] [-quickPrint] [-qn="Easter egg name" | -qt="a text to display" | -qf="file.txt"] [-qSpeed1|2|3] [-settingsDir="d:\your settings dir\"] [-openFoldersAsWorkspace] [-titleAdd="additional title bar text"] [filePath]
 
         --help : This help message
-        -multiInst : Launch another Caret instance
+        -multiInst : Launch another Bracepad instance
         -noPlugin : Launch without loading any plugin
         -l : Open the file or ghost type with this language (for example -lpython)
         -udl="My UDL Name" : Open the file with a user defined language

@@ -4,7 +4,7 @@ using Caret.Core;
 using Xunit;
 namespace Caret.Core.Tests;
 
-/// <summary>Runs Notepad++'s own test fixtures against Caret's implementations.</summary>
+/// <summary>Runs Notepad++'s own test fixtures against Bracepad's implementations.</summary>
 public class ParityTests
 {
     static readonly string Base = AppContext.BaseDirectory;

@@ -1,5 +1,5 @@
-"""Generates Caret's command ids, menu tree, key map, language table and Scintilla constants
-from a Notepad++ checkout, and copies the data files Caret shares with Notepad++.
+"""Generates Bracepad's command ids, menu tree, key map, language table and Scintilla constants
+from a Notepad++ checkout, and copies the data files Bracepad shares with Notepad++.
 Usage: python tools/generate.py <path-to-notepad-plus-plus-checkout>"""
 import json, re, shutil, sys
 from pathlib import Path

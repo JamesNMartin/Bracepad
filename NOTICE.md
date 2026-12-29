@@ -1,8 +1,8 @@
 # Notices
 
-Caret is free software under the GNU General Public License, version 3 or later (see `LICENSE`). It comes with no warranty.
+Bracepad is free software under the GNU General Public License, version 3 or later (see `LICENSE`). It comes with no warranty.
 
-Caret is an independent project. It is not made or endorsed by the Notepad++ project.
+Bracepad is an independent project. It is not made or endorsed by the Notepad++ project.
 
 ## From Notepad++ (GPL-3.0-or-later, Copyright Don HO and contributors)
 
@@ -14,12 +14,12 @@ Data and tests:
 - `src/Caret.Core/Generated/Cmd.g.cs`: menu command names and numbers, made from Notepad++'s source files.
 - `tests/Caret.Core.Tests/fixtures`: test files.
 
-Program code that follows Notepad++'s source closely, rewritten in C# and changed for Caret in December 2026:
+Program code that follows Notepad++'s source closely, rewritten in C# and changed for Bracepad in December 2026:
 
 - `src/Caret.Core/Text/UrlScanner.cs`: finding links, after the URL functions in `Notepad_plus.cpp`.
 - `src/Caret.Core/Lang/FunctionList.cs`: the order in which zones, classes and functions are searched, after `functionParser.cpp`.
 
-The rest of the program was written for Caret, but it follows Notepad++'s behavior closely, reads its file formats and uses some of its wording. The whole program is under the GPL.
+The rest of the program was written for Bracepad, but it follows Notepad++'s behavior closely, reads its file formats and uses some of its wording. The whole program is under the GPL.
 
 Several themes name their own author and terms at the top of the file: the MIT licence, Creative Commons Attribution 3.0, "GPL2" or "GNU Free License". Those comments are part of the files and have to stay in them.
 
@@ -37,12 +37,12 @@ The texts are in `licenses`, which every package includes.
 | .NET | Runtime | MIT | `dotnet.txt`, `dotnet-third-party.txt` |
 | System.Drawing.Common | Direct printing | MIT | `dotnet.txt`, `System.Drawing.Common-third-party.txt` |
 | Windows App SDK / WinUI 3 | User interface | Microsoft Software License Terms | `WindowsAppSDK.txt`, `WindowsAppSDK-third-party.txt`, `WinUI-third-party.txt` |
-| Windows ML Runtime | Comes with the Windows App SDK; Caret doesn't use it | Microsoft Software License Terms | `WindowsML.txt`, `WindowsML-third-party.txt` |
-| WebView2 | Comes with WinUI 3; Caret doesn't use it | BSD 3-Clause | `WebView2.txt`, `WebView2-third-party.txt` |
+| Windows ML Runtime | Comes with the Windows App SDK; Bracepad doesn't use it | Microsoft Software License Terms | `WindowsML.txt`, `WindowsML-third-party.txt` |
+| WebView2 | Comes with WinUI 3; Bracepad doesn't use it | BSD 3-Clause | `WebView2.txt`, `WebView2-third-party.txt` |
 | C#/WinRT | Access to Windows from .NET | MIT | `CsWinRT.txt` |
 | Windows SDK projection for .NET | Access to Windows from .NET | [Windows SDK terms](https://aka.ms/WinSDKLicenseURL) | Online only; its package has no text |
 | Svg.Skia, SkiaSharp | Icon renderer in `tools` only; not shipped | MIT | |
 
 When you update a library, compare its text with the one here.
 
-The icons in `art/icons` were drawn for Caret.
+The icons in `art/icons` were drawn for Bracepad.
