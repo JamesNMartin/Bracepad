@@ -71,7 +71,7 @@ The source folders, namespaces and plugin interface still have the old name, so 
 
 `run.ps1` opens Bracepad, types into it and runs every menu command once. It takes several minutes; leave the keyboard alone. `extras.ps1` covers what closed windows leave behind, memory use, files up to 1.1 GB, the notification icon, file types, settings import and the print dialog. Both use their own settings folder.
 
-`tests/Packages/run.ps1` installs, starts and removes finished packages. It registers Caret for the account it runs on, so it is meant for a throwaway machine and stops if Caret is already there. The build workflow runs it on ARM64.
+`tests/Packages/run.ps1` installs, starts and removes finished packages. It registers Bracepad for the account it runs on, so it is meant for a throwaway machine and stops if Bracepad is already there. The build workflow runs it on ARM64.
 
 ## App icon
 
@@ -82,7 +82,7 @@ Set `CaretIcon` in `src/Caret/Caret.csproj` to `braces`, `carrot`, `keycap`, `pa
 - **Plugins.** Notepad++ plugins are native DLLs that talk to its Win32 windows, so they can't load here. Bracepad has its own .NET plugin interface. Export, MIME Tools and Converter are rewritten and included. Plugins Admin manages installed plugins; there is no online catalogue.
 - **Languages.** Menus, dialogs and panels use Notepad++'s translations. Wording that only Bracepad has, and status messages, stay in English.
 - **File associations.** Windows doesn't let programs make themselves the default. Bracepad adds itself to "Open with", and you choose it in Windows Settings.
-- **Updates.** **Update Bracepad** looks at the releases on GitHub and opens the download page; it doesn't install by itself. Checking at start-up is off unless you turn it on under Preferences > MISC.
+- **Updates.** **Update Bracepad** looks at the releases on GitHub. After you agree, an installed Bracepad downloads the setup program, checks it against `SHA256SUMS.txt`, closes with the usual questions about unsaved work, updates itself in the same folder and opens again. A portable copy, or a feed without these files, only gets the download page, which is also offered when something fails. Checking at start-up is off unless you turn it on under Preferences > MISC.
 - **Preferences.** Not carried over: dark mode tones, toolbar icon sets and colours, tab accent colours, the dialog font and the text rendering mode.
 - **Document peeker.** The previews of a tab and of the document map show plain text.
 - **Large files.** Files over 2 GB can't be opened. In a document over 1 GB you can edit, save and find plain text, but not use regular expressions, Count, Mark or Replace All.

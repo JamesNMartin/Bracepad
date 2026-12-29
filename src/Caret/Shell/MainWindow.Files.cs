@@ -202,7 +202,7 @@ public sealed partial class MainWindow
         v.Tabs.Refresh(true); if (gone) { if (!b.IsUntitled) { _closedStack.Add(b.Path); if (!_closing) AddRecent(b.Path); } DropBackup(b); _worker.ReleaseDocument(b.Doc); b.Doc = 0; NotifyPlugins(p => p.FileClosed(b.FullName)); } if (!_closing) { UpdateAll(); ActiveChanged(); DocsChanged(); Active.FocusEditor(); }
     }
     void RemoveDoc(DocBuffer b) { foreach (var v in Views) if (v.Docs.Contains(b)) RemoveFrom(b, v); }
-    /// <summary>Asks about unsaved work, then ends Caret. Just before that, ready may still say no.</summary>
+    /// <summary>Asks about unsaved work, then ends Bracepad. Just before that, ready may still say no.</summary>
     async Task ExitAsync(Func<bool>? ready = null)
     {
         if (_closing) return; bool keep = S.RememberSession && S.SnapshotBackup && !App.Args.NoSession && App.FirstInstance;

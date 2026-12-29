@@ -99,12 +99,12 @@ jobs:
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          name: Caret-${{ needs.build.outputs.version }}
+          name: Bracepad-${{ needs.build.outputs.version }}
           path: packages
 
-      - name: Install, start and remove Caret
+      - name: Install, start and remove Bracepad
         shell: pwsh
-        run: ./tests/Packages/run.ps1 -Packages packages -Architecture arm64 -Work "$env:RUNNER_TEMP/caret packages" -Results "$env:RUNNER_TEMP/results"
+        run: ./tests/Packages/run.ps1 -Packages packages -Architecture arm64 -Work "$env:RUNNER_TEMP/bracepad packages" -Results "$env:RUNNER_TEMP/results"
 
       - name: Show the result
         if: always()
