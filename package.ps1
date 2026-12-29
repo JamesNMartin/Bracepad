@@ -13,31 +13,38 @@ function Publish([string]$Project, [string]$Folder, [string[]]$More) {
 }
 
 Add-Type -AssemblyName System.IO.Compression.FileSystem
-foreach ($a in $Architecture) {
-    $rid = "win-$a"
-    $work = Join-Path $out "build-$a"
-    if (Test-Path $work) { Remove-Item -Recurse -Force $work }
-    $program = Join-Path $work 'Caret'
-    # The usual output folder is shared by both architectures, so packaging uses one of its own.
-    Publish 'Caret' $program @("-p:Platform=$(if ($a -eq 'arm64') { 'ARM64' } else { 'x64' })", "-p:OutputPath=$work/bin/")
-    foreach ($file in 'Caret.exe', 'Lexilla.dll', 'WinUIEditor.dll', 'Caret.pri', 'Assets/caret.png', 'Data/langs.model.xml') {
-        if (-not (Test-Path "$program/$file")) { throw "$file is missing from the published program." }
+# Publishing the setup program embeds the whole app, so its build folders grow to nearly 1 GB. Packaging is the only
+# thing that builds it, so they are removed at the end, even when a step fails.
+$setupLeftovers = "$root/src/Caret.Setup/bin/Release", "$root/src/Caret.Setup/obj/Release"
+try {
+    foreach ($a in $Architecture) {
+        $rid = "win-$a"
+        $work = Join-Path $out "build-$a"
+        if (Test-Path $work) { Remove-Item -Recurse -Force $work }
+        $program = Join-Path $work 'Caret'
+        # The usual output folder is shared by both architectures, so packaging uses one of its own.
+        Publish 'Caret' $program @("-p:Platform=$(if ($a -eq 'arm64') { 'ARM64' } else { 'x64' })", "-p:OutputPath=$work/bin/")
+        foreach ($file in 'Caret.exe', 'Lexilla.dll', 'WinUIEditor.dll', 'Caret.pri', 'Assets/caret.png', 'Data/langs.model.xml') {
+            if (-not (Test-Path "$program/$file")) { throw "$file is missing from the published program." }
+        }
+        Get-ChildItem $program -Recurse -Filter *.pdb | Remove-Item   # nearly 100 MB that only a debugger reads
+        Copy-Item "$root/LICENSE" "$program/LICENSE.txt"
+        Copy-Item "$root/NOTICE.md" $program
+        Copy-Item "$root/licenses" $program -Recurse
+
+        $payload = Join-Path $work 'program.zip'
+        [IO.Compression.ZipFile]::CreateFromDirectory($program, $payload, 'Optimal', $false)
+        Publish 'Caret.Setup' "$work/setup" @("-p:Payload=$payload", "-p:OutputPath=$work/setup-bin/")
+        Copy-Item "$work/setup/Caret-Setup.exe" "$out/Caret-$Version-$a-Setup.exe" -Force
+
+        # With this file beside it, Caret keeps its settings in its own folder, as Notepad++ does.
+        New-Item -ItemType File "$program/doLocalConf.xml" | Out-Null
+        $zip = "$out/Caret-$Version-$a-Portable.zip"
+        if (Test-Path $zip) { Remove-Item $zip }
+        [IO.Compression.ZipFile]::CreateFromDirectory($program, $zip, 'Optimal', $true)
+        Remove-Item -Recurse -Force $work
     }
-    Get-ChildItem $program -Recurse -Filter *.pdb | Remove-Item   # nearly 100 MB that only a debugger reads
-    Copy-Item "$root/LICENSE" "$program/LICENSE.txt"
-    Copy-Item "$root/NOTICE.md" $program
-    Copy-Item "$root/licenses" $program -Recurse
-
-    $payload = Join-Path $work 'program.zip'
-    [IO.Compression.ZipFile]::CreateFromDirectory($program, $payload, 'Optimal', $false)
-    Publish 'Caret.Setup' "$work/setup" @("-p:Payload=$payload")
-    Copy-Item "$work/setup/Caret-Setup.exe" "$out/Caret-$Version-$a-Setup.exe" -Force
-
-    # With this file beside it, Caret keeps its settings in its own folder, as Notepad++ does.
-    New-Item -ItemType File "$program/doLocalConf.xml" | Out-Null
-    $zip = "$out/Caret-$Version-$a-Portable.zip"
-    if (Test-Path $zip) { Remove-Item $zip }
-    [IO.Compression.ZipFile]::CreateFromDirectory($program, $zip, 'Optimal', $true)
-    Remove-Item -Recurse -Force $work
+} finally {
+    foreach ($folder in $setupLeftovers) { if (Test-Path $folder) { Remove-Item -Recurse -Force $folder } }
 }
 Get-ChildItem $out -File -Filter "Caret-$Version-*" | ForEach-Object { '{0}  {1:N1} MB  SHA-256 {2}' -f $_.Name, ($_.Length / 1MB), (Get-FileHash $_).Hash }
