@@ -28,7 +28,7 @@ public sealed partial class MainWindow
     }
     string DebugInfo() => $"Bracepad {Version} ({RuntimeInformation.ProcessArchitecture})\nPath: {Environment.ProcessPath}\nCommand line: {string.Join(' ', Environment.GetCommandLineArgs().Skip(1))}\nAdministrator: {(IsAdmin ? "ON" : "OFF")}\nPortable mode: {(AppPaths.Portable ? "ON" : "OFF")}\nSettings folder: {AppPaths.Config}\nPeriodic backup: {(S.SnapshotBackup ? "ON" : "OFF")}\nTheme: {(IsDark ? "Dark" : "Light")}, backdrop {S.Backdrop}\nEditor theme: {App.Themes.CurrentName}\nScintilla: {ScintillaVersion}\n.NET: {RuntimeInformation.FrameworkDescription}\nOS: {RuntimeInformation.OSDescription}\nANSI code page: {Encodings.SystemAnsi.CodePage}\nPlugins:{(_plugins.Count == 0 ? " none" : string.Concat(_plugins.Select(p => $"\n    {p.Plugin.Name} ({p.Version})")))}";
     public static string Version => typeof(App).Assembly.GetName().Version!.ToString(3); static string ScintillaVersion => "5.6.3 (WinUIEdit)";
-    Task AboutAsync() => InfoAsync("About Bracepad", $"Bracepad {Version}\nBuilt on .NET {Environment.Version} and WinUI 3.\n\nA rewrite of Notepad++ for the Windows App SDK. Language definitions, themes, translations and function-list rules come from Notepad++ by Don Ho and contributors. Editing is done by Scintilla and Lexilla by Neil Hodgson, through the WinUIEdit control by Breece Walker.\n\nCaret is free software under the GNU General Public License, version 3 or later. It comes with no warranty. Bracepad is not affiliated with the Notepad++ project.");
+    Task AboutAsync() => InfoAsync("About Bracepad", $"Bracepad {Version}\nBuilt on .NET {Environment.Version} and WinUI 3.\n\nA rewrite of Notepad++ for the Windows App SDK. Language definitions, themes, translations and function-list rules come from Notepad++ by Don Ho and contributors. Editing is done by Scintilla and Lexilla by Neil Hodgson, through the WinUIEdit control by Breece Walker.\n\nBracepad is free software under the GNU General Public License, version 3 or later. It comes with no warranty. Bracepad is not affiliated with the Notepad++ project.");
 
     public unsafe void RecordMacro(int msg, long w, long l) { if (!_recording || _suppressRecord > 0) return; if (TextMsgs.Contains(msg) && l != 0) { var s = msg is SCI_ADDTEXT or SCI_APPENDTEXT ? Encoding.UTF8.GetString((byte*)l, (int)w) : Marshal.PtrToStringUTF8((nint)l) ?? ""; if (msg == SCI_REPLACESEL && _macro.Count > 0 && _macro[^1] is { Message: SCI_REPLACESEL } p && p.SParam.Length < 200 && s.Length < 3) _macro[^1] = p with { SParam = p.SParam + s }; else _macro.Add(new(1, msg, w, 0, s)); } else _macro.Add(new(0, msg, w, l, "")); }
     public void RecordSearch(IEnumerable<MacroStep> s) { if (_recording) _macro.AddRange(s); }
@@ -92,22 +92,31 @@ public sealed partial class MainWindow
         if (Feed == "") { if (await DialogAsync("Update Bracepad", "Bracepad has no update feed set, so it can't look for new versions. A feed is a web address that returns JSON such as {\"version\":\"1.2.0\",\"url\":\"https://…\"}.\n\nYou can set one in Preferences › MISC.", "Open Preferences", null, "Close") == ContentDialogResult.Primary) new PreferencesWindow(this, "MISC.").Show(); return; }
         try
         {
-            if (!Uri.TryCreate(Feed, UriKind.Absolute, out var feed) || feed.Scheme != "https") throw new InvalidDataException("The update feed has to be an https address."); using var h = new HttpClient(new HttpClientHandler { Proxy = S.UpdateProxy != "" ? new System.Net.WebProxy(S.UpdateProxy) : null, UseProxy = true }) { Timeout = TimeSpan.FromSeconds(15) }; h.DefaultRequestHeaders.UserAgent.ParseAdd("Bracepad"); using var j = System.Text.Json.JsonDocument.Parse(await h.GetStringAsync(feed)); var root = j.RootElement; bool git = root.TryGetProperty("tag_name", out _); var v = System.Version.Parse(root.GetProperty(git ? "tag_name" : "version").GetString()!.TrimStart('v')); var url = root.GetProperty(git ? "html_url" : "url").GetString()!;
-            if (v <= System.Version.Parse(Version)) { if (!quiet) await InfoAsync("Update Bracepad", $"Bracepad {Version} is the latest version."); } else if (await ConfirmAsync("Update Bracepad", $"Bracepad {v} is available; you have {Version}. Open the download page?", "Open")) { if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https") OpenUrl(url); else await InfoAsync("Update Bracepad", "The feed gave an address that isn't https, so it was not opened."); }
+            if (!Uri.TryCreate(Feed, UriKind.Absolute, out var feed) || feed.Scheme != "https") throw new InvalidDataException("The update feed has to be an https address.");
+            UpdateOffer offer; using (var h = UpdateClient()) offer = UpdateOffer.Read(await h.GetStringAsync(feed), RuntimeInformation.ProcessArchitecture);
+            if (offer.Version <= System.Version.Parse(Version)) { if (!quiet) await InfoAsync("Update Bracepad", $"Bracepad {Version} is the latest version."); return; }
+            var news = $"Bracepad {offer.Version} is available; you have {Version}.";
+            // A portable copy, or one built from the source, is not what the setup program would update.
+            if (offer.Package is not { } package || AppPaths.Portable || !new Installation().IsAt(AppPaths.Exe)) { if (await ConfirmAsync("Update Bracepad", news + " Open the download page?", "Open")) await OpenUpdatePageAsync(offer.Page); return; }
+            switch (await DialogAsync("Update Bracepad", news + "\n\nBracepad can download and install it now. It then closes, asking about unsaved work as usual, and opens again.", "Install", "Open download page"))
+            {
+                case ContentDialogResult.Primary: await InstallUpdateAsync(offer.Page, package); break;
+                case ContentDialogResult.Secondary: await OpenUpdatePageAsync(offer.Page); break;
+            }
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or KeyNotFoundException or FormatException or ArgumentException or InvalidDataException or InvalidOperationException) { if (!quiet) await InfoAsync("Update Bracepad", "The update check failed.\n\n" + e.Message); else App.Log(e.Message); }
     }
-    static HttpClient UpdateClient() { var h = new HttpClient(new HttpClientHandler { Proxy = S.UpdateProxy != "" ? new System.Net.WebProxy(S.UpdateProxy) : null, UseProxy = true }) { Timeout = TimeSpan.FromSeconds(15) }; h.DefaultRequestHeaders.UserAgent.ParseAdd("Caret"); return h; }
-    async Task OpenUpdatePageAsync(string url) { if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https") OpenUrl(url); else await InfoAsync("Update Caret", "The feed gave an address that isn't https, so it was not opened."); }
+    static HttpClient UpdateClient() { var h = new HttpClient(new HttpClientHandler { Proxy = S.UpdateProxy != "" ? new System.Net.WebProxy(S.UpdateProxy) : null, UseProxy = true }) { Timeout = TimeSpan.FromSeconds(15) }; h.DefaultRequestHeaders.UserAgent.ParseAdd("Bracepad"); return h; }
+    async Task OpenUpdatePageAsync(string url) { if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https") OpenUrl(url); else await InfoAsync("Update Bracepad", "The feed gave an address that isn't https, so it was not opened."); }
 
-    const string UpdateFolder = "Caret-Update-";
-    /// <summary>Downloads and checks the setup program, then exits. Setup waits for that, updates this folder and opens Caret again.</summary>
+    const string UpdateFolder = "Bracepad-Update-";
+    /// <summary>Downloads and checks the setup program, then exits. Setup waits for that, updates this folder and opens Bracepad again.</summary>
     async Task InstallUpdateAsync(string page, UpdatePackage package)
     {
         string? problem = null; DirectoryInfo? folder = null; FileStream? setup = null; bool started = false;
         try
         {
-            if (OthersRun()) problem = "Another Caret window is open from the same folder. Close it, then choose Update Caret again.";
+            if (OthersRun()) problem = "Another Bracepad window is open from the same folder. Close it, then choose Update Bracepad again.";
             else
             {
                 folder = Directory.CreateTempSubdirectory(UpdateFolder); setup = await DownloadUpdateAsync(package, System.IO.Path.Combine(folder.FullName, package.Name)); if (setup == null) return;   // cancelled
@@ -116,7 +125,7 @@ public sealed partial class MainWindow
         }
         catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException) { problem = e is OperationCanceledException ? "The download took too long." : e.Message; }
         finally { setup?.Dispose(); if (!started && folder != null) try { folder.Delete(true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { App.Log(e.Message); } }
-        if (problem == null) return; App.Log("Update: " + problem); if (await ConfirmAsync("Update Caret", $"The update was not installed.\n\n{problem}\n\nOpen the download page instead?", "Open")) await OpenUpdatePageAsync(page);
+        if (problem == null) return; App.Log("Update: " + problem); if (await ConfirmAsync("Update Bracepad", $"The update was not installed.\n\n{problem}\n\nOpen the download page instead?", "Open")) await OpenUpdatePageAsync(page);
     }
     static bool OthersRun() { try { Installation.ThrowIfRunning(AppPaths.Exe); return false; } catch (IOException) { return true; } }
     /// <summary>Returns the file only when its checksum is right, open so that nothing can change it, or null when the user cancels.</summary>
@@ -124,7 +133,7 @@ public sealed partial class MainWindow
     {
         using var cancel = new CancellationTokenSource(); var bar = new ProgressBar { Maximum = 1, IsIndeterminate = true, MinWidth = 320 }; Task<FileStream>? work = null;
         // The download starts once the dialog shows, so that it can always close the dialog at its end.
-        await DialogAsync("Update Caret", Ui_.Stack(12, Ui_.Text($"Downloading {package.Name}…"), bar), null, def: ContentDialogButton.Close, init: d => d.Opened += async (_, _) =>
+        await DialogAsync("Update Bracepad", Ui_.Stack(12, Ui_.Text($"Downloading {package.Name}…"), bar), null, def: ContentDialogButton.Close, init: d => d.Opened += async (_, _) =>
         {
             var progress = new Progress<double>(v => { bar.IsIndeterminate = false; bar.Value = v; }); work = Task.Run(() => FetchAsync(package, path, progress, cancel.Token)); try { await work; } catch (Exception) { }   // reported below
             d.Hide();
@@ -153,7 +162,7 @@ public sealed partial class MainWindow
     /// <summary>Returns what went wrong, or null.</summary>
     static string? StartUpdate(string setup, string page)
     {
-        if (OthersRun()) return "Another Caret window was opened from the same folder. Close it, then choose Update Caret again.";
+        if (OthersRun()) return "Another Bracepad window was opened from the same folder. Close it, then choose Update Bracepad again.";
         var start = new ProcessStartInfo(setup) { WorkingDirectory = System.IO.Path.GetDirectoryName(setup) }; foreach (var a in new[] { "--silent", "--folder", System.IO.Path.TrimEndingDirectorySeparator(AppPaths.Exe), "--update", Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture), "--page", page }) start.ArgumentList.Add(a);
         if (App.Args.SettingsDir is { } settings) start.ArgumentList.Add("-settingsDir=" + settings);
         try { Outside.Start(start)?.Dispose(); return null; } catch (System.ComponentModel.Win32Exception e) { return e.Message; }
@@ -161,7 +170,7 @@ public sealed partial class MainWindow
     /// <summary>A setup program can't delete itself, so the next start does. One in use stays.</summary>
     static void DeleteOldUpdates()
     {
-        Thread.Sleep(15000);   // after an update, setup ends a moment later than Caret starts
+        Thread.Sleep(15000);   // after an update, setup ends a moment later than Bracepad starts
         try { foreach (var d in Directory.GetDirectories(System.IO.Path.GetTempPath(), UpdateFolder + "*")) try { Directory.Delete(d, true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
     void GhostType(CommandLine a)
@@ -173,7 +182,7 @@ public sealed partial class MainWindow
     public async Task ImportNppAsync(CaretWindow over)
     {
         var dir = System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Notepad++"); bool found = File.Exists(System.IO.Path.Combine(dir, "config.xml"));
-        var r = await over.DialogAsync("Import from Notepad++", (found ? $"Found Notepad++ settings in {dir}." : "Choose the folder that holds Notepad++'s config.xml.") + "\n\nCaret's own preferences are replaced where Notepad++ has a matching one. Notepad++'s files are only read.", found ? "Import" : "Choose folder…", found ? "Choose folder…" : null); if (r == ContentDialogResult.None) return;
+        var r = await over.DialogAsync("Import from Notepad++", (found ? $"Found Notepad++ settings in {dir}." : "Choose the folder that holds Notepad++'s config.xml.") + "\n\nBracepad's own preferences are replaced where Notepad++ has a matching one. Notepad++'s files are only read.", found ? "Import" : "Choose folder…", found ? "Choose folder…" : null); if (r == ContentDialogResult.None) return;
         if (!found || r == ContentDialogResult.Secondary) { if (await PickFolderAsync() is not { } f) return; dir = f; }
         await over.InfoAsync("Import from Notepad++", ImportNpp(dir)); if (over is PreferencesWindow p && !p.IsClosed) p.Close();
     }

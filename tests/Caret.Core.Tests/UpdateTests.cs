@@ -8,15 +8,15 @@ namespace Caret.Core.Tests;
 
 public class UpdateTests
 {
-    const string Base = "https://github.com/JamesNMartin/Caret/releases/download/v1.2.0/", Setup = "Caret-1.2.0-x64-Setup.exe", Sums = "SHA256SUMS.txt"; static readonly string A = new('a', 64), B = new('B', 64);
-    static readonly string[] All = ["Caret-1.2.0-arm64-Portable.zip", "Caret-1.2.0-arm64-Setup.exe", "Caret-1.2.0-x64-Portable.zip", Setup, Sums];
+    const string Base = "https://github.com/JamesNMartin/Caret/releases/download/v1.2.0/", Setup = "Bracepad-1.2.0-x64-Setup.exe", Sums = "SHA256SUMS.txt"; static readonly string A = new('a', 64), B = new('B', 64);
+    static readonly string[] All = ["Bracepad-1.2.0-arm64-Portable.zip", "Bracepad-1.2.0-arm64-Setup.exe", "Bracepad-1.2.0-x64-Portable.zip", Setup, Sums];
     static string Feed(IEnumerable<string> names, string from = Base, string tag = "v1.2.0") => JsonSerializer.Serialize(new { tag_name = tag, html_url = "https://github.com/page", assets = names.Select(n => new { name = n, browser_download_url = from + n }) });
     static UpdateOffer Read(string json, Architecture a = Architecture.X64) => UpdateOffer.Read(json, a);
 
     [Theory, InlineData(Architecture.X64, "x64"), InlineData(Architecture.Arm64, "arm64")]
     public void Takes_the_setup_of_the_architecture(Architecture a, string text)
     {
-        var o = Read(Feed(All), a); Assert.Equal((new Version(1, 2, 0), "https://github.com/page"), (o.Version, o.Page)); Assert.Equal(new UpdatePackage($"Caret-1.2.0-{text}-Setup.exe", new($"{Base}Caret-1.2.0-{text}-Setup.exe"), new(Base + Sums)), o.Package);
+        var o = Read(Feed(All), a); Assert.Equal((new Version(1, 2, 0), "https://github.com/page"), (o.Version, o.Page)); Assert.Equal(new UpdatePackage($"Bracepad-1.2.0-{text}-Setup.exe", new($"{Base}Bracepad-1.2.0-{text}-Setup.exe"), new(Base + Sums)), o.Package);
     }
     [Fact] public void Other_architectures_have_no_package() => Assert.Null(Read(Feed(All), Architecture.X86).Package);
     [Fact] public void A_missing_file_leaves_only_the_page() { Assert.Null(Read(Feed(All.Where(n => n != Setup))).Package); Assert.Null(Read(Feed(All.Where(n => n != Sums))).Package); Assert.Null(Read(Feed([])).Package); }
@@ -28,7 +28,7 @@ public class UpdateTests
 
     [Fact] public void Reads_the_checksum_of_the_exact_name()
     {
-        var sums = $"{A}  Caret-1.2.0-x64-Portable.zip\n{A}  old-{Setup}\n{B}  {Setup}\n"; Assert.Equal(Convert.FromHexString(B), UpdateOffer.Checksum(sums, Setup)); Assert.Equal(Convert.FromHexString(B), UpdateOffer.Checksum(sums.Replace("\n", "\r\n").Replace("  ", " *"), Setup));
+        var sums = $"{A}  Bracepad-1.2.0-x64-Portable.zip\n{A}  old-{Setup}\n{B}  {Setup}\n"; Assert.Equal(Convert.FromHexString(B), UpdateOffer.Checksum(sums, Setup)); Assert.Equal(Convert.FromHexString(B), UpdateOffer.Checksum(sums.Replace("\n", "\r\n").Replace("  ", " *"), Setup));
     }
     [Fact] public void An_unclear_checksum_is_none()
     {

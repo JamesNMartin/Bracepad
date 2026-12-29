@@ -4,6 +4,10 @@ using System.IO.Compression;
 using System.Runtime.InteropServices;
 
 // Unpacks Bracepad into a temporary folder, lets it install itself from there, and cleans up.
+// Update Bracepad adds "--update <process id> --page <address>" to --silent and --folder: setup then waits for that Bracepad
+// to end, tells the user when something fails, and opens Bracepad again.
+var caret = Value("--update") is { } id && int.TryParse(id, out var number) ? Find(number) : null;   // first, before the number can go to another process
+var updating = Value("--update") != null;
 var folder = Directory.CreateTempSubdirectory("Bracepad-Setup-").FullName;
 try
 {
@@ -33,7 +37,13 @@ try
 catch (Exception ex) when (ex is IOException or InvalidDataException or UnauthorizedAccessException or Win32Exception)
 {
     // Nothing of WinUI is available before the app is unpacked.
-    if (!args.Contains("--silent"))
+    if (updating)
+    {
+        caret?.WaitForExit(60000);
+        OfferPage(ex.Message);
+        Reopen();
+    }
+    else if (!args.Contains("--silent"))
         _ = MessageBox(0, ex.Message, "Bracepad Setup", 0x10);
     return 1;
 }
@@ -73,7 +83,7 @@ void OfferPage(string problem)
 {
     var page = Value("--page");
     var known = Uri.TryCreate(page, UriKind.Absolute, out var address) && address.Scheme == "https";
-    var answer = MessageBox(0, $"Caret could not be updated.\n\n{problem}{(known ? "\n\nOpen the download page?" : "")}", "Caret Setup", known ? 0x10014u : 0x10010u);
+    var answer = MessageBox(0, $"Bracepad could not be updated.\n\n{problem}{(known ? "\n\nOpen the download page?" : "")}", "Bracepad Setup", known ? 0x10014u : 0x10010u);
     if (known && answer == 6)
         TryStart(new ProcessStartInfo(address!.AbsoluteUri) { UseShellExecute = true });
 }
@@ -82,7 +92,7 @@ void Reopen()
 {
     if (Value("--folder") is not { } target)
         return;
-    var start = new ProcessStartInfo(Path.Combine(target, "Caret.exe")) { WorkingDirectory = target };
+    var start = new ProcessStartInfo(Path.Combine(target, "Bracepad.exe")) { WorkingDirectory = target };
     foreach (var argument in args.Where(a => a.StartsWith("-settingsDir=", StringComparison.Ordinal)))
         start.ArgumentList.Add(argument);
     TryStart(start);
@@ -96,7 +106,7 @@ static void TryStart(ProcessStartInfo start)
     }
     catch (Exception ex) when (ex is Win32Exception or InvalidOperationException or IOException)
     {
-        _ = MessageBox(0, ex.Message, "Caret Setup", 0x10);
+        _ = MessageBox(0, ex.Message, "Bracepad Setup", 0x10);
     }
 }
 

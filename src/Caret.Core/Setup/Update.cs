@@ -6,7 +6,7 @@ namespace Caret.Core;
 /// <summary>The setup program of a release that fits this computer, and the list with its checksum.</summary>
 public sealed record UpdatePackage(string Name, Uri Setup, Uri Sums);
 
-/// <summary>What an update feed offers. Package is null when Caret can't install it by itself and only the page helps.</summary>
+/// <summary>What an update feed offers. Package is null when Bracepad can't install it by itself and only the page helps.</summary>
 public sealed record UpdateOffer(Version Version, string Page, UpdatePackage? Package)
 {
     /// <summary>Reads GitHub's "releases/latest", or {"version":"1.2.0","url":"https://…"}, which never has a package.</summary>
@@ -22,7 +22,7 @@ public sealed record UpdateOffer(Version Version, string Page, UpdatePackage? Pa
         // The names that package.ps1 and build.yml give the files.
         var arch = architecture switch { Architecture.X64 => "x64", Architecture.Arm64 => "arm64", _ => null };
         if (arch == null || !root.TryGetProperty("assets", out var assets) || assets.ValueKind != JsonValueKind.Array) return null;
-        var name = $"Caret-{version}-{arch}-Setup.exe"; return Find(name) is { } setup && Find("SHA256SUMS.txt") is { } sums ? new(name, setup, sums) : null;
+        var name = $"Bracepad-{version}-{arch}-Setup.exe"; return Find(name) is { } setup && Find("SHA256SUMS.txt") is { } sums ? new(name, setup, sums) : null;
 
         Uri? Find(string wanted)
         {
