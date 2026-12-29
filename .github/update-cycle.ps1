@@ -23,7 +23,7 @@ $cert = New-SelfSignedCertificate -DnsName localhost -CertStoreLocation Cert:\Lo
 $pem = "$env:RUNNER_TEMP/cert"; New-Item -ItemType Directory -Force $pem | Out-Null
 $key = [Security.Cryptography.X509Certificates.RSACertificateExtensions]::GetRSAPrivateKey($cert)
 Set-Content "$pem/s.pem" ($cert.ExportCertificatePem() + "`n" + $key.ExportPkcs8PrivateKeyPem())
-Export-Certificate $cert -FilePath "$pem/s.cer" | Out-Null; Import-Certificate "$pem/s.cer" -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
+Export-Certificate -Cert $cert -FilePath "$pem/s.cer" | Out-Null; Import-Certificate "$pem/s.cer" -CertStoreLocation Cert:\LocalMachine\Root | Out-Null
 $name = 'Caret-0.9.2-x64-Setup.exe'; Copy-Item "artifacts/$name" $web; $good = "$((Get-FileHash "$web/$name").Hash.ToLowerInvariant())  $name`n"
 @{ tag_name = 'v0.9.2'; html_url = 'https://localhost:8443/page.html'; assets = @($name, 'SHA256SUMS.txt' | ForEach-Object { @{ name = $_; browser_download_url = "https://localhost:8443/$_" } }) } | ConvertTo-Json -Depth 5 | Set-Content "$web/feed.json"; Set-Content "$web/page.html" 'page'
 Set-Content "$pem/serve.py" "import http.server,ssl,functools,sys`nh=http.server.ThreadingHTTPServer(('localhost',8443),functools.partial(http.server.SimpleHTTPRequestHandler,directory=sys.argv[1]))`nc=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER);c.load_cert_chain(sys.argv[2]);h.socket=c.wrap_socket(h.socket,server_side=True);h.serve_forever()"
