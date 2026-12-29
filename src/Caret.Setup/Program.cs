@@ -83,7 +83,7 @@ void OfferPage(string problem)
 {
     var page = Value("--page");
     var known = Uri.TryCreate(page, UriKind.Absolute, out var address) && address.Scheme == "https";
-    var answer = MessageBox(0, $"Caret could not be updated.\n\n{problem}{(known ? "\n\nOpen the download page?" : "")}", "Caret Setup", known ? 0x14u : 0x10u);
+    var answer = MessageBox(0, $"Caret could not be updated.\n\n{problem}{(known ? "\n\nOpen the download page?" : "")}", "Caret Setup", known ? 0x10014u : 0x10010u);
     if (known && answer == 6)
         TryStart(new ProcessStartInfo(address!.AbsoluteUri) { UseShellExecute = true });
 }
