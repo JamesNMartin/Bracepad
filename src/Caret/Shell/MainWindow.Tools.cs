@@ -92,10 +92,86 @@ public sealed partial class MainWindow
         if (Feed == "") { if (await DialogAsync("Update Caret", "Caret has no update feed set, so it can't look for new versions. A feed is a web address that returns JSON such as {\"version\":\"1.2.0\",\"url\":\"https://…\"}.\n\nYou can set one in Preferences › MISC.", "Open Preferences", null, "Close") == ContentDialogResult.Primary) new PreferencesWindow(this, "MISC.").Show(); return; }
         try
         {
-            if (!Uri.TryCreate(Feed, UriKind.Absolute, out var feed) || feed.Scheme != "https") throw new InvalidDataException("The update feed has to be an https address."); using var h = new HttpClient(new HttpClientHandler { Proxy = S.UpdateProxy != "" ? new System.Net.WebProxy(S.UpdateProxy) : null, UseProxy = true }) { Timeout = TimeSpan.FromSeconds(15) }; h.DefaultRequestHeaders.UserAgent.ParseAdd("Caret"); using var j = System.Text.Json.JsonDocument.Parse(await h.GetStringAsync(feed)); var root = j.RootElement; bool git = root.TryGetProperty("tag_name", out _); var v = System.Version.Parse(root.GetProperty(git ? "tag_name" : "version").GetString()!.TrimStart('v')); var url = root.GetProperty(git ? "html_url" : "url").GetString()!;
-            if (v <= System.Version.Parse(Version)) { if (!quiet) await InfoAsync("Update Caret", $"Caret {Version} is the latest version."); } else if (await ConfirmAsync("Update Caret", $"Caret {v} is available; you have {Version}. Open the download page?", "Open")) { if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https") OpenUrl(url); else await InfoAsync("Update Caret", "The feed gave an address that isn't https, so it was not opened."); }
+            if (!Uri.TryCreate(Feed, UriKind.Absolute, out var feed) || feed.Scheme != "https") throw new InvalidDataException("The update feed has to be an https address.");
+            UpdateOffer offer; using (var h = UpdateClient()) offer = UpdateOffer.Read(await h.GetStringAsync(feed), RuntimeInformation.ProcessArchitecture);
+            if (offer.Version <= System.Version.Parse(Version)) { if (!quiet) await InfoAsync("Update Caret", $"Caret {Version} is the latest version."); return; }
+            var news = $"Caret {offer.Version} is available; you have {Version}.";
+            // A portable copy, or one built from the source, is not what the setup program would update.
+            if (offer.Package is not { } package || AppPaths.Portable || !new Installation().IsAt(AppPaths.Exe)) { if (await ConfirmAsync("Update Caret", news + " Open the download page?", "Open")) await OpenUpdatePageAsync(offer.Page); return; }
+            switch (await DialogAsync("Update Caret", news + "\n\nCaret can download and install it now. It then closes, asking about unsaved work as usual, and opens again.", "Install", "Open download page"))
+            {
+                case ContentDialogResult.Primary: await InstallUpdateAsync(offer.Page, package); break;
+                case ContentDialogResult.Secondary: await OpenUpdatePageAsync(offer.Page); break;
+            }
         }
         catch (Exception e) when (e is HttpRequestException or TaskCanceledException or System.Text.Json.JsonException or KeyNotFoundException or FormatException or ArgumentException or InvalidDataException or InvalidOperationException) { if (!quiet) await InfoAsync("Update Caret", "The update check failed.\n\n" + e.Message); else App.Log(e.Message); }
+    }
+    static HttpClient UpdateClient() { var h = new HttpClient(new HttpClientHandler { Proxy = S.UpdateProxy != "" ? new System.Net.WebProxy(S.UpdateProxy) : null, UseProxy = true }) { Timeout = TimeSpan.FromSeconds(15) }; h.DefaultRequestHeaders.UserAgent.ParseAdd("Caret"); return h; }
+    async Task OpenUpdatePageAsync(string url) { if (Uri.TryCreate(url, UriKind.Absolute, out var u) && u.Scheme == "https") OpenUrl(url); else await InfoAsync("Update Caret", "The feed gave an address that isn't https, so it was not opened."); }
+
+    const string UpdateFolder = "Caret-Update-";
+    /// <summary>Downloads and checks the setup program, then exits. Setup waits for that, updates this folder and opens Caret again.</summary>
+    async Task InstallUpdateAsync(string page, UpdatePackage package)
+    {
+        string? problem = null; DirectoryInfo? folder = null; FileStream? setup = null; bool started = false;
+        try
+        {
+            if (OthersRun()) problem = "Another Caret window is open from the same folder. Close it, then choose Update Caret again.";
+            else
+            {
+                folder = Directory.CreateTempSubdirectory(UpdateFolder); setup = await DownloadUpdateAsync(package, System.IO.Path.Combine(folder.FullName, package.Name)); if (setup == null) return;   // cancelled
+                await ExitAsync(() => { problem = StartUpdate(setup.Name, page); return started = problem == null; });
+            }
+        }
+        catch (Exception e) when (e is HttpRequestException or OperationCanceledException or IOException or UnauthorizedAccessException or InvalidDataException or InvalidOperationException) { problem = e is OperationCanceledException ? "The download took too long." : e.Message; }
+        finally { setup?.Dispose(); if (!started && folder != null) try { folder.Delete(true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { App.Log(e.Message); } }
+        if (problem == null) return; App.Log("Update: " + problem); if (await ConfirmAsync("Update Caret", $"The update was not installed.\n\n{problem}\n\nOpen the download page instead?", "Open")) await OpenUpdatePageAsync(page);
+    }
+    static bool OthersRun() { try { Installation.ThrowIfRunning(AppPaths.Exe); return false; } catch (IOException) { return true; } }
+    /// <summary>Returns the file only when its checksum is right, open so that nothing can change it, or null when the user cancels.</summary>
+    async Task<FileStream?> DownloadUpdateAsync(UpdatePackage package, string path)
+    {
+        using var cancel = new CancellationTokenSource(); var bar = new ProgressBar { Maximum = 1, IsIndeterminate = true, MinWidth = 320 }; Task<FileStream>? work = null;
+        // The download starts once the dialog shows, so that it can always close the dialog at its end.
+        await DialogAsync("Update Caret", Ui_.Stack(12, Ui_.Text($"Downloading {package.Name}…"), bar), null, def: ContentDialogButton.Close, init: d => d.Opened += async (_, _) =>
+        {
+            var progress = new Progress<double>(v => { bar.IsIndeterminate = false; bar.Value = v; }); work = Task.Run(() => FetchAsync(package, path, progress, cancel.Token)); try { await work; } catch (Exception) { }   // reported below
+            d.Hide();
+        });
+        bool done = work?.IsCompleted == true; cancel.Cancel(); if (work == null) return null; if (done) return await work;
+        try { (await work).Dispose(); } catch (Exception e) { App.Log("Update: " + e.Message); } return null;
+    }
+    static async Task<FileStream> FetchAsync(UpdatePackage package, string path, IProgress<double> progress, CancellationToken cancel)
+    {
+        using var h = UpdateClient(); var checksum = UpdateOffer.Checksum(await h.GetStringAsync(package.Sums, cancel), package.Name) ?? throw new InvalidDataException($"{System.IO.Path.GetFileName(package.Sums.LocalPath)} has no checksum for {package.Name}.");
+        using (var answer = await h.GetAsync(package.Setup, HttpCompletionOption.ResponseHeadersRead, cancel))
+        {
+            answer.EnsureSuccessStatusCode(); var size = answer.Content.Headers.ContentLength; using var from = await answer.Content.ReadAsStreamAsync(cancel); using var to = new FileStream(path, FileMode.CreateNew, FileAccess.Write, FileShare.None);
+            // The client's own time limit ends with the headers. This one is for each piece.
+            using var stalled = CancellationTokenSource.CreateLinkedTokenSource(cancel); var buffer = new byte[1 << 17]; long done = 0; int shown = 0;
+            while (true)
+            {
+                stalled.CancelAfter(TimeSpan.FromSeconds(60)); int n = await from.ReadAsync(buffer, stalled.Token); if (n == 0) break; await to.WriteAsync(buffer.AsMemory(0, n), cancel); done += n;
+                if (size > 0 && (int)(done * 100 / size.Value) is var percent && percent != shown) { shown = percent; progress.Report(percent / 100.0); }
+            }
+        }
+        // Checked through the handle that stays open until setup runs, so the file that runs is the file that was checked.
+        var file = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
+        try { if (!UpdateOffer.Matches(file, checksum)) throw new InvalidDataException($"The checksum of {package.Name} is wrong, so it was not run."); cancel.ThrowIfCancellationRequested(); return file; } catch { file.Dispose(); throw; }
+    }
+    /// <summary>Returns what went wrong, or null.</summary>
+    static string? StartUpdate(string setup, string page)
+    {
+        if (OthersRun()) return "Another Caret window was opened from the same folder. Close it, then choose Update Caret again.";
+        var start = new ProcessStartInfo(setup) { WorkingDirectory = System.IO.Path.GetDirectoryName(setup) }; foreach (var a in new[] { "--silent", "--folder", System.IO.Path.TrimEndingDirectorySeparator(AppPaths.Exe), "--update", Environment.ProcessId.ToString(System.Globalization.CultureInfo.InvariantCulture), "--page", page }) start.ArgumentList.Add(a);
+        if (App.Args.SettingsDir is { } settings) start.ArgumentList.Add("-settingsDir=" + settings);
+        try { Outside.Start(start)?.Dispose(); return null; } catch (System.ComponentModel.Win32Exception e) { return e.Message; }
+    }
+    /// <summary>A setup program can't delete itself, so the next start does. One in use stays.</summary>
+    static void DeleteOldUpdates()
+    {
+        Thread.Sleep(15000);   // after an update, setup ends a moment later than Caret starts
+        try { foreach (var d in Directory.GetDirectories(System.IO.Path.GetTempPath(), UpdateFolder + "*")) try { Directory.Delete(d, true); } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { } } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { }
     }
     void GhostType(CommandLine a)
     {

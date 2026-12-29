@@ -202,12 +202,13 @@ public sealed partial class MainWindow
         v.Tabs.Refresh(true); if (gone) { if (!b.IsUntitled) { _closedStack.Add(b.Path); if (!_closing) AddRecent(b.Path); } DropBackup(b); _worker.ReleaseDocument(b.Doc); b.Doc = 0; NotifyPlugins(p => p.FileClosed(b.FullName)); } if (!_closing) { UpdateAll(); ActiveChanged(); DocsChanged(); Active.FocusEditor(); }
     }
     void RemoveDoc(DocBuffer b) { foreach (var v in Views) if (v.Docs.Contains(b)) RemoveFrom(b, v); }
-    async Task ExitAsync()
+    /// <summary>Asks about unsaved work, then ends Caret. Just before that, ready may still say no.</summary>
+    async Task ExitAsync(Func<bool>? ready = null)
     {
         if (_closing) return; bool keep = S.RememberSession && S.SnapshotBackup && !App.Args.NoSession && App.FirstInstance;
         if (!keep) foreach (var d in AllDocs.ToList()) if (!await MaySaveAsync(d)) return;
         if (keep && !await SnapshotNowAsync(true)) { if (!await ConfirmAsync("Exit", "Unsaved documents could not be backed up. Exit anyway and lose them?", "Exit")) return; }
-        if (!await ProjectsMayCloseAsync()) return;
+        if (!await ProjectsMayCloseAsync() || ready?.Invoke() == false) return;
         _closing = true; StopTimers(); if (!App.Args.NoSession && App.FirstInstance) { if (S.RememberSession) SaveSession(); foreach (var d in AllDocs.Where(d => !d.IsUntitled && !S.RememberSession)) S.RecentFiles.Insert(0, d.Path); S.RecentFiles = [.. S.RecentFiles.Distinct(StringComparer.OrdinalIgnoreCase).Take(30)]; }
         S.WorkspaceFolders = [.. Workspace.Roots]; NotifyPlugins(p => p.Shutdown()); RemoveTray(); App.SaveSettings(); foreach (var w in All.ToArray()) if (w != this) w.Close();
         Environment.Exit(0);   // the editor control keeps the process alive after its window closes
