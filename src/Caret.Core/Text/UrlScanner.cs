@@ -1,5 +1,6 @@
 namespace Caret.Core;
 
+// Follows the URL functions of Notepad_plus.cpp in Notepad++, Copyright (C) Don HO, GPL-3.0-or-later. Rewritten in C# and changed in December 2026.
 /// <summary>Clickable link detection with the same rules as Notepad++.</summary>
 public static class UrlScanner
 {

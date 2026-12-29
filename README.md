@@ -81,4 +81,4 @@ Set `CaretIcon` in `src/Caret/Caret.csproj` to `braces`, `carrot`, `keycap`, `pa
 
 ## Licence
 
-GPL-3.0-or-later, because Caret includes data files from Notepad++. See `LICENSE` and `NOTICE.md`.
+GPL-3.0-or-later, because Caret includes data files and some code from Notepad++. See `LICENSE` and `NOTICE.md`.
