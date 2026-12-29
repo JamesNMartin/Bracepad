@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="freebasic" id="freebasic" commentExpr="/'.*?'/|'[^\n]*">
+      <function mainExpr="^[ \t]*(?:(?:private|public|static)\s+)*(?:sub|function|constructor|destructor|property|operator)\s+[\w.]+">
+        <functionName>
+          <nameExpr expr="[\w.]+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

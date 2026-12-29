@@ -1,877 +1,1274 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
-	<AutoComplete>
-		<KeyWord name="::after" />
-		<KeyWord name="::backdrop" />
-		<KeyWord name="::before" />
-		<KeyWord name="::file-selector-button" />
-		<KeyWord name="::first-letter" />
-		<KeyWord name="::first-line" />
-		<KeyWord name="::grammar-error" />
-		<KeyWord name="::highlight()" />
-		<KeyWord name="::marker" />
-		<KeyWord name="::placeholder" />
-		<KeyWord name="::selection" />
-		<KeyWord name="::spelling-error" />
-		<KeyWord name="::view-transition" />
-		<KeyWord name="::view-transition-group" />
-		<KeyWord name="::view-transition-image-pair" />
-		<KeyWord name="::view-transition-new" />
-		<KeyWord name="::view-transition-old" />
-		<KeyWord name=":active" />
-		<KeyWord name=":after" />
-		<KeyWord name=":any-link" />
-		<KeyWord name=":auto-fill" />
-		<KeyWord name=":before" />
-		<KeyWord name=":checked" />
-		<KeyWord name=":default" />
-		<KeyWord name=":defined" />
-		<KeyWord name=":dir()" />
-		<KeyWord name=":disabled" />
-		<KeyWord name=":empty" />
-		<KeyWord name=":enabled" />
-		<KeyWord name=":first" />
-		<KeyWord name=":first-child" />
-		<KeyWord name=":first-letter" />
-		<KeyWord name=":first-line" />
-		<KeyWord name=":first-of-type" />
-		<KeyWord name=":focus" />
-		<KeyWord name=":focus-visible" />
-		<KeyWord name=":focus-within" />
-		<KeyWord name=":fullscreen" />
-		<KeyWord name=":has()" />
-		<KeyWord name=":hover" />
-		<KeyWord name=":in-range" />
-		<KeyWord name=":indeterminate" />
-		<KeyWord name=":invalid" />
-		<KeyWord name=":is()" />
-		<KeyWord name=":lang" />
-		<KeyWord name=":lang()" />
-		<KeyWord name=":last-child" />
-		<KeyWord name=":last-of-type" />
-		<KeyWord name=":left" />
-		<KeyWord name=":link" />
-		<KeyWord name=":modal" />
-		<KeyWord name=":not()" />
-		<KeyWord name=":nth-child()" />
-		<KeyWord name=":nth-last-child()" />
-		<KeyWord name=":nth-last-of-type()" />
-		<KeyWord name=":nth-of-type()" />
-		<KeyWord name=":only-child" />
-		<KeyWord name=":only-of-type" />
-		<KeyWord name=":optional" />
-		<KeyWord name=":out-of-range" />
-		<KeyWord name=":placeholder-shown" />
-		<KeyWord name=":popover-open" />
-		<KeyWord name=":read-only" />
-		<KeyWord name=":read-write" />
-		<KeyWord name=":required" />
-		<KeyWord name=":right" />
-		<KeyWord name=":root" />
-		<KeyWord name=":scope" />
-		<KeyWord name=":state()" />
-		<KeyWord name=":target" />
-		<KeyWord name=":user-invalid" />
-		<KeyWord name=":user-valid" />
-		<KeyWord name=":valid" />
-		<KeyWord name=":visited" />
-		<KeyWord name=":where()" />
-		<KeyWord name="@charset" />
-		<KeyWord name="@container" />
-		<KeyWord name="@counter-style" />
-		<KeyWord name="@font-face" />
-		<KeyWord name="@font-palette-values" />
-		<KeyWord name="@import" />
-		<KeyWord name="@keyframes" />
-		<KeyWord name="@layer" />
-		<KeyWord name="@media" />
-		<KeyWord name="@namespace" />
-		<KeyWord name="@page" />
-		<KeyWord name="@property" />
-		<KeyWord name="@scope" />
-		<KeyWord name="@starting-style" />
-		<KeyWord name="@supports" />
-		<KeyWord name="ActiveBorder" />
-		<KeyWord name="ActiveCaption" />
-		<KeyWord name="AppWorkspace" />
-		<KeyWord name="ButtonFace" />
-		<KeyWord name="ButtonHighlight" />
-		<KeyWord name="ButtonShadow" />
-		<KeyWord name="ButtonText" />
-		<KeyWord name="CaptionText" />
-		<KeyWord name="GrayText" />
-		<KeyWord name="Highlight" />
-		<KeyWord name="HighlightText" />
-		<KeyWord name="InactiveBorder" />
-		<KeyWord name="InactiveCaption" />
-		<KeyWord name="InactiveCaptionText" />
-		<KeyWord name="InfoBackground" />
-		<KeyWord name="InfoText" />
-		<KeyWord name="MenuText" />
-		<KeyWord name="Scrollbar" />
-		<KeyWord name="ThreeDDarkShadow" />
-		<KeyWord name="ThreeDFace" />
-		<KeyWord name="ThreeDHighlight" />
-		<KeyWord name="ThreeDLightShadow" />
-		<KeyWord name="ThreeDShadow" />
-		<KeyWord name="Window" />
-		<KeyWord name="WindowFrame" />
-		<KeyWord name="WindowText" />
-		<KeyWord name="above" />
-		<KeyWord name="absolute" />
-		<KeyWord name="accent-color" />
-		<KeyWord name="additive-symbols" />
-		<KeyWord name="align-content" />
-		<KeyWord name="align-items" />
-		<KeyWord name="align-self" />
-		<KeyWord name="all" />
-		<KeyWord name="always" />
-		<KeyWord name="animation" />
-		<KeyWord name="animation-delay" />
-		<KeyWord name="animation-delay-end" />
-		<KeyWord name="animation-delay-start" />
-		<KeyWord name="animation-direction" />
-		<KeyWord name="animation-duration" />
-		<KeyWord name="animation-fill-mode" />
-		<KeyWord name="animation-iteration-count" />
-		<KeyWord name="animation-name" />
-		<KeyWord name="animation-play-state" />
-		<KeyWord name="animation-range" />
-		<KeyWord name="animation-range-end" />
-		<KeyWord name="animation-range-start" />
-		<KeyWord name="animation-timing-function" />
-		<KeyWord name="aqua" />
-		<KeyWord name="armenian" />
-		<KeyWord name="aspect-ratio" />
-		<KeyWord name="attr" />
-		<KeyWord name="auto" />
-		<KeyWord name="avoid" />
-		<KeyWord name="azimuth" />
-		<KeyWord name="backdrop-filter" />
-		<KeyWord name="backface-visibility" />
-		<KeyWord name="background" />
-		<KeyWord name="background-attachment" />
-		<KeyWord name="background-blend-mode" />
-		<KeyWord name="background-clip" />
-		<KeyWord name="background-color" />
-		<KeyWord name="background-image" />
-		<KeyWord name="background-origin" />
-		<KeyWord name="background-position" />
-		<KeyWord name="background-position-x" />
-		<KeyWord name="background-position-y" />
-		<KeyWord name="background-repeat" />
-		<KeyWord name="background-size" />
-		<KeyWord name="baseline" />
-		<KeyWord name="behind" />
-		<KeyWord name="below" />
-		<KeyWord name="bidi-override" />
-		<KeyWord name="black" />
-		<KeyWord name="bleed" />
-		<KeyWord name="blink" />
-		<KeyWord name="block" />
-		<KeyWord name="block-size" />
-		<KeyWord name="blue" />
-		<KeyWord name="bold" />
-		<KeyWord name="bolder" />
-		<KeyWord name="border" />
-		<KeyWord name="border-block" />
-		<KeyWord name="border-block-color" />
-		<KeyWord name="border-block-end" />
-		<KeyWord name="border-block-end-color" />
-		<KeyWord name="border-block-end-style" />
-		<KeyWord name="border-block-end-width" />
-		<KeyWord name="border-block-start" />
-		<KeyWord name="border-block-start-color" />
-		<KeyWord name="border-block-start-style" />
-		<KeyWord name="border-block-start-width" />
-		<KeyWord name="border-block-style" />
-		<KeyWord name="border-block-width" />
-		<KeyWord name="border-bottom" />
-		<KeyWord name="border-bottom-color" />
-		<KeyWord name="border-bottom-left-radius" />
-		<KeyWord name="border-bottom-right-radius" />
-		<KeyWord name="border-bottom-style" />
-		<KeyWord name="border-bottom-width" />
-		<KeyWord name="border-collapse" />
-		<KeyWord name="border-color" />
-		<KeyWord name="border-end-end-radius" />
-		<KeyWord name="border-end-start-radius" />
-		<KeyWord name="border-image" />
-		<KeyWord name="border-image-outset" />
-		<KeyWord name="border-image-repeat" />
-		<KeyWord name="border-image-slice" />
-		<KeyWord name="border-image-source" />
-		<KeyWord name="border-image-width" />
-		<KeyWord name="border-inline" />
-		<KeyWord name="border-inline-color" />
-		<KeyWord name="border-inline-end" />
-		<KeyWord name="border-inline-end-color" />
-		<KeyWord name="border-inline-end-style" />
-		<KeyWord name="border-inline-end-width" />
-		<KeyWord name="border-inline-start" />
-		<KeyWord name="border-inline-start-color" />
-		<KeyWord name="border-inline-start-style" />
-		<KeyWord name="border-inline-start-width" />
-		<KeyWord name="border-inline-style" />
-		<KeyWord name="border-inline-width" />
-		<KeyWord name="border-left" />
-		<KeyWord name="border-left-color" />
-		<KeyWord name="border-left-style" />
-		<KeyWord name="border-left-width" />
-		<KeyWord name="border-radius" />
-		<KeyWord name="border-right" />
-		<KeyWord name="border-right-color" />
-		<KeyWord name="border-right-style" />
-		<KeyWord name="border-right-width" />
-		<KeyWord name="border-spacing" />
-		<KeyWord name="border-start-end-radius" />
-		<KeyWord name="border-start-start-radius" />
-		<KeyWord name="border-style" />
-		<KeyWord name="border-top" />
-		<KeyWord name="border-top-color" />
-		<KeyWord name="border-top-left-radius" />
-		<KeyWord name="border-top-right-radius" />
-		<KeyWord name="border-top-style" />
-		<KeyWord name="border-top-width" />
-		<KeyWord name="border-width" />
-		<KeyWord name="both" />
-		<KeyWord name="bottom" />
-		<KeyWord name="box-decoration-break" />
-		<KeyWord name="box-reflect" />
-		<KeyWord name="box-shadow" />
-		<KeyWord name="box-sizing" />
-		<KeyWord name="break-after" />
-		<KeyWord name="break-before" />
-		<KeyWord name="break-inside" />
-		<KeyWord name="capitalize" />
-		<KeyWord name="caption" />
-		<KeyWord name="caption-side" />
-		<KeyWord name="caret-color" />
-		<KeyWord name="center" />
-		<KeyWord name="center-left" />
-		<KeyWord name="center-right" />
-		<KeyWord name="circle" />
-		<KeyWord name="cjk-ideographic" />
-		<KeyWord name="clear" />
-		<KeyWord name="clip" />
-		<KeyWord name="clip-path" />
-		<KeyWord name="clip-rule" />
-		<KeyWord name="close-quote" />
-		<KeyWord name="code" />
-		<KeyWord name="collapse" />
-		<KeyWord name="color" />
-		<KeyWord name="color-adjust" />
-		<KeyWord name="color-interpolation-filters" />
-		<KeyWord name="color-scheme" />
-		<KeyWord name="column-count" />
-		<KeyWord name="column-fill" />
-		<KeyWord name="column-gap" />
-		<KeyWord name="column-rule" />
-		<KeyWord name="column-rule-color" />
-		<KeyWord name="column-rule-style" />
-		<KeyWord name="column-rule-width" />
-		<KeyWord name="column-span" />
-		<KeyWord name="column-width" />
-		<KeyWord name="columns" />
-		<KeyWord name="compact" />
-		<KeyWord name="condensed" />
-		<KeyWord name="contain" />
-		<KeyWord name="container" />
-		<KeyWord name="container-name" />
-		<KeyWord name="container-type" />
-		<KeyWord name="content" />
-		<KeyWord name="continuous" />
-		<KeyWord name="counter-increment" />
-		<KeyWord name="counter-reset" />
-		<KeyWord name="counter-set" />
-		<KeyWord name="crop" />
-		<KeyWord name="cros" />
-		<KeyWord name="crosshair" />
-		<KeyWord name="cue" />
-		<KeyWord name="cue-after" />
-		<KeyWord name="cue-before" />
-		<KeyWord name="cursor" />
-		<KeyWord name="decimal" />
-		<KeyWord name="decimal-leading-zero" />
-		<KeyWord name="default" />
-		<KeyWord name="deg" />
-		<KeyWord name="digits" />
-		<KeyWord name="direction" />
-		<KeyWord name="disc" />
-		<KeyWord name="display" />
-		<KeyWord name="e-resize" />
-		<KeyWord name="elevation" />
-		<KeyWord name="em" />
-		<KeyWord name="embed" />
-		<KeyWord name="empty-cells" />
-		<KeyWord name="enable-background" />
-		<KeyWord name="ex" />
-		<KeyWord name="expanded" />
-		<KeyWord name="extra-condensed" />
-		<KeyWord name="extra-expanded" />
-		<KeyWord name="fallback" />
-		<KeyWord name="far-left" />
-		<KeyWord name="far-right" />
-		<KeyWord name="fast" />
-		<KeyWord name="faster" />
-		<KeyWord name="fill" />
-		<KeyWord name="fill-opacity" />
-		<KeyWord name="fill-rule" />
-		<KeyWord name="filter" />
-		<KeyWord name="fixed" />
-		<KeyWord name="flex" />
-		<KeyWord name="flex-basis" />
-		<KeyWord name="flex-direction" />
-		<KeyWord name="flex-flow" />
-		<KeyWord name="flex-grow" />
-		<KeyWord name="flex-shrink" />
-		<KeyWord name="flex-wrap" />
-		<KeyWord name="float" />
-		<KeyWord name="flood-color" />
-		<KeyWord name="flood-opacity" />
-		<KeyWord name="font" />
-		<KeyWord name="font-display" />
-		<KeyWord name="font-family" />
-		<KeyWord name="font-feature-settings" />
-		<KeyWord name="font-kerning" />
-		<KeyWord name="font-language-override" />
-		<KeyWord name="font-optical-sizing" />
-		<KeyWord name="font-size" />
-		<KeyWord name="font-size-adjust" />
-		<KeyWord name="font-stretch" />
-		<KeyWord name="font-style" />
-		<KeyWord name="font-synthesis" />
-		<KeyWord name="font-variant" />
-		<KeyWord name="font-variant-alternates" />
-		<KeyWord name="font-variant-caps" />
-		<KeyWord name="font-variant-east-asian" />
-		<KeyWord name="font-variant-ligatures" />
-		<KeyWord name="font-variant-numeric" />
-		<KeyWord name="font-variant-position" />
-		<KeyWord name="font-variation-settings" />
-		<KeyWord name="font-weight" />
-		<KeyWord name="fuchsia" />
-		<KeyWord name="gap" />
-		<KeyWord name="georgian" />
-		<KeyWord name="glyph-orientation-horizontal" />
-		<KeyWord name="glyph-orientation-vertical" />
-		<KeyWord name="grad" />
-		<KeyWord name="gray" />
-		<KeyWord name="green" />
-		<KeyWord name="grid" />
-		<KeyWord name="grid-area" />
-		<KeyWord name="grid-auto-columns" />
-		<KeyWord name="grid-auto-flow" />
-		<KeyWord name="grid-auto-rows" />
-		<KeyWord name="grid-column" />
-		<KeyWord name="grid-column-end" />
-		<KeyWord name="grid-column-gap" />
-		<KeyWord name="grid-column-start" />
-		<KeyWord name="grid-gap" />
-		<KeyWord name="grid-row" />
-		<KeyWord name="grid-row-end" />
-		<KeyWord name="grid-row-gap" />
-		<KeyWord name="grid-row-start" />
-		<KeyWord name="grid-template" />
-		<KeyWord name="grid-template-areas" />
-		<KeyWord name="grid-template-columns" />
-		<KeyWord name="grid-template-rows" />
-		<KeyWord name="hanging-punctuation" />
-		<KeyWord name="hebrew" />
-		<KeyWord name="height" />
-		<KeyWord name="help" />
-		<KeyWord name="hidden" />
-		<KeyWord name="hide" />
-		<KeyWord name="high" />
-		<KeyWord name="higher" />
-		<KeyWord name="hiragana" />
-		<KeyWord name="hiragana-iroha" />
-		<KeyWord name="hyphenate-character" />
-		<KeyWord name="hyphens" />
-		<KeyWord name="hz" />
-		<KeyWord name="icon" />
-		<KeyWord name="image-rendering" />
-		<KeyWord name="inherit" />
-		<KeyWord name="initial-letter" />
-		<KeyWord name="inline" />
-		<KeyWord name="inline-size" />
-		<KeyWord name="inline-table" />
-		<KeyWord name="inset" />
-		<KeyWord name="inset-block" />
-		<KeyWord name="inset-block-end" />
-		<KeyWord name="inset-block-start" />
-		<KeyWord name="inset-inline" />
-		<KeyWord name="inset-inline-end" />
-		<KeyWord name="inset-inline-start" />
-		<KeyWord name="inside" />
-		<KeyWord name="isolation" />
-		<KeyWord name="italic" />
-		<KeyWord name="justify" />
-		<KeyWord name="justify-content" />
-		<KeyWord name="justify-items" />
-		<KeyWord name="justify-self" />
-		<KeyWord name="katakana" />
-		<KeyWord name="katakana-iroha" />
-		<KeyWord name="khz" />
-		<KeyWord name="landscape" />
-		<KeyWord name="left" />
-		<KeyWord name="left-side" />
-		<KeyWord name="leftwards" />
-		<KeyWord name="letter-spacing" />
-		<KeyWord name="level" />
-		<KeyWord name="lighter" />
-		<KeyWord name="lime" />
-		<KeyWord name="line-break" />
-		<KeyWord name="line-height" />
-		<KeyWord name="line-through" />
-		<KeyWord name="list-item" />
-		<KeyWord name="list-style" />
-		<KeyWord name="list-style-image" />
-		<KeyWord name="list-style-position" />
-		<KeyWord name="list-style-type" />
-		<KeyWord name="loud" />
-		<KeyWord name="low" />
-		<KeyWord name="lower" />
-		<KeyWord name="lower-alpha" />
-		<KeyWord name="lower-greek" />
-		<KeyWord name="lower-latin" />
-		<KeyWord name="lower-roman" />
-		<KeyWord name="lowercase" />
-		<KeyWord name="ltr" />
-		<KeyWord name="margin" />
-		<KeyWord name="margin-block" />
-		<KeyWord name="margin-block-end" />
-		<KeyWord name="margin-block-start" />
-		<KeyWord name="margin-bottom" />
-		<KeyWord name="margin-inline" />
-		<KeyWord name="margin-inline-end" />
-		<KeyWord name="margin-inline-start" />
-		<KeyWord name="margin-left" />
-		<KeyWord name="margin-right" />
-		<KeyWord name="margin-top" />
-		<KeyWord name="marker" />
-		<KeyWord name="marker-end" />
-		<KeyWord name="marker-mid" />
-		<KeyWord name="marker-offset" />
-		<KeyWord name="marker-start" />
-		<KeyWord name="marks" />
-		<KeyWord name="maroon" />
-		<KeyWord name="mask" />
-		<KeyWord name="mask-clip" />
-		<KeyWord name="mask-composite" />
-		<KeyWord name="mask-image" />
-		<KeyWord name="mask-mode" />
-		<KeyWord name="mask-origin" />
-		<KeyWord name="mask-position" />
-		<KeyWord name="mask-repeat" />
-		<KeyWord name="mask-size" />
-		<KeyWord name="mask-type" />
-		<KeyWord name="max-block-size" />
-		<KeyWord name="max-height" />
-		<KeyWord name="max-inline-size" />
-		<KeyWord name="max-width" />
-		<KeyWord name="medium" />
-		<KeyWord name="menu" />
-		<KeyWord name="message-box" />
-		<KeyWord name="middle" />
-		<KeyWord name="min-block-size" />
-		<KeyWord name="min-height" />
-		<KeyWord name="min-inline-size" />
-		<KeyWord name="min-width" />
-		<KeyWord name="mix" />
-		<KeyWord name="mix-blend-mode" />
-		<KeyWord name="move" />
-		<KeyWord name="ms" />
-		<KeyWord name="n-resize" />
-		<KeyWord name="narrower" />
-		<KeyWord name="navy" />
-		<KeyWord name="ne-resize" />
-		<KeyWord name="no-close-quote" />
-		<KeyWord name="no-open-quote" />
-		<KeyWord name="no-repeat" />
-		<KeyWord name="none" />
-		<KeyWord name="normal" />
-		<KeyWord name="nowrap" />
-		<KeyWord name="nw-resize" />
-		<KeyWord name="object-fit" />
-		<KeyWord name="object-position" />
-		<KeyWord name="oblique" />
-		<KeyWord name="offset" />
-		<KeyWord name="offset-anchor" />
-		<KeyWord name="offset-distance" />
-		<KeyWord name="offset-path" />
-		<KeyWord name="offset-position" />
-		<KeyWord name="offset-rotate" />
-		<KeyWord name="olive" />
-		<KeyWord name="once" />
-		<KeyWord name="opacity" />
-		<KeyWord name="open-quote" />
-		<KeyWord name="order" />
-		<KeyWord name="orphans" />
-		<KeyWord name="outline" />
-		<KeyWord name="outline-color" />
-		<KeyWord name="outline-offset" />
-		<KeyWord name="outline-style" />
-		<KeyWord name="outline-width" />
-		<KeyWord name="outside" />
-		<KeyWord name="overflow" />
-		<KeyWord name="overflow-anchor" />
-		<KeyWord name="overflow-wrap" />
-		<KeyWord name="overflow-x" />
-		<KeyWord name="overflow-y" />
-		<KeyWord name="overline" />
-		<KeyWord name="overscroll-behavior" />
-		<KeyWord name="overscroll-behavior-block" />
-		<KeyWord name="overscroll-behavior-inline" />
-		<KeyWord name="overscroll-behavior-x" />
-		<KeyWord name="overscroll-behavior-y" />
-		<KeyWord name="padding" />
-		<KeyWord name="padding-block" />
-		<KeyWord name="padding-block-end" />
-		<KeyWord name="padding-block-start" />
-		<KeyWord name="padding-bottom" />
-		<KeyWord name="padding-inline" />
-		<KeyWord name="padding-inline-end" />
-		<KeyWord name="padding-inline-start" />
-		<KeyWord name="padding-left" />
-		<KeyWord name="padding-right" />
-		<KeyWord name="padding-top" />
-		<KeyWord name="page" />
-		<KeyWord name="page-break-after" />
-		<KeyWord name="page-break-before" />
-		<KeyWord name="page-break-inside" />
-		<KeyWord name="paint-order" />
-		<KeyWord name="pause" />
-		<KeyWord name="pause-after" />
-		<KeyWord name="pause-before" />
-		<KeyWord name="perspective" />
-		<KeyWord name="perspective-origin" />
-		<KeyWord name="pitch" />
-		<KeyWord name="pitch-range" />
-		<KeyWord name="place-content" />
-		<KeyWord name="place-items" />
-		<KeyWord name="place-self" />
-		<KeyWord name="play-during" />
-		<KeyWord name="pointer" />
-		<KeyWord name="pointer-events" />
-		<KeyWord name="portrait" />
-		<KeyWord name="position" />
-		<KeyWord name="pre" />
-		<KeyWord name="pt" />
-		<KeyWord name="purple" />
-		<KeyWord name="px" />
-		<KeyWord name="quotes" />
-		<KeyWord name="rad" />
-		<KeyWord name="red" />
-		<KeyWord name="relative" />
-		<KeyWord name="repeat" />
-		<KeyWord name="repeat-x" />
-		<KeyWord name="repeat-y" />
-		<KeyWord name="resize" />
-		<KeyWord name="richness" />
-		<KeyWord name="right" />
-		<KeyWord name="right-side" />
-		<KeyWord name="rightwards" />
-		<KeyWord name="rotate" />
-		<KeyWord name="row-gap" />
-		<KeyWord name="rtl" />
-		<KeyWord name="run-in" />
-		<KeyWord name="s-resize" />
-		<KeyWord name="scale" />
-		<KeyWord name="scroll" />
-		<KeyWord name="scroll-behavior" />
-		<KeyWord name="scroll-margin" />
-		<KeyWord name="scroll-margin-block" />
-		<KeyWord name="scroll-margin-block-end" />
-		<KeyWord name="scroll-margin-block-start" />
-		<KeyWord name="scroll-margin-bottom" />
-		<KeyWord name="scroll-margin-inline" />
-		<KeyWord name="scroll-margin-inline-end" />
-		<KeyWord name="scroll-margin-inline-start" />
-		<KeyWord name="scroll-margin-left" />
-		<KeyWord name="scroll-margin-right" />
-		<KeyWord name="scroll-margin-top" />
-		<KeyWord name="scroll-padding" />
-		<KeyWord name="scroll-padding-block" />
-		<KeyWord name="scroll-padding-block-end" />
-		<KeyWord name="scroll-padding-block-start" />
-		<KeyWord name="scroll-padding-bottom" />
-		<KeyWord name="scroll-padding-inline" />
-		<KeyWord name="scroll-padding-inline-end" />
-		<KeyWord name="scroll-padding-inline-start" />
-		<KeyWord name="scroll-padding-left" />
-		<KeyWord name="scroll-padding-right" />
-		<KeyWord name="scroll-padding-top" />
-		<KeyWord name="scroll-snap-align" />
-		<KeyWord name="scroll-snap-stop" />
-		<KeyWord name="scroll-snap-type" />
-		<KeyWord name="scrollbar-color" />
-		<KeyWord name="se-resize" />
-		<KeyWord name="semi-condensed" />
-		<KeyWord name="semi-expanded" />
-		<KeyWord name="separate" />
-		<KeyWord name="shape-outside" />
-		<KeyWord name="show" />
-		<KeyWord name="silent" />
-		<KeyWord name="silver" />
-		<KeyWord name="size" />
-		<KeyWord name="slow" />
-		<KeyWord name="slower" />
-		<KeyWord name="small-caps" />
-		<KeyWord name="small-caption" />
-		<KeyWord name="soft" />
-		<KeyWord name="speak" />
-		<KeyWord name="speak-header" />
-		<KeyWord name="speak-numeral" />
-		<KeyWord name="speak-ponctuation" />
-		<KeyWord name="speech-rate" />
-		<KeyWord name="spell-out" />
-		<KeyWord name="square" />
-		<KeyWord name="static" />
-		<KeyWord name="status-bar" />
-		<KeyWord name="stress" />
-		<KeyWord name="sub" />
-		<KeyWord name="super" />
-		<KeyWord name="sw-resize" />
-		<KeyWord name="tab-size" />
-		<KeyWord name="table" />
-		<KeyWord name="table-caption" />
-		<KeyWord name="table-cell" />
-		<KeyWord name="table-column" />
-		<KeyWord name="table-column-group" />
-		<KeyWord name="table-footer-group" />
-		<KeyWord name="table-header-group" />
-		<KeyWord name="table-layout" />
-		<KeyWord name="table-row" />
-		<KeyWord name="table-row-group" />
-		<KeyWord name="teal" />
-		<KeyWord name="text" />
-		<KeyWord name="text-align" />
-		<KeyWord name="text-align-last" />
-		<KeyWord name="text-bottom" />
-		<KeyWord name="text-combine-upright" />
-		<KeyWord name="text-decoration" />
-		<KeyWord name="text-decoration-color" />
-		<KeyWord name="text-decoration-line" />
-		<KeyWord name="text-decoration-style" />
-		<KeyWord name="text-decoration-thickness" />
-		<KeyWord name="text-emphasis" />
-		<KeyWord name="text-emphasis-color" />
-		<KeyWord name="text-emphasis-position" />
-		<KeyWord name="text-emphasis-style" />
-		<KeyWord name="text-indent" />
-		<KeyWord name="text-justify" />
-		<KeyWord name="text-orientation" />
-		<KeyWord name="text-overflow" />
-		<KeyWord name="text-shadow" />
-		<KeyWord name="text-top" />
-		<KeyWord name="text-transform" />
-		<KeyWord name="text-underline-offset" />
-		<KeyWord name="text-underline-position" />
-		<KeyWord name="top" />
-		<KeyWord name="transform" />
-		<KeyWord name="transform-origin" />
-		<KeyWord name="transform-style" />
-		<KeyWord name="transition" />
-		<KeyWord name="transition-delay" />
-		<KeyWord name="transition-duration" />
-		<KeyWord name="transition-property" />
-		<KeyWord name="transition-timing-function" />
-		<KeyWord name="translate" />
-		<KeyWord name="transparent" />
-		<KeyWord name="ultra-condensed" />
-		<KeyWord name="ultra-expanded" />
-		<KeyWord name="underline" />
-		<KeyWord name="unicode-bidi" />
-		<KeyWord name="upper-alpha" />
-		<KeyWord name="upper-latin" />
-		<KeyWord name="upper-roman" />
-		<KeyWord name="uppercase" />
-		<KeyWord name="user-select" />
-		<KeyWord name="vertical-align" />
-		<KeyWord name="visibility" />
-		<KeyWord name="visible" />
-		<KeyWord name="voice-family" />
-		<KeyWord name="volume" />
-		<KeyWord name="w-resize" />
-		<KeyWord name="wait" />
-		<KeyWord name="white" />
-		<KeyWord name="white-space" />
-		<KeyWord name="wider" />
-		<KeyWord name="widows" />
-		<KeyWord name="width" />
-		<KeyWord name="word-break" />
-		<KeyWord name="word-spacing" />
-		<KeyWord name="word-wrap" />
-		<KeyWord name="writing-mode" />
-		<KeyWord name="x-fast" />
-		<KeyWord name="x-high" />
-		<KeyWord name="x-loud" />
-		<KeyWord name="x-low" />
-		<KeyWord name="x-slow" />
-		<KeyWord name="x-soft" />
-		<KeyWord name="yellow" />
-		<KeyWord name="z-index" />
-		<KeyWord name="zoom" />
-		<KeyWord name="acos()" />
-		<KeyWord name="asin()" />
-		<KeyWord name="atan()" />
-		<KeyWord name="atan2()" />
-		<KeyWord name="attr()" />
-		<KeyWord name="blur()" />
-		<KeyWord name="brightness()" />
-		<KeyWord name="calc()" />
-		<KeyWord name="circle()" />
-		<KeyWord name="clamp()" />
-		<KeyWord name="color()" />
-		<KeyWord name="color-mix()" />
-		<KeyWord name="conic-gradient()" />
-		<KeyWord name="contrast()" />
-		<KeyWord name="cos()" />
-		<KeyWord name="counter()" />
-		<KeyWord name="counters()" />
-		<KeyWord name="cubic-bezier()" />
-		<KeyWord name="drop-shadow()" />
-		<KeyWord name="ellipse()" />
-		<KeyWord name="exp()" />
-		<KeyWord name="fit-content()" />
-		<KeyWord name="grayscale()" />
-		<KeyWord name="hsl()" />
-		<KeyWord name="hsla()" />
-		<KeyWord name="hue-rotate()" />
-		<KeyWord name="hwb()" />
-		<KeyWord name="hypot()" />
-		<KeyWord name="inset()" />
-		<KeyWord name="invert()" />
-		<KeyWord name="lab()" />
-		<KeyWord name="lch()" />
-		<KeyWord name="light-dark()" />
-		<KeyWord name="linear-gradient()" />
-		<KeyWord name="log()" />
-		<KeyWord name="matrix()" />
-		<KeyWord name="matrix3d()" />
-		<KeyWord name="max()" />
-		<KeyWord name="min()" />
-		<KeyWord name="minmax()" />
-		<KeyWord name="mod()" />
-		<KeyWord name="oklab()" />
-		<KeyWord name="oklch()" />
-		<KeyWord name="opacity()" />
-		<KeyWord name="perspective()" />
-		<KeyWord name="polygon()" />
-		<KeyWord name="pow()" />
-		<KeyWord name="radial-gradient()" />
-		<KeyWord name="ray()" />
-		<KeyWord name="rem()" />
-		<KeyWord name="repeat()" />
-		<KeyWord name="repeating-conic-gradient()" />
-		<KeyWord name="repeating-linear-gradient()" />
-		<KeyWord name="repeating-radial-gradient()" />
-		<KeyWord name="rgb()" />
-		<KeyWord name="rgba()" />
-		<KeyWord name="rotate()" />
-		<KeyWord name="rotate3d()" />
-		<KeyWord name="rotateX()" />
-		<KeyWord name="rotateY()" />
-		<KeyWord name="rotateZ()" />
-		<KeyWord name="round()" />
-		<KeyWord name="saturate()" />
-		<KeyWord name="scale()" />
-		<KeyWord name="scale3d()" />
-		<KeyWord name="scaleX()" />
-		<KeyWord name="scaleY()" />
-		<KeyWord name="sepia()" />
-		<KeyWord name="sin()" />
-		<KeyWord name="skew()" />
-		<KeyWord name="skewX()" />
-		<KeyWord name="skewY()" />
-		<KeyWord name="sqrt()" />
-		<KeyWord name="steps()" />
-		<KeyWord name="tan()" />
-		<KeyWord name="translate()" />
-		<KeyWord name="translateX()" />
-		<KeyWord name="translateY()" />
-		<KeyWord name="url()" />
-		<KeyWord name="var()" />
-		<KeyWord name="acos()" />
-		<KeyWord name="asin()" />
-		<KeyWord name="atan()" />
-		<KeyWord name="atan2()" />
-		<KeyWord name="attr()" />
-		<KeyWord name="blur()" />
-		<KeyWord name="brightness()" />
-		<KeyWord name="calc()" />
-		<KeyWord name="circle()" />
-		<KeyWord name="clamp()" />
-		<KeyWord name="color()" />
-		<KeyWord name="color-mix()" />
-		<KeyWord name="conic-gradient()" />
-		<KeyWord name="contrast()" />
-		<KeyWord name="cos()" />
-		<KeyWord name="counter()" />
-		<KeyWord name="counters()" />
-		<KeyWord name="cubic-bezier()" />
-		<KeyWord name="drop-shadow()" />
-		<KeyWord name="ellipse()" />
-		<KeyWord name="exp()" />
-		<KeyWord name="fit-content()" />
-		<KeyWord name="grayscale()" />
-		<KeyWord name="hsl()" />
-		<KeyWord name="hsla()" />
-		<KeyWord name="hue-rotate()" />
-		<KeyWord name="hwb()" />
-		<KeyWord name="hypot()" />
-		<KeyWord name="inset()" />
-		<KeyWord name="invert()" />
-		<KeyWord name="lab()" />
-		<KeyWord name="lch()" />
-		<KeyWord name="light-dark()" />
-		<KeyWord name="linear-gradient()" />
-		<KeyWord name="log()" />
-		<KeyWord name="matrix()" />
-		<KeyWord name="matrix3d()" />
-		<KeyWord name="max()" />
-		<KeyWord name="min()" />
-		<KeyWord name="minmax()" />
-		<KeyWord name="mod()" />
-		<KeyWord name="oklab()" />
-		<KeyWord name="oklch()" />
-		<KeyWord name="opacity()" />
-		<KeyWord name="perspective()" />
-		<KeyWord name="polygon()" />
-		<KeyWord name="pow()" />
-		<KeyWord name="radial-gradient()" />
-		<KeyWord name="ray()" />
-		<KeyWord name="rem()" />
-		<KeyWord name="repeat()" />
-		<KeyWord name="repeating-conic-gradient()" />
-		<KeyWord name="repeating-linear-gradient()" />
-		<KeyWord name="repeating-radial-gradient()" />
-		<KeyWord name="rgb()" />
-		<KeyWord name="rgba()" />
-		<KeyWord name="rotate()" />
-		<KeyWord name="rotate3d()" />
-		<KeyWord name="rotateX()" />
-		<KeyWord name="rotateY()" />
-		<KeyWord name="rotateZ()" />
-		<KeyWord name="round()" />
-		<KeyWord name="saturate()" />
-		<KeyWord name="scale()" />
-		<KeyWord name="scale3d()" />
-		<KeyWord name="scaleX()" />
-		<KeyWord name="scaleY()" />
-		<KeyWord name="sepia()" />
-		<KeyWord name="sin()" />
-		<KeyWord name="skew()" />
-		<KeyWord name="skewX()" />
-		<KeyWord name="skewY()" />
-		<KeyWord name="sqrt()" />
-		<KeyWord name="steps()" />
-		<KeyWord name="tan()" />
-		<KeyWord name="translate()" />
-		<KeyWord name="translateX()" />
-		<KeyWord name="translateY()" />
-		<KeyWord name="url()" />
-		<KeyWord name="var()" />
-	</AutoComplete>
+ <AutoComplete>
+  <Environment ignoreCase="yes" startFunc="(" stopFunc=")" paramSeparator="," terminal=";" additionalWordChar="-@:"/>
+  <KeyWord name="-webkit-line-clamp"/>
+  <KeyWord name="-webkit-text-fill-color"/>
+  <KeyWord name="-webkit-text-stroke"/>
+  <KeyWord name="-webkit-text-stroke-color"/>
+  <KeyWord name="-webkit-text-stroke-width"/>
+  <KeyWord name="::after"/>
+  <KeyWord name="::backdrop"/>
+  <KeyWord name="::before"/>
+  <KeyWord name="::checkmark"/>
+  <KeyWord name="::cue"/>
+  <KeyWord name="::cue-region"/>
+  <KeyWord name="::details-content"/>
+  <KeyWord name="::file-selector-button"/>
+  <KeyWord name="::first-letter"/>
+  <KeyWord name="::first-line"/>
+  <KeyWord name="::grammar-error"/>
+  <KeyWord name="::highlight"/>
+  <KeyWord name="::marker"/>
+  <KeyWord name="::part"/>
+  <KeyWord name="::picker"/>
+  <KeyWord name="::picker-icon"/>
+  <KeyWord name="::placeholder"/>
+  <KeyWord name="::scroll-marker"/>
+  <KeyWord name="::scroll-marker-group"/>
+  <KeyWord name="::selection"/>
+  <KeyWord name="::slotted"/>
+  <KeyWord name="::spelling-error"/>
+  <KeyWord name="::target-text"/>
+  <KeyWord name="::view-transition"/>
+  <KeyWord name="::view-transition-group"/>
+  <KeyWord name="::view-transition-image-pair"/>
+  <KeyWord name="::view-transition-new"/>
+  <KeyWord name="::view-transition-old"/>
+  <KeyWord name=":active"/>
+  <KeyWord name=":active-view-transition"/>
+  <KeyWord name=":active-view-transition-type"/>
+  <KeyWord name=":any-link"/>
+  <KeyWord name=":autofill"/>
+  <KeyWord name=":blank"/>
+  <KeyWord name=":buffering"/>
+  <KeyWord name=":checked"/>
+  <KeyWord name=":current"/>
+  <KeyWord name=":default"/>
+  <KeyWord name=":defined"/>
+  <KeyWord name=":dir"/>
+  <KeyWord name=":disabled"/>
+  <KeyWord name=":empty"/>
+  <KeyWord name=":enabled"/>
+  <KeyWord name=":first"/>
+  <KeyWord name=":first-child"/>
+  <KeyWord name=":first-of-type"/>
+  <KeyWord name=":focus"/>
+  <KeyWord name=":focus-visible"/>
+  <KeyWord name=":focus-within"/>
+  <KeyWord name=":fullscreen"/>
+  <KeyWord name=":future"/>
+  <KeyWord name=":has"/>
+  <KeyWord name=":has-slotted"/>
+  <KeyWord name=":host"/>
+  <KeyWord name=":host-context"/>
+  <KeyWord name=":hover"/>
+  <KeyWord name=":in-range"/>
+  <KeyWord name=":indeterminate"/>
+  <KeyWord name=":invalid"/>
+  <KeyWord name=":is"/>
+  <KeyWord name=":lang"/>
+  <KeyWord name=":last-child"/>
+  <KeyWord name=":last-of-type"/>
+  <KeyWord name=":left"/>
+  <KeyWord name=":link"/>
+  <KeyWord name=":local-link"/>
+  <KeyWord name=":modal"/>
+  <KeyWord name=":muted"/>
+  <KeyWord name=":not"/>
+  <KeyWord name=":nth-child"/>
+  <KeyWord name=":nth-last-child"/>
+  <KeyWord name=":nth-last-of-type"/>
+  <KeyWord name=":nth-of-type"/>
+  <KeyWord name=":only-child"/>
+  <KeyWord name=":only-of-type"/>
+  <KeyWord name=":open"/>
+  <KeyWord name=":optional"/>
+  <KeyWord name=":out-of-range"/>
+  <KeyWord name=":past"/>
+  <KeyWord name=":paused"/>
+  <KeyWord name=":picture-in-picture"/>
+  <KeyWord name=":placeholder-shown"/>
+  <KeyWord name=":playing"/>
+  <KeyWord name=":popover-open"/>
+  <KeyWord name=":read-only"/>
+  <KeyWord name=":read-write"/>
+  <KeyWord name=":required"/>
+  <KeyWord name=":right"/>
+  <KeyWord name=":root"/>
+  <KeyWord name=":scope"/>
+  <KeyWord name=":seeking"/>
+  <KeyWord name=":stalled"/>
+  <KeyWord name=":state"/>
+  <KeyWord name=":target"/>
+  <KeyWord name=":target-current"/>
+  <KeyWord name=":target-within"/>
+  <KeyWord name=":user-invalid"/>
+  <KeyWord name=":user-valid"/>
+  <KeyWord name=":valid"/>
+  <KeyWord name=":visited"/>
+  <KeyWord name=":volume-locked"/>
+  <KeyWord name=":where"/>
+  <KeyWord name=":xr-overlay"/>
+  <KeyWord name="@charset"/>
+  <KeyWord name="@container"/>
+  <KeyWord name="@counter-style"/>
+  <KeyWord name="@font-face"/>
+  <KeyWord name="@font-feature-values"/>
+  <KeyWord name="@font-palette-values"/>
+  <KeyWord name="@import"/>
+  <KeyWord name="@keyframes"/>
+  <KeyWord name="@layer"/>
+  <KeyWord name="@media"/>
+  <KeyWord name="@namespace"/>
+  <KeyWord name="@page"/>
+  <KeyWord name="@position-try"/>
+  <KeyWord name="@property"/>
+  <KeyWord name="@scope"/>
+  <KeyWord name="@starting-style"/>
+  <KeyWord name="@supports"/>
+  <KeyWord name="@view-transition"/>
+  <KeyWord name="abs" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="absolute"/>
+  <KeyWord name="accent-color"/>
+  <KeyWord name="acos" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="after"/>
+  <KeyWord name="align-content"/>
+  <KeyWord name="align-items"/>
+  <KeyWord name="align-self"/>
+  <KeyWord name="alignment-baseline"/>
+  <KeyWord name="all"/>
+  <KeyWord name="all-petite-caps"/>
+  <KeyWord name="all-small-caps"/>
+  <KeyWord name="allow-end"/>
+  <KeyWord name="allow-keywords"/>
+  <KeyWord name="alpha" func="yes">
+   <Overload retVal=""><Param name="from &lt;color&gt; / [ &lt;alpha-value&gt; | none ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="alphabetic"/>
+  <KeyWord name="alternate"/>
+  <KeyWord name="always"/>
+  <KeyWord name="anchor" func="yes">
+   <Overload retVal=""><Param name="&lt;anchor-name&gt;? &amp;&amp; &lt;anchor-side&gt;"/><Param name="&lt;length-percentage&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="anchor-center"/>
+  <KeyWord name="anchor-name"/>
+  <KeyWord name="anchor-scope"/>
+  <KeyWord name="anchor-size" func="yes">
+   <Overload retVal=""><Param name="[ &lt;anchor-name&gt; || &lt;anchor-size&gt; ]?"/><Param name="&lt;length-percentage&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="anchors-valid"/>
+  <KeyWord name="anchors-visible"/>
+  <KeyWord name="animation"/>
+  <KeyWord name="animation-composition"/>
+  <KeyWord name="animation-delay"/>
+  <KeyWord name="animation-direction"/>
+  <KeyWord name="animation-duration"/>
+  <KeyWord name="animation-fill-mode"/>
+  <KeyWord name="animation-iteration-count"/>
+  <KeyWord name="animation-name"/>
+  <KeyWord name="animation-play-state"/>
+  <KeyWord name="animation-range"/>
+  <KeyWord name="animation-range-end"/>
+  <KeyWord name="animation-range-start"/>
+  <KeyWord name="animation-timeline"/>
+  <KeyWord name="animation-timing-function"/>
+  <KeyWord name="animation-trigger"/>
+  <KeyWord name="anywhere"/>
+  <KeyWord name="appearance"/>
+  <KeyWord name="arcs"/>
+  <KeyWord name="asin" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="aspect-ratio"/>
+  <KeyWord name="atan" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="atan2" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="attr" func="yes">
+   <Overload retVal=""><Param name="&lt;attr-name&gt; &lt;attr-type&gt;?"/><Param name="&lt;declaration-value&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="auto"/>
+  <KeyWord name="auto-add"/>
+  <KeyWord name="auto-flow"/>
+  <KeyWord name="auto-phrase"/>
+  <KeyWord name="avoid"/>
+  <KeyWord name="avoid-column"/>
+  <KeyWord name="avoid-page"/>
+  <KeyWord name="avoid-region"/>
+  <KeyWord name="backdrop-filter"/>
+  <KeyWord name="backface-visibility"/>
+  <KeyWord name="background"/>
+  <KeyWord name="background-attachment"/>
+  <KeyWord name="background-blend-mode"/>
+  <KeyWord name="background-clip"/>
+  <KeyWord name="background-color"/>
+  <KeyWord name="background-image"/>
+  <KeyWord name="background-origin"/>
+  <KeyWord name="background-position"/>
+  <KeyWord name="background-position-x"/>
+  <KeyWord name="background-position-y"/>
+  <KeyWord name="background-repeat"/>
+  <KeyWord name="background-size"/>
+  <KeyWord name="balance"/>
+  <KeyWord name="bar"/>
+  <KeyWord name="baseline"/>
+  <KeyWord name="baseline-shift"/>
+  <KeyWord name="baseline-source"/>
+  <KeyWord name="before"/>
+  <KeyWord name="bevel"/>
+  <KeyWord name="bidi-override"/>
+  <KeyWord name="blink"/>
+  <KeyWord name="block"/>
+  <KeyWord name="block-end"/>
+  <KeyWord name="block-size"/>
+  <KeyWord name="block-start"/>
+  <KeyWord name="blur" func="yes">
+   <Overload retVal=""><Param name="&lt;length&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="bolder"/>
+  <KeyWord name="border"/>
+  <KeyWord name="border-block"/>
+  <KeyWord name="border-block-color"/>
+  <KeyWord name="border-block-end"/>
+  <KeyWord name="border-block-end-color"/>
+  <KeyWord name="border-block-end-style"/>
+  <KeyWord name="border-block-end-width"/>
+  <KeyWord name="border-block-start"/>
+  <KeyWord name="border-block-start-color"/>
+  <KeyWord name="border-block-start-style"/>
+  <KeyWord name="border-block-start-width"/>
+  <KeyWord name="border-block-style"/>
+  <KeyWord name="border-block-width"/>
+  <KeyWord name="border-bottom"/>
+  <KeyWord name="border-bottom-color"/>
+  <KeyWord name="border-bottom-left-radius"/>
+  <KeyWord name="border-bottom-right-radius"/>
+  <KeyWord name="border-bottom-style"/>
+  <KeyWord name="border-bottom-width"/>
+  <KeyWord name="border-box"/>
+  <KeyWord name="border-collapse"/>
+  <KeyWord name="border-color"/>
+  <KeyWord name="border-end-end-radius"/>
+  <KeyWord name="border-end-start-radius"/>
+  <KeyWord name="border-image"/>
+  <KeyWord name="border-image-outset"/>
+  <KeyWord name="border-image-repeat"/>
+  <KeyWord name="border-image-slice"/>
+  <KeyWord name="border-image-source"/>
+  <KeyWord name="border-image-width"/>
+  <KeyWord name="border-inline"/>
+  <KeyWord name="border-inline-color"/>
+  <KeyWord name="border-inline-end"/>
+  <KeyWord name="border-inline-end-color"/>
+  <KeyWord name="border-inline-end-style"/>
+  <KeyWord name="border-inline-end-width"/>
+  <KeyWord name="border-inline-start"/>
+  <KeyWord name="border-inline-start-color"/>
+  <KeyWord name="border-inline-start-style"/>
+  <KeyWord name="border-inline-start-width"/>
+  <KeyWord name="border-inline-style"/>
+  <KeyWord name="border-inline-width"/>
+  <KeyWord name="border-left"/>
+  <KeyWord name="border-left-color"/>
+  <KeyWord name="border-left-style"/>
+  <KeyWord name="border-left-width"/>
+  <KeyWord name="border-radius"/>
+  <KeyWord name="border-right"/>
+  <KeyWord name="border-right-color"/>
+  <KeyWord name="border-right-style"/>
+  <KeyWord name="border-right-width"/>
+  <KeyWord name="border-shape"/>
+  <KeyWord name="border-spacing"/>
+  <KeyWord name="border-start-end-radius"/>
+  <KeyWord name="border-start-start-radius"/>
+  <KeyWord name="border-style"/>
+  <KeyWord name="border-top"/>
+  <KeyWord name="border-top-color"/>
+  <KeyWord name="border-top-left-radius"/>
+  <KeyWord name="border-top-right-radius"/>
+  <KeyWord name="border-top-style"/>
+  <KeyWord name="border-top-width"/>
+  <KeyWord name="border-width"/>
+  <KeyWord name="both"/>
+  <KeyWord name="both-edges"/>
+  <KeyWord name="bottom"/>
+  <KeyWord name="box-decoration"/>
+  <KeyWord name="box-decoration-break"/>
+  <KeyWord name="box-shadow"/>
+  <KeyWord name="box-sizing"/>
+  <KeyWord name="break-after"/>
+  <KeyWord name="break-all"/>
+  <KeyWord name="break-before"/>
+  <KeyWord name="break-inside"/>
+  <KeyWord name="break-spaces"/>
+  <KeyWord name="break-word"/>
+  <KeyWord name="brightness" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="butt"/>
+  <KeyWord name="calc" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="calc-size" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-size-basis&gt;"/><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="cap-height"/>
+  <KeyWord name="capitalize"/>
+  <KeyWord name="caption-side"/>
+  <KeyWord name="caret"/>
+  <KeyWord name="caret-animation"/>
+  <KeyWord name="caret-color"/>
+  <KeyWord name="caret-shape"/>
+  <KeyWord name="center"/>
+  <KeyWord name="central"/>
+  <KeyWord name="ch-width"/>
+  <KeyWord name="circle" func="yes">
+   <Overload retVal=""><Param name="&lt;radial-size&gt;? [ at &lt;position&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="clamp" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;#{3}"/></Overload>
+  </KeyWord>
+  <KeyWord name="clear"/>
+  <KeyWord name="clip"/>
+  <KeyWord name="clip-path"/>
+  <KeyWord name="clip-rule"/>
+  <KeyWord name="clone"/>
+  <KeyWord name="collapse"/>
+  <KeyWord name="color" func="yes">
+   <Overload retVal=""><Param name="[ from &lt;color&gt; ]? &lt;colorspace-params&gt; [ / [ &lt;alpha-value&gt; | none ] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="color-interpolation"/>
+  <KeyWord name="color-interpolation-filters"/>
+  <KeyWord name="color-mix" func="yes">
+   <Overload retVal=""><Param name="&lt;color-interpolation-method&gt;"/><Param name="[ &lt;color&gt; &amp;&amp; &lt;percentage [0,100]&gt;? ]#{2}"/></Overload>
+  </KeyWord>
+  <KeyWord name="color-scheme"/>
+  <KeyWord name="column"/>
+  <KeyWord name="column-count"/>
+  <KeyWord name="column-fill"/>
+  <KeyWord name="column-gap"/>
+  <KeyWord name="column-height"/>
+  <KeyWord name="column-reverse"/>
+  <KeyWord name="column-rule"/>
+  <KeyWord name="column-rule-color"/>
+  <KeyWord name="column-rule-style"/>
+  <KeyWord name="column-rule-width"/>
+  <KeyWord name="column-span"/>
+  <KeyWord name="column-width"/>
+  <KeyWord name="column-wrap"/>
+  <KeyWord name="columns"/>
+  <KeyWord name="compact"/>
+  <KeyWord name="condensed"/>
+  <KeyWord name="conic-gradient" func="yes">
+   <Overload retVal=""><Param name="[ &lt;conic-gradient-syntax&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="consistent"/>
+  <KeyWord name="constrained"/>
+  <KeyWord name="contain"/>
+  <KeyWord name="contain-intrinsic-block-size"/>
+  <KeyWord name="contain-intrinsic-height"/>
+  <KeyWord name="contain-intrinsic-inline-size"/>
+  <KeyWord name="contain-intrinsic-size"/>
+  <KeyWord name="contain-intrinsic-width"/>
+  <KeyWord name="container"/>
+  <KeyWord name="container-name"/>
+  <KeyWord name="container-type"/>
+  <KeyWord name="content"/>
+  <KeyWord name="content-block-size"/>
+  <KeyWord name="content-box"/>
+  <KeyWord name="content-height"/>
+  <KeyWord name="content-inline-size"/>
+  <KeyWord name="content-visibility"/>
+  <KeyWord name="content-width"/>
+  <KeyWord name="contrast" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="corner-block-end-shape"/>
+  <KeyWord name="corner-block-start-shape"/>
+  <KeyWord name="corner-bottom-left-shape"/>
+  <KeyWord name="corner-bottom-right-shape"/>
+  <KeyWord name="corner-bottom-shape"/>
+  <KeyWord name="corner-end-end-shape"/>
+  <KeyWord name="corner-end-start-shape"/>
+  <KeyWord name="corner-inline-end-shape"/>
+  <KeyWord name="corner-inline-start-shape"/>
+  <KeyWord name="corner-left-shape"/>
+  <KeyWord name="corner-right-shape"/>
+  <KeyWord name="corner-shape"/>
+  <KeyWord name="corner-start-end-shape"/>
+  <KeyWord name="corner-start-start-shape"/>
+  <KeyWord name="corner-top-left-shape"/>
+  <KeyWord name="corner-top-right-shape"/>
+  <KeyWord name="corner-top-shape"/>
+  <KeyWord name="cos" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="counter" func="yes">
+   <Overload retVal=""><Param name="&lt;counter-name&gt;"/><Param name="&lt;counter-style&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="counter-increment"/>
+  <KeyWord name="counter-reset"/>
+  <KeyWord name="counter-set"/>
+  <KeyWord name="counters" func="yes">
+   <Overload retVal=""><Param name="&lt;counter-name&gt;"/><Param name="&lt;string&gt;"/><Param name="&lt;counter-style&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="cover"/>
+  <KeyWord name="crisp-edges"/>
+  <KeyWord name="cross-fade" func="yes">
+   <Overload retVal=""><Param name="&lt;cf-mixing-image&gt;"/><Param name="&lt;cf-final-image&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="cubic-bezier" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number [0,1]&gt;, &lt;number&gt; ]#{2}"/></Overload>
+  </KeyWord>
+  <KeyWord name="cursor"/>
+  <KeyWord name="cx"/>
+  <KeyWord name="cy"/>
+  <KeyWord name="d"/>
+  <KeyWord name="dark"/>
+  <KeyWord name="dashed"/>
+  <KeyWord name="dense"/>
+  <KeyWord name="digits"/>
+  <KeyWord name="direction"/>
+  <KeyWord name="display"/>
+  <KeyWord name="dominant-baseline"/>
+  <KeyWord name="dot"/>
+  <KeyWord name="dotted"/>
+  <KeyWord name="double"/>
+  <KeyWord name="double-circle"/>
+  <KeyWord name="drop-shadow" func="yes">
+   <Overload retVal=""><Param name="[ &lt;color&gt;? &amp;&amp; &lt;length&gt;{2,3} ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="dynamic-range-limit"/>
+  <KeyWord name="each-line"/>
+  <KeyWord name="economy"/>
+  <KeyWord name="edges"/>
+  <KeyWord name="element" func="yes">
+   <Overload retVal=""><Param name="&lt;id-selector&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="ellipse" func="yes">
+   <Overload retVal=""><Param name="&lt;radial-size&gt;? [ at &lt;position&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="ellipsis"/>
+  <KeyWord name="embed"/>
+  <KeyWord name="emoji"/>
+  <KeyWord name="empty-cells"/>
+  <KeyWord name="end"/>
+  <KeyWord name="env" func="yes">
+   <Overload retVal=""><Param name="&lt;custom-ident&gt;"/><Param name="&lt;declaration-value&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="evenodd"/>
+  <KeyWord name="ex-height"/>
+  <KeyWord name="exact"/>
+  <KeyWord name="exp" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="expanded"/>
+  <KeyWord name="extra-condensed"/>
+  <KeyWord name="extra-expanded"/>
+  <KeyWord name="field-sizing"/>
+  <KeyWord name="fill"/>
+  <KeyWord name="fill-box"/>
+  <KeyWord name="fill-opacity"/>
+  <KeyWord name="fill-rule"/>
+  <KeyWord name="filled"/>
+  <KeyWord name="filter"/>
+  <KeyWord name="first"/>
+  <KeyWord name="fit-content" func="yes">
+   <Overload retVal=""><Param name="&lt;length-percentage [0,∞]&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="fixed"/>
+  <KeyWord name="fixed-position"/>
+  <KeyWord name="flat"/>
+  <KeyWord name="flex"/>
+  <KeyWord name="flex-basis"/>
+  <KeyWord name="flex-direction"/>
+  <KeyWord name="flex-flow"/>
+  <KeyWord name="flex-grow"/>
+  <KeyWord name="flex-line-count"/>
+  <KeyWord name="flex-shrink"/>
+  <KeyWord name="flex-visual"/>
+  <KeyWord name="flex-wrap"/>
+  <KeyWord name="flip"/>
+  <KeyWord name="float"/>
+  <KeyWord name="flood-color"/>
+  <KeyWord name="flood-opacity"/>
+  <KeyWord name="font"/>
+  <KeyWord name="font-family"/>
+  <KeyWord name="font-feature-settings"/>
+  <KeyWord name="font-kerning"/>
+  <KeyWord name="font-language-override"/>
+  <KeyWord name="font-optical-sizing"/>
+  <KeyWord name="font-palette"/>
+  <KeyWord name="font-size"/>
+  <KeyWord name="font-size-adjust"/>
+  <KeyWord name="font-style"/>
+  <KeyWord name="font-synthesis"/>
+  <KeyWord name="font-synthesis-position"/>
+  <KeyWord name="font-synthesis-small-caps"/>
+  <KeyWord name="font-synthesis-style"/>
+  <KeyWord name="font-synthesis-weight"/>
+  <KeyWord name="font-variant"/>
+  <KeyWord name="font-variant-alternates"/>
+  <KeyWord name="font-variant-caps"/>
+  <KeyWord name="font-variant-east-asian"/>
+  <KeyWord name="font-variant-emoji"/>
+  <KeyWord name="font-variant-ligatures"/>
+  <KeyWord name="font-variant-numeric"/>
+  <KeyWord name="font-variant-position"/>
+  <KeyWord name="font-variation-settings"/>
+  <KeyWord name="font-weight"/>
+  <KeyWord name="font-width"/>
+  <KeyWord name="force-end"/>
+  <KeyWord name="forced-color-adjust"/>
+  <KeyWord name="frame-sizing"/>
+  <KeyWord name="from-font"/>
+  <KeyWord name="from-image"/>
+  <KeyWord name="full-size-kana"/>
+  <KeyWord name="full-width"/>
+  <KeyWord name="gap"/>
+  <KeyWord name="grammar-error"/>
+  <KeyWord name="grayscale" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="grid"/>
+  <KeyWord name="grid-area"/>
+  <KeyWord name="grid-auto-columns"/>
+  <KeyWord name="grid-auto-flow"/>
+  <KeyWord name="grid-auto-rows"/>
+  <KeyWord name="grid-column"/>
+  <KeyWord name="grid-column-end"/>
+  <KeyWord name="grid-column-start"/>
+  <KeyWord name="grid-columns"/>
+  <KeyWord name="grid-order"/>
+  <KeyWord name="grid-row"/>
+  <KeyWord name="grid-row-end"/>
+  <KeyWord name="grid-row-start"/>
+  <KeyWord name="grid-rows"/>
+  <KeyWord name="grid-template"/>
+  <KeyWord name="grid-template-areas"/>
+  <KeyWord name="grid-template-columns"/>
+  <KeyWord name="grid-template-rows"/>
+  <KeyWord name="grow"/>
+  <KeyWord name="hanging"/>
+  <KeyWord name="hanging-punctuation"/>
+  <KeyWord name="height"/>
+  <KeyWord name="hidden"/>
+  <KeyWord name="hide"/>
+  <KeyWord name="historical-forms"/>
+  <KeyWord name="horizontal"/>
+  <KeyWord name="horizontal-tb"/>
+  <KeyWord name="hsl" func="yes">
+   <Overload retVal=""><Param name="&lt;hue&gt;"/><Param name="&lt;percentage&gt;"/><Param name="&lt;percentage&gt;"/><Param name="&lt;alpha-value&gt;?"/></Overload>
+   <Overload retVal=""><Param name="[ &lt;hue&gt; | none ] [ &lt;percentage&gt; | &lt;number&gt; | none ] [ &lt;percentage&gt; | &lt;number&gt; | none ] [ / [ &lt;alpha-value&gt; | none ] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="hue-rotate" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="hwb" func="yes">
+   <Overload retVal=""><Param name="[ &lt;hue&gt; | none ] [ &lt;percentage&gt; | &lt;number&gt; | none ] [ &lt;percentage&gt; | &lt;number&gt; | none ] [ / [ &lt;alpha-value&gt; | none ] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="hyphenate-character"/>
+  <KeyWord name="hyphenate-limit-chars"/>
+  <KeyWord name="hyphens"/>
+  <KeyWord name="hypot" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;#"/></Overload>
+  </KeyWord>
+  <KeyWord name="ic-height"/>
+  <KeyWord name="ic-width"/>
+  <KeyWord name="ideographic"/>
+  <KeyWord name="image" func="yes">
+   <Overload retVal=""><Param name="&lt;image-tags&gt;? [ &lt;image-src&gt;? , &lt;color&gt;? ]!"/></Overload>
+  </KeyWord>
+  <KeyWord name="image-orientation"/>
+  <KeyWord name="image-rendering"/>
+  <KeyWord name="image-resolution"/>
+  <KeyWord name="image-set" func="yes">
+   <Overload retVal=""><Param name="&lt;image-set-option&gt;#"/></Overload>
+  </KeyWord>
+  <KeyWord name="inert"/>
+  <KeyWord name="inherit" func="yes">
+   <Overload retVal=""><Param name="&lt;custom-property-name&gt;"/><Param name="&lt;declaration-value&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="initial"/>
+  <KeyWord name="initial-letter"/>
+  <KeyWord name="initial-letter-align"/>
+  <KeyWord name="inline"/>
+  <KeyWord name="inline-end"/>
+  <KeyWord name="inline-size"/>
+  <KeyWord name="inline-start"/>
+  <KeyWord name="inset" func="yes">
+   <Overload retVal=""><Param name="&lt;length-percentage&gt;{1,4} [ round &lt;&#x27;border-radius&#x27;&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="inset-block"/>
+  <KeyWord name="inset-block-end"/>
+  <KeyWord name="inset-block-start"/>
+  <KeyWord name="inset-inline"/>
+  <KeyWord name="inset-inline-end"/>
+  <KeyWord name="inset-inline-start"/>
+  <KeyWord name="inside"/>
+  <KeyWord name="inter-character"/>
+  <KeyWord name="inter-word"/>
+  <KeyWord name="interactivity"/>
+  <KeyWord name="interest-delay"/>
+  <KeyWord name="interest-delay-end"/>
+  <KeyWord name="interest-delay-start"/>
+  <KeyWord name="interpolate-size"/>
+  <KeyWord name="invert" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="isolate"/>
+  <KeyWord name="isolate-override"/>
+  <KeyWord name="isolation"/>
+  <KeyWord name="italic"/>
+  <KeyWord name="justify"/>
+  <KeyWord name="justify-content"/>
+  <KeyWord name="justify-items"/>
+  <KeyWord name="justify-self"/>
+  <KeyWord name="keep-all"/>
+  <KeyWord name="lab" func="yes">
+   <Overload retVal=""><Param name="[&lt;percentage&gt; | &lt;number&gt; | none] [ &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;percentage&gt; | &lt;number&gt; | none] [ / [&lt;alpha-value&gt; | none] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="last"/>
+  <KeyWord name="layer" func="yes">
+   <Overload retVal=""><Param name="&lt;layer-name&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="layout"/>
+  <KeyWord name="lch" func="yes">
+   <Overload retVal=""><Param name="[&lt;percentage&gt; | &lt;number&gt; | none] [ &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;hue&gt; | none] [ / [&lt;alpha-value&gt; | none] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="leader" func="yes">
+   <Overload retVal=""><Param name="&lt;leader-type&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="leading-spaces"/>
+  <KeyWord name="left"/>
+  <KeyWord name="legacy"/>
+  <KeyWord name="letter-spacing"/>
+  <KeyWord name="light"/>
+  <KeyWord name="light-dark" func="yes">
+   <Overload retVal=""><Param name="&lt;color&gt;"/><Param name="&lt;color&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="lighter"/>
+  <KeyWord name="lighting-color"/>
+  <KeyWord name="line-break"/>
+  <KeyWord name="line-clamp"/>
+  <KeyWord name="line-height"/>
+  <KeyWord name="line-height-step"/>
+  <KeyWord name="line-through"/>
+  <KeyWord name="linear" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; &amp;&amp; &lt;percentage&gt;{0,2} ]#"/></Overload>
+  </KeyWord>
+  <KeyWord name="linear-gradient" func="yes">
+   <Overload retVal=""><Param name="[ &lt;linear-gradient-syntax&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="link-parameters"/>
+  <KeyWord name="links"/>
+  <KeyWord name="list-style"/>
+  <KeyWord name="list-style-image"/>
+  <KeyWord name="list-style-position"/>
+  <KeyWord name="list-style-type"/>
+  <KeyWord name="literal-punctuation"/>
+  <KeyWord name="log" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="loose"/>
+  <KeyWord name="lowercase"/>
+  <KeyWord name="ltr"/>
+  <KeyWord name="luminance"/>
+  <KeyWord name="mandatory"/>
+  <KeyWord name="manipulation"/>
+  <KeyWord name="manual"/>
+  <KeyWord name="margin"/>
+  <KeyWord name="margin-block"/>
+  <KeyWord name="margin-block-end"/>
+  <KeyWord name="margin-block-start"/>
+  <KeyWord name="margin-bottom"/>
+  <KeyWord name="margin-inline"/>
+  <KeyWord name="margin-inline-end"/>
+  <KeyWord name="margin-inline-start"/>
+  <KeyWord name="margin-left"/>
+  <KeyWord name="margin-right"/>
+  <KeyWord name="margin-top"/>
+  <KeyWord name="margin-trim"/>
+  <KeyWord name="marker"/>
+  <KeyWord name="marker-end"/>
+  <KeyWord name="marker-mid"/>
+  <KeyWord name="marker-start"/>
+  <KeyWord name="markers"/>
+  <KeyWord name="mask"/>
+  <KeyWord name="mask-border"/>
+  <KeyWord name="mask-border-mode"/>
+  <KeyWord name="mask-border-outset"/>
+  <KeyWord name="mask-border-repeat"/>
+  <KeyWord name="mask-border-slice"/>
+  <KeyWord name="mask-border-source"/>
+  <KeyWord name="mask-border-width"/>
+  <KeyWord name="mask-clip"/>
+  <KeyWord name="mask-composite"/>
+  <KeyWord name="mask-image"/>
+  <KeyWord name="mask-mode"/>
+  <KeyWord name="mask-origin"/>
+  <KeyWord name="mask-position"/>
+  <KeyWord name="mask-repeat"/>
+  <KeyWord name="mask-size"/>
+  <KeyWord name="mask-type"/>
+  <KeyWord name="match-element"/>
+  <KeyWord name="match-parent"/>
+  <KeyWord name="math"/>
+  <KeyWord name="math-auto"/>
+  <KeyWord name="math-depth"/>
+  <KeyWord name="math-shift"/>
+  <KeyWord name="math-style"/>
+  <KeyWord name="mathematical"/>
+  <KeyWord name="matrix" func="yes">
+   <Overload retVal=""><Param name="&lt;number&gt;#{6}"/></Overload>
+  </KeyWord>
+  <KeyWord name="matrix3d" func="yes">
+   <Overload retVal=""><Param name="&lt;number&gt;#{16}"/></Overload>
+  </KeyWord>
+  <KeyWord name="max" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;#"/></Overload>
+  </KeyWord>
+  <KeyWord name="max-block-size"/>
+  <KeyWord name="max-content"/>
+  <KeyWord name="max-height"/>
+  <KeyWord name="max-inline-size"/>
+  <KeyWord name="max-lines"/>
+  <KeyWord name="max-width"/>
+  <KeyWord name="middle"/>
+  <KeyWord name="min" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;#"/></Overload>
+  </KeyWord>
+  <KeyWord name="min-block-size"/>
+  <KeyWord name="min-content"/>
+  <KeyWord name="min-height"/>
+  <KeyWord name="min-inline-size"/>
+  <KeyWord name="min-width"/>
+  <KeyWord name="minmax" func="yes">
+   <Overload retVal=""><Param name="[ &lt;length-percentage&gt; | min-content | max-content | auto ]"/><Param name="[ &lt;length-percentage&gt; | &lt;flex&gt; | min-content | max-content | auto ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="miter"/>
+  <KeyWord name="miter-clip"/>
+  <KeyWord name="mix-blend-mode"/>
+  <KeyWord name="mixed"/>
+  <KeyWord name="mod" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="move"/>
+  <KeyWord name="nearest"/>
+  <KeyWord name="no-clip"/>
+  <KeyWord name="no-limit"/>
+  <KeyWord name="no-overflow"/>
+  <KeyWord name="no-punctuation"/>
+  <KeyWord name="non-rotation"/>
+  <KeyWord name="non-scaling-size"/>
+  <KeyWord name="non-scaling-stroke"/>
+  <KeyWord name="none"/>
+  <KeyWord name="nonzero"/>
+  <KeyWord name="normal"/>
+  <KeyWord name="nowrap"/>
+  <KeyWord name="numeric-only"/>
+  <KeyWord name="object-fit"/>
+  <KeyWord name="object-position"/>
+  <KeyWord name="object-view-box"/>
+  <KeyWord name="objects"/>
+  <KeyWord name="oblique"/>
+  <KeyWord name="offset"/>
+  <KeyWord name="offset-anchor"/>
+  <KeyWord name="offset-distance"/>
+  <KeyWord name="offset-path"/>
+  <KeyWord name="offset-position"/>
+  <KeyWord name="offset-rotate"/>
+  <KeyWord name="oklab" func="yes">
+   <Overload retVal=""><Param name="[ &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;percentage&gt; | &lt;number&gt; | none] [ / [&lt;alpha-value&gt; | none] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="oklch" func="yes">
+   <Overload retVal=""><Param name="[ &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;percentage&gt; | &lt;number&gt; | none] [ &lt;hue&gt; | none] [ / [&lt;alpha-value&gt; | none] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="only"/>
+  <KeyWord name="opacity" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="open"/>
+  <KeyWord name="order"/>
+  <KeyWord name="ordinal"/>
+  <KeyWord name="orphans"/>
+  <KeyWord name="outline"/>
+  <KeyWord name="outline-color"/>
+  <KeyWord name="outline-offset"/>
+  <KeyWord name="outline-style"/>
+  <KeyWord name="outline-width"/>
+  <KeyWord name="outside"/>
+  <KeyWord name="over"/>
+  <KeyWord name="overflow"/>
+  <KeyWord name="overflow-anchor"/>
+  <KeyWord name="overflow-block"/>
+  <KeyWord name="overflow-clip-margin"/>
+  <KeyWord name="overflow-inline"/>
+  <KeyWord name="overflow-wrap"/>
+  <KeyWord name="overflow-x"/>
+  <KeyWord name="overflow-y"/>
+  <KeyWord name="overlay"/>
+  <KeyWord name="overline"/>
+  <KeyWord name="overscroll-behavior"/>
+  <KeyWord name="overscroll-behavior-block"/>
+  <KeyWord name="overscroll-behavior-inline"/>
+  <KeyWord name="overscroll-behavior-x"/>
+  <KeyWord name="overscroll-behavior-y"/>
+  <KeyWord name="padding"/>
+  <KeyWord name="padding-block"/>
+  <KeyWord name="padding-block-end"/>
+  <KeyWord name="padding-block-start"/>
+  <KeyWord name="padding-bottom"/>
+  <KeyWord name="padding-inline"/>
+  <KeyWord name="padding-inline-end"/>
+  <KeyWord name="padding-inline-start"/>
+  <KeyWord name="padding-left"/>
+  <KeyWord name="padding-right"/>
+  <KeyWord name="padding-top"/>
+  <KeyWord name="page"/>
+  <KeyWord name="paint" func="yes">
+   <Overload retVal=""><Param name="&lt;ident&gt;"/><Param name="&lt;declaration-value&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="paint-order"/>
+  <KeyWord name="painted"/>
+  <KeyWord name="palette-mix" func="yes">
+   <Overload retVal=""><Param name="&lt;color-interpolation-method&gt;"/><Param name="[ [normal | light | dark | &lt;palette-identifier&gt; | &lt;palette-mix()&gt; ] &amp;&amp; &lt;percentage [0,100]&gt;? ]#{2}"/></Overload>
+  </KeyWord>
+  <KeyWord name="pan-down"/>
+  <KeyWord name="pan-left"/>
+  <KeyWord name="pan-right"/>
+  <KeyWord name="pan-up"/>
+  <KeyWord name="pan-x"/>
+  <KeyWord name="pan-y"/>
+  <KeyWord name="param" func="yes">
+   <Overload retVal=""><Param name="&lt;dashed-ident&gt;"/><Param name="&lt;declaration-value&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="path" func="yes">
+   <Overload retVal=""><Param name="&lt;&#x27;fill-rule&#x27;&gt;?"/><Param name="&lt;string&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="path-length"/>
+  <KeyWord name="per-line"/>
+  <KeyWord name="per-line-all"/>
+  <KeyWord name="perspective" func="yes">
+   <Overload retVal=""><Param name="[ &lt;length [0,∞]&gt; | none ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="perspective-origin"/>
+  <KeyWord name="petite-caps"/>
+  <KeyWord name="pinch-zoom"/>
+  <KeyWord name="pixelated"/>
+  <KeyWord name="place-content"/>
+  <KeyWord name="place-items"/>
+  <KeyWord name="place-self"/>
+  <KeyWord name="plaintext"/>
+  <KeyWord name="plus-darker"/>
+  <KeyWord name="plus-lighter"/>
+  <KeyWord name="pointer-events"/>
+  <KeyWord name="polygon" func="yes">
+   <Overload retVal=""><Param name="&lt;&#x27;fill-rule&#x27;&gt;?"/><Param name="[ &lt;length-percentage&gt; &lt;length-percentage&gt; ]#"/></Overload>
+  </KeyWord>
+  <KeyWord name="position"/>
+  <KeyWord name="position-anchor"/>
+  <KeyWord name="position-area"/>
+  <KeyWord name="position-try"/>
+  <KeyWord name="position-try-fallbacks"/>
+  <KeyWord name="position-try-order"/>
+  <KeyWord name="position-visibility"/>
+  <KeyWord name="pow" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="pre"/>
+  <KeyWord name="pre-line"/>
+  <KeyWord name="pre-wrap"/>
+  <KeyWord name="preserve"/>
+  <KeyWord name="preserve-breaks"/>
+  <KeyWord name="preserve-parent-color"/>
+  <KeyWord name="preserve-spaces"/>
+  <KeyWord name="pretty"/>
+  <KeyWord name="print-color-adjust"/>
+  <KeyWord name="proximity"/>
+  <KeyWord name="quotes"/>
+  <KeyWord name="r"/>
+  <KeyWord name="radial-gradient" func="yes">
+   <Overload retVal=""><Param name="[ &lt;radial-gradient-syntax&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="random" func="yes">
+   <Overload retVal=""><Param name="&lt;random-key&gt;?"/><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="random-item" func="yes">
+   <Overload retVal=""><Param name="&lt;random-key&gt;"/><Param name="[ &lt;declaration-value&gt;? ]#"/></Overload>
+  </KeyWord>
+  <KeyWord name="ray" func="yes">
+   <Overload retVal=""><Param name="&lt;angle&gt; &amp;&amp; &lt;ray-size&gt;? &amp;&amp; contain? &amp;&amp; [at &lt;position&gt;]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="reading-flow"/>
+  <KeyWord name="reading-order"/>
+  <KeyWord name="rect" func="yes">
+   <Overload retVal=""><Param name="[ &lt;length-percentage&gt; | auto ]{4} [ round &lt;&#x27;border-radius&#x27;&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="recto"/>
+  <KeyWord name="region"/>
+  <KeyWord name="relative"/>
+  <KeyWord name="rem" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="repeat"/>
+  <KeyWord name="repeating-conic-gradient" func="yes">
+   <Overload retVal=""><Param name="[ &lt;conic-gradient-syntax&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="repeating-linear-gradient" func="yes">
+   <Overload retVal=""><Param name="[ &lt;linear-gradient-syntax&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="repeating-radial-gradient" func="yes">
+   <Overload retVal=""><Param name="[ &lt;radial-gradient-syntax&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="reset"/>
+  <KeyWord name="resize"/>
+  <KeyWord name="reverse"/>
+  <KeyWord name="revert"/>
+  <KeyWord name="revert-layer"/>
+  <KeyWord name="rgb" func="yes">
+   <Overload retVal=""><Param name="&lt;percentage&gt;#{3}"/><Param name="&lt;alpha-value&gt;?"/></Overload>
+   <Overload retVal=""><Param name="&lt;number&gt;#{3}"/><Param name="&lt;alpha-value&gt;?"/></Overload>
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; | none ]{3} [ / [ &lt;alpha-value&gt; | none ] ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="right"/>
+  <KeyWord name="rotate" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="rotate3d" func="yes">
+   <Overload retVal=""><Param name="&lt;number&gt;"/><Param name="&lt;number&gt;"/><Param name="&lt;number&gt;"/><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="rotateX" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="rotateY" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="rotateZ" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="round" func="yes">
+   <Overload retVal=""><Param name="&lt;rounding-strategy&gt;?"/><Param name="&lt;calc-sum&gt;"/><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="row"/>
+  <KeyWord name="row-gap"/>
+  <KeyWord name="row-reverse"/>
+  <KeyWord name="rtl"/>
+  <KeyWord name="ruby"/>
+  <KeyWord name="ruby-align"/>
+  <KeyWord name="ruby-merge"/>
+  <KeyWord name="ruby-overhang"/>
+  <KeyWord name="ruby-position"/>
+  <KeyWord name="rx"/>
+  <KeyWord name="ry"/>
+  <KeyWord name="saturate" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="scale" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]#{1,2}"/></Overload>
+  </KeyWord>
+  <KeyWord name="scale-down"/>
+  <KeyWord name="scale3d" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]#{3}"/></Overload>
+  </KeyWord>
+  <KeyWord name="scaleX" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="scaleY" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="scaleZ" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="scroll" func="yes">
+   <Overload retVal=""><Param name="[ &lt;scroller&gt; || &lt;axis&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="scroll-axis-lock"/>
+  <KeyWord name="scroll-behavior"/>
+  <KeyWord name="scroll-initial-target"/>
+  <KeyWord name="scroll-margin"/>
+  <KeyWord name="scroll-margin-block"/>
+  <KeyWord name="scroll-margin-block-end"/>
+  <KeyWord name="scroll-margin-block-start"/>
+  <KeyWord name="scroll-margin-bottom"/>
+  <KeyWord name="scroll-margin-inline"/>
+  <KeyWord name="scroll-margin-inline-end"/>
+  <KeyWord name="scroll-margin-inline-start"/>
+  <KeyWord name="scroll-margin-left"/>
+  <KeyWord name="scroll-margin-right"/>
+  <KeyWord name="scroll-margin-top"/>
+  <KeyWord name="scroll-marker-group"/>
+  <KeyWord name="scroll-padding"/>
+  <KeyWord name="scroll-padding-block"/>
+  <KeyWord name="scroll-padding-block-end"/>
+  <KeyWord name="scroll-padding-block-start"/>
+  <KeyWord name="scroll-padding-bottom"/>
+  <KeyWord name="scroll-padding-inline"/>
+  <KeyWord name="scroll-padding-inline-end"/>
+  <KeyWord name="scroll-padding-inline-start"/>
+  <KeyWord name="scroll-padding-left"/>
+  <KeyWord name="scroll-padding-right"/>
+  <KeyWord name="scroll-padding-top"/>
+  <KeyWord name="scroll-snap-align"/>
+  <KeyWord name="scroll-snap-stop"/>
+  <KeyWord name="scroll-snap-type"/>
+  <KeyWord name="scroll-state"/>
+  <KeyWord name="scroll-target-group"/>
+  <KeyWord name="scroll-timeline"/>
+  <KeyWord name="scroll-timeline-axis"/>
+  <KeyWord name="scroll-timeline-name"/>
+  <KeyWord name="scrollbar-color"/>
+  <KeyWord name="scrollbar-gutter"/>
+  <KeyWord name="scrollbar-width"/>
+  <KeyWord name="semi-condensed"/>
+  <KeyWord name="semi-expanded"/>
+  <KeyWord name="separate"/>
+  <KeyWord name="sepia" func="yes">
+   <Overload retVal=""><Param name="[ &lt;number&gt; | &lt;percentage&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="sesame"/>
+  <KeyWord name="shape-image-threshold"/>
+  <KeyWord name="shape-margin"/>
+  <KeyWord name="shape-outside"/>
+  <KeyWord name="shape-rendering"/>
+  <KeyWord name="show"/>
+  <KeyWord name="shrink"/>
+  <KeyWord name="sideways"/>
+  <KeyWord name="sideways-lr"/>
+  <KeyWord name="sideways-rl"/>
+  <KeyWord name="sign" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="sin" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="size"/>
+  <KeyWord name="skew" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="skewX" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="skewY" func="yes">
+   <Overload retVal=""><Param name="[ &lt;angle&gt; | &lt;zero&gt; ]"/></Overload>
+  </KeyWord>
+  <KeyWord name="slashed-zero"/>
+  <KeyWord name="slice"/>
+  <KeyWord name="small-caps"/>
+  <KeyWord name="smooth"/>
+  <KeyWord name="snap"/>
+  <KeyWord name="solid"/>
+  <KeyWord name="source-order"/>
+  <KeyWord name="space"/>
+  <KeyWord name="space-all"/>
+  <KeyWord name="space-around"/>
+  <KeyWord name="space-between"/>
+  <KeyWord name="space-first"/>
+  <KeyWord name="spaces"/>
+  <KeyWord name="speak-as"/>
+  <KeyWord name="spell-out"/>
+  <KeyWord name="spelling-error"/>
+  <KeyWord name="sqrt" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="square"/>
+  <KeyWord name="stable"/>
+  <KeyWord name="standard"/>
+  <KeyWord name="start"/>
+  <KeyWord name="static"/>
+  <KeyWord name="steps" func="yes">
+   <Overload retVal=""><Param name="&lt;integer&gt;"/><Param name="&lt;step-position&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="sticky"/>
+  <KeyWord name="stop-color"/>
+  <KeyWord name="stop-opacity"/>
+  <KeyWord name="stretch"/>
+  <KeyWord name="strict"/>
+  <KeyWord name="stroke"/>
+  <KeyWord name="stroke-box"/>
+  <KeyWord name="stroke-color"/>
+  <KeyWord name="stroke-dasharray"/>
+  <KeyWord name="stroke-dashoffset"/>
+  <KeyWord name="stroke-linecap"/>
+  <KeyWord name="stroke-linejoin"/>
+  <KeyWord name="stroke-miterlimit"/>
+  <KeyWord name="stroke-opacity"/>
+  <KeyWord name="stroke-width"/>
+  <KeyWord name="style"/>
+  <KeyWord name="sub"/>
+  <KeyWord name="subgrid"/>
+  <KeyWord name="super"/>
+  <KeyWord name="symbols" func="yes">
+   <Overload retVal=""><Param name="&lt;symbols-type&gt;? [ &lt;string&gt; | &lt;image&gt; ]+"/></Overload>
+  </KeyWord>
+  <KeyWord name="tab-size"/>
+  <KeyWord name="table-layout"/>
+  <KeyWord name="tabs"/>
+  <KeyWord name="tan" func="yes">
+   <Overload retVal=""><Param name="&lt;calc-sum&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="target-counter" func="yes">
+   <Overload retVal=""><Param name="[ &lt;string&gt; | &lt;url&gt; ]"/><Param name="&lt;custom-ident&gt;"/><Param name="&lt;counter-style&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="target-counters" func="yes">
+   <Overload retVal=""><Param name="[ &lt;string&gt; | &lt;url&gt; ]"/><Param name="&lt;custom-ident&gt;"/><Param name="&lt;string&gt;"/><Param name="&lt;counter-style&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="target-text" func="yes">
+   <Overload retVal=""><Param name="[ &lt;string&gt; | &lt;url&gt; ]"/><Param name="[ content | before | after | first-letter ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="text"/>
+  <KeyWord name="text-after-edge"/>
+  <KeyWord name="text-align"/>
+  <KeyWord name="text-align-last"/>
+  <KeyWord name="text-anchor"/>
+  <KeyWord name="text-autospace"/>
+  <KeyWord name="text-autospace-size"/>
+  <KeyWord name="text-before-edge"/>
+  <KeyWord name="text-bottom"/>
+  <KeyWord name="text-box"/>
+  <KeyWord name="text-box-edge"/>
+  <KeyWord name="text-box-trim"/>
+  <KeyWord name="text-combine-upright"/>
+  <KeyWord name="text-decoration"/>
+  <KeyWord name="text-decoration-color"/>
+  <KeyWord name="text-decoration-inset"/>
+  <KeyWord name="text-decoration-line"/>
+  <KeyWord name="text-decoration-skip"/>
+  <KeyWord name="text-decoration-skip-ink"/>
+  <KeyWord name="text-decoration-skip-spaces"/>
+  <KeyWord name="text-decoration-style"/>
+  <KeyWord name="text-decoration-thickness"/>
+  <KeyWord name="text-emphasis"/>
+  <KeyWord name="text-emphasis-color"/>
+  <KeyWord name="text-emphasis-position"/>
+  <KeyWord name="text-emphasis-style"/>
+  <KeyWord name="text-fit"/>
+  <KeyWord name="text-indent"/>
+  <KeyWord name="text-justify"/>
+  <KeyWord name="text-orientation"/>
+  <KeyWord name="text-overflow"/>
+  <KeyWord name="text-rendering"/>
+  <KeyWord name="text-shadow"/>
+  <KeyWord name="text-size-adjust"/>
+  <KeyWord name="text-spacing-trim"/>
+  <KeyWord name="text-top"/>
+  <KeyWord name="text-transform"/>
+  <KeyWord name="text-underline-offset"/>
+  <KeyWord name="text-underline-position"/>
+  <KeyWord name="text-wrap"/>
+  <KeyWord name="text-wrap-mode"/>
+  <KeyWord name="text-wrap-style"/>
+  <KeyWord name="thin"/>
+  <KeyWord name="timeline-scope"/>
+  <KeyWord name="timeline-trigger"/>
+  <KeyWord name="timeline-trigger-activation-range"/>
+  <KeyWord name="timeline-trigger-activation-range-end"/>
+  <KeyWord name="timeline-trigger-activation-range-start"/>
+  <KeyWord name="timeline-trigger-active-range"/>
+  <KeyWord name="timeline-trigger-active-range-end"/>
+  <KeyWord name="timeline-trigger-active-range-start"/>
+  <KeyWord name="timeline-trigger-name"/>
+  <KeyWord name="timeline-trigger-source"/>
+  <KeyWord name="titling-caps"/>
+  <KeyWord name="top"/>
+  <KeyWord name="touch-action"/>
+  <KeyWord name="trailing-spaces"/>
+  <KeyWord name="transform"/>
+  <KeyWord name="transform-box"/>
+  <KeyWord name="transform-origin"/>
+  <KeyWord name="transform-style"/>
+  <KeyWord name="transition"/>
+  <KeyWord name="transition-behavior"/>
+  <KeyWord name="transition-delay"/>
+  <KeyWord name="transition-duration"/>
+  <KeyWord name="transition-property"/>
+  <KeyWord name="transition-timing-function"/>
+  <KeyWord name="translate" func="yes">
+   <Overload retVal=""><Param name="&lt;length-percentage&gt;"/><Param name="&lt;length-percentage&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="translate3d" func="yes">
+   <Overload retVal=""><Param name="&lt;length-percentage&gt;"/><Param name="&lt;length-percentage&gt;"/><Param name="&lt;length&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="translateX" func="yes">
+   <Overload retVal=""><Param name="&lt;length-percentage&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="translateY" func="yes">
+   <Overload retVal=""><Param name="&lt;length-percentage&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="translateZ" func="yes">
+   <Overload retVal=""><Param name="&lt;length&gt;"/></Overload>
+  </KeyWord>
+  <KeyWord name="triangle"/>
+  <KeyWord name="trigger-scope"/>
+  <KeyWord name="trim-both"/>
+  <KeyWord name="trim-end"/>
+  <KeyWord name="trim-start"/>
+  <KeyWord name="ultra-condensed"/>
+  <KeyWord name="ultra-expanded"/>
+  <KeyWord name="under"/>
+  <KeyWord name="underline"/>
+  <KeyWord name="underscore"/>
+  <KeyWord name="unicase"/>
+  <KeyWord name="unicode"/>
+  <KeyWord name="unicode-bidi"/>
+  <KeyWord name="unset"/>
+  <KeyWord name="uppercase"/>
+  <KeyWord name="upright"/>
+  <KeyWord name="user-select"/>
+  <KeyWord name="var" func="yes">
+   <Overload retVal=""><Param name="&lt;custom-property-name&gt;"/><Param name="&lt;declaration-value&gt;?"/></Overload>
+  </KeyWord>
+  <KeyWord name="vector-effect"/>
+  <KeyWord name="verso"/>
+  <KeyWord name="vertical"/>
+  <KeyWord name="vertical-align"/>
+  <KeyWord name="vertical-lr"/>
+  <KeyWord name="vertical-rl"/>
+  <KeyWord name="view" func="yes">
+   <Overload retVal=""><Param name="[&lt;axis&gt; || &lt;&#x27;view-timeline-inset&#x27;&gt;]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="view-box"/>
+  <KeyWord name="view-timeline"/>
+  <KeyWord name="view-timeline-axis"/>
+  <KeyWord name="view-timeline-inset"/>
+  <KeyWord name="view-timeline-name"/>
+  <KeyWord name="view-transition-class"/>
+  <KeyWord name="view-transition-group"/>
+  <KeyWord name="view-transition-name"/>
+  <KeyWord name="view-transition-scope"/>
+  <KeyWord name="visibility"/>
+  <KeyWord name="visible"/>
+  <KeyWord name="wavy"/>
+  <KeyWord name="weight"/>
+  <KeyWord name="white-space"/>
+  <KeyWord name="white-space-collapse"/>
+  <KeyWord name="widows"/>
+  <KeyWord name="width"/>
+  <KeyWord name="will-change"/>
+  <KeyWord name="window-drag"/>
+  <KeyWord name="word-break"/>
+  <KeyWord name="word-spacing"/>
+  <KeyWord name="word-wrap"/>
+  <KeyWord name="wrap"/>
+  <KeyWord name="wrap-reverse"/>
+  <KeyWord name="writing-mode"/>
+  <KeyWord name="x"/>
+  <KeyWord name="x-end"/>
+  <KeyWord name="x-start"/>
+  <KeyWord name="xywh" func="yes">
+   <Overload retVal=""><Param name="&lt;length-percentage&gt;{2} &lt;length-percentage [0,∞]&gt;{2} [ round &lt;&#x27;border-radius&#x27;&gt; ]?"/></Overload>
+  </KeyWord>
+  <KeyWord name="y"/>
+  <KeyWord name="y-end"/>
+  <KeyWord name="y-start"/>
+  <KeyWord name="z-index"/>
+  <KeyWord name="zoom"/>
+ </AutoComplete>
 </NotepadPlus>

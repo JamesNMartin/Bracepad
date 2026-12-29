@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="actionscript" id="actionscript" commentExpr="/\*.*?\*/|//[^\n]*">
+      <classRange mainExpr="(?-i)\b(?:class|interface)\s+\w+[^;{]*\{" openSymbole="\{" closeSymbole="\}">
+        <className>
+          <nameExpr expr="(?:class|interface)\s+\K\w+"/>
+        </className>
+        <function mainExpr="(?-i)\bfunction\s+(?:[gs]et\s+)?\w+\s*\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)">
+          <functionName>
+            <funcNameExpr expr="[\w]+(?=\s*\()"/>
+          </functionName>
+        </function>
+      </classRange>
+      <function mainExpr="(?-i)\bfunction\s+(?:[gs]et\s+)?\w+\s*\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)">
+        <functionName>
+          <nameExpr expr="[\w]+(?=\s*\()"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

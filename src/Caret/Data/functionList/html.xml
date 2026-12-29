@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="html" id="html" commentExpr="&lt;!--.*?--&gt;">
+      <function mainExpr="&lt;h([1-6])\b[^&gt;]*&gt;.*?&lt;/h\1&gt;|&lt;(?!/)[a-z][\w-]*\b[^&gt;]*?\sid\s*=\s*(?:&quot;[^&quot;]+&quot;|\'[^\']+\')">
+        <functionName>
+          <nameExpr expr="&lt;h\d[^&gt;]*&gt;\s*\K.*(?=\s*&lt;/h)|\sid\s*=\s*[\&quot;']\K[^\&quot;']+"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

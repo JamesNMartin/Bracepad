@@ -1,41 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!-- ==========================================================================\
-|
-|   To learn how to make your own language parser, please check the following
-|   link:
-|       https://npp-user-manual.org/docs/function-list/
-|
-\=========================================================================== -->
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
-	<functionList>
-		<!-- ====================================================== [ Python ] -->
-
-		<parser
-			displayName="Python"
-			id         ="python_syntax"
-			commentExpr="(?s:'''.*?''')|(?m-s:#.*?$)"
-		>
-			<classRange
-				mainExpr    ="^class\x20\K.*?(?=\n\S|\Z)"
-			>
-				<className>
-					<nameExpr expr="\w+(?=\s*[\(|:])" />
-				</className>
-				<function
-					mainExpr="\s(async )?def\x20\K.+?(?=(:\h*$|,\h*$|:\s*#))"
-				>
-					<functionName>
-						<funcNameExpr expr=".*" />
-					</functionName>
-				</function>
-			</classRange>
-			<function
-				mainExpr="^(async )?def\x20\K.+?(?=(:\h*$|,\h*$|:\s*#))"
-			>
-				<functionName>
-					<nameExpr expr=".*" />
-				</functionName>
-			</function>
-		</parser>
-	</functionList>
+  <functionList>
+    <parser displayName="python" id="python" commentExpr="&quot;&quot;&quot;(?:\\.|.)*?&quot;&quot;&quot;|'''(?:\\.|.)*?'''|#[^\n]*">
+      <classRange mainExpr="(?-i)^([ \t]*)class\s+\w+[^\n]*(?:\n(?:\1[ \t]+[^\n]*|[ \t\r]*(?=\n|\Z)|[ \t]*[)\]}#][^\n]*))*">
+        <className>
+          <nameExpr expr="class\s+\K\w+"/>
+        </className>
+        <function mainExpr="(?-i)^[ \t]*(?:async\s+)?def\s+\w+">
+          <functionName>
+            <funcNameExpr expr="def\s+\K\w+"/>
+          </functionName>
+        </function>
+      </classRange>
+      <function mainExpr="(?-i)^[ \t]*(?:async\s+)?def\s+\w+">
+        <functionName>
+          <nameExpr expr="def\s+\K\w+"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
 </NotepadPlus>

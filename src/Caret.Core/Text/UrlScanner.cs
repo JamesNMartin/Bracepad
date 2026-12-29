@@ -1,83 +1,59 @@
+using System.Buffers;
 namespace Caret.Core;
 
-// Follows the URL functions of Notepad_plus.cpp in Notepad++, Copyright (C) Don HO, GPL-3.0-or-later. Rewritten in C# and changed in December 2026.
-/// <summary>Clickable link detection with the same rules as Notepad++.</summary>
+/// <summary>Finds links in text. What belongs to a link follows RFC 3986, with the letters of other scripts that RFC 3987 adds.</summary>
 public static class UrlScanner
 {
-    static bool Start(char c) => char.IsAsciiLetter(c);
-    static bool Delim(char c) => !(char.IsLetterOrDigit(c) || c == '_');   // Notepad++ only looks at ASCII letters here
-    static bool TextChar(char c) => c > ' ' && c is not ('\u00A0' or (>= '\u2002' and <= '\u200B') or '\u202F' or '\u205F' or '\u3000' or '\uFEFF' or '"' or '#' or '<' or '>' or '{' or '}' or '?' or '\u007F');
-    static bool Query(char c) => c is '&' or '+' or '=' or ';';
+    public readonly record struct Link(int Start, int End);
 
-    public static IEnumerable<Hit> Find(string t, string customSchemes = "")
+    static readonly string[] Usual = ["http://", "https://", "ftp://", "ftps://", "file://", "mailto:"];
+    static readonly SearchValues<char> Allowed = SearchValues.Create("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~:/?#[]@!$&'()*+,;=%");
+    const string Openers = "([", Closers = ")]";
+
+    /// <param name="moreSchemes">Further link beginnings, separated by spaces: "ssh:// tel:". One without a colon gets "://".</param>
+    public static List<Link> Find(string text, string? moreSchemes = null)
     {
-        string[] schemes = ["ftp://", "http://", "https://", "mailto:", "file://", .. customSchemes.Split(' ', StringSplitOptions.RemoveEmptyEntries)];
-        for (int at = 0; at < t.Length;)
+        var links = new List<Link>(); var schemes = Usual.Concat((moreSchemes ?? "").Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries).Select(s => s.Contains(':') ? s : s + "://")).ToArray();
+        for (int at = 0; at < text.Length;)
         {
-            if (!ScanStart(t, at, schemes, out int s, out int sl)) yield break;
-            int len = ScanEnd(t, s + sl);
-            if (len == 0) { int k = 1; while (s + k < t.Length && Start(t[s + k])) k++; at = s + k; continue; }
-            len += sl; at = s + len;
-            if (!Plausible(t.AsSpan(s, len))) continue;
-            if (s > 0 && t[s - 1] is '\'' or '`' && t[s + len - 1] == t[Math.Max(0, s - 1)]) len--;
-            while (Trim(t.AsSpan(s, len))) len--;
-            yield return new(s, len);
+            int colon = text.IndexOf(':', at), www = text.IndexOf("www.", at, StringComparison.OrdinalIgnoreCase); if (colon < 0 && www < 0) break;
+            bool bare = www >= 0 && (colon < 0 || www < colon); int from = links.Count > 0 ? links[^1].End : 0; at = bare ? www + 4 : colon + 1;
+            if ((bare ? InWord(text, www) ? null : (www, www + 4) : Beginning(text, colon, schemes)) is var (start, body) && start >= from && End(text, start, body) is var end && end > body) { links.Add(new(start, end)); at = end; }
         }
+        return links;
     }
-    static bool Plausible(ReadOnlySpan<char> u)
+    static bool InWord(string text, int start) => start > 0 && (char.IsAsciiLetterOrDigit(text[start - 1]) || text[start - 1] is '+' or '-' or '.' or '_' or '@' or '/');
+
+    /// <summary>Where the link around this colon begins, and where its scheme ends.</summary>
+    static (int start, int body)? Beginning(string text, int colon, string[] schemes)
     {
-        int c = u.IndexOf(':'); var rest = u[(c + 1)..];
-        if (!rest.StartsWith("//")) return true;
-        rest = rest[2..]; int e = rest.IndexOfAny('/', '?', '#'); var host = e < 0 ? rest : rest[..e];
-        if (u.StartsWith("file:", StringComparison.OrdinalIgnoreCase)) return true;
-        int at = host.LastIndexOf('@'); if (at >= 0) host = host[(at + 1)..];
-        if (host.StartsWith("[")) return true;
-        int p = host.IndexOf(':');
-        if (p >= 0) { var port = host[(p + 1)..]; int n = 0; while (n < port.Length && char.IsAsciiDigit(port[n])) n++; if (port.Length > 0 && (n != port.Length || !int.TryParse(port, out int v) || v > 65535)) return false; }
-        return true;
-    }
-    static bool ScanStart(string t, int p, string[] schemes, out int start, out int schemeLen)
-    {
-        start = 0; schemeLen = 0; int p0 = -1;
-        for (; p < t.Length; p++)
+        (int, int)? best = null; int longest = 0;
+        foreach (var s in schemes)
         {
-            if (p0 < 0) { if (Start(t[p]) && (p == 0 || Delim(t[p - 1]))) p0 = p; }
-            else
-            {
-                if (t[p] == ':') foreach (var s in schemes) if (string.Compare(t, p0, s, 0, s.Length, StringComparison.OrdinalIgnoreCase) == 0) { start = p0; schemeLen = p - p0 + 1; return true; }
-                if (!Start(t[p])) p0 = -1;
-            }
+            int start = colon - s.IndexOf(':'); if (s.Length <= longest || start < 0 || string.Compare(text, start, s, 0, s.Length, StringComparison.OrdinalIgnoreCase) != 0) continue;
+            if (InWord(text, start)) continue;   // the tail of a longer word
+            best = (start, start + s.Length); longest = s.Length;
         }
-        return false;
+        return best;
     }
-    static int ScanEnd(string t, int start)
+
+    static int End(string text, int start, int body)
     {
-        int p = start, st = 0; char q = '\0';   // 0 host/path, 1 query, 2 after delimiter, 3 quotes, 4 after quotes, 5 fragment
-        for (; p < t.Length; p++)
-        {
-            char c = t[p];
-            switch (st)
-            {
-                case 0: if (c == '?') st = 1; else if (c == '#') st = 5; else if (!TextChar(c)) return p - start; break;
-                case 1: if (c == '#') st = 5; else if (Query(c)) st = 2; else if (!TextChar(c)) return p - start; break;
-                case 2:
-                    q = c switch { '\'' or '"' or '`' => c, '(' => ')', '[' => ']', '{' => '}', _ => '\0' };
-                    if (q != 0) st = 3; else if (TextChar(c)) st = 1; else return p - start;
-                    break;
-                case 3: if (c < ' ') return p - start; if (c == q) st = 4; break;
-                case 4: if (Query(c)) st = 2; else return p - start; break;
-                case 5: if (c != '?' && !TextChar(c)) return p - start; break;
-            }
-        }
-        return p - start;
+        int end = body; while (end < text.Length && Belongs(text, end)) end++;
+        // A quotation mark before the link closes it.
+        if (start > 0 && text[start - 1] == '\'' && text.IndexOf('\'', body, end - body) is >= 0 and var quote) end = quote;
+        // A bracket that was opened before the link closes it, as in "(see http://a.b/c)" and in Markdown links.
+        Span<int> open = stackalloc int[2]; open.Clear();
+        for (int i = body; i < end; i++) if (Openers.IndexOf(text[i]) is >= 0 and var o) open[o]++; else if (Closers.IndexOf(text[i]) is >= 0 and var c && --open[c] < 0) { end = i; break; }
+        // The punctuation of the sentence around the link is not part of it, nor is a bracket that never closes.
+        while (end > body && (text[end - 1] is '.' or ',' or ';' or ':' or '!' or '?' or '\'' or '(' or '[' || text[end - 1] == '*' && start > 0 && text[start - 1] == '*')) end--;
+        return end;
     }
-    static bool Trim(ReadOnlySpan<char> u)
+
+    static bool Belongs(string text, int i)
     {
-        int l = u.Length - 1; if (l <= 0) return false; char c = u[l];
-        if (c is '.' or ',' or ':' or ';' or '?' or '!' or '#') return true;
-        char open = c == ')' ? '(' : c == ']' ? '[' : '\0'; if (open == 0) return false;
-        int n = 0;
-        for (int j = l - 1; j >= 0; j--) { if (u[j] == c) n++; if (u[j] == open) { if (n > 0) n--; else return false; } }
-        return n == 0;
+        char c = text[i]; if (c < 0x80) return Allowed.Contains(c);
+        if (char.IsLowSurrogate(c)) return i > 0 && char.IsHighSurrogate(text[i - 1]); if (char.IsHighSurrogate(c)) return i + 1 < text.Length && char.IsLowSurrogate(text[i + 1]);
+        return char.IsLetterOrDigit(c) || char.GetUnicodeCategory(c) is System.Globalization.UnicodeCategory.NonSpacingMark or System.Globalization.UnicodeCategory.SpacingCombiningMark or System.Globalization.UnicodeCategory.OtherSymbol or System.Globalization.UnicodeCategory.ConnectorPunctuation;
     }
 }

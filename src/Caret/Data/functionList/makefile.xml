@@ -1,18 +1,10 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!-- ==========================================================================\
-|
-|   To learn how to make your own language parser, please check the following
-|   link:
-|       https://npp-user-manual.org/docs/function-list/
-|
-\=========================================================================== -->
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
   <functionList>
-    <!-- functionList parser for Makefile format (langID="10") -->
-    <parser displayName="Makefile" id="makefile" commentExpr="(?m-s:[#].*$)">
-      <function mainExpr="^[\w\$\(\)\-\/\.]+:">
+    <parser displayName="makefile" id="makefile" commentExpr="#[^\n]*">
+      <function mainExpr="^(?![ \t.#])[^\s:=#][^:=#\n]*::?(?!=)">
         <functionName>
-          <nameExpr expr="[\w\$\(\)\-\/\.]+"/>
+          <nameExpr expr="[^:]+(?=:)"/>
         </functionName>
       </function>
     </parser>

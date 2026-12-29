@@ -29,7 +29,7 @@ public sealed partial class DocTabs : Grid
         {
             _tabs = new TabView { IsAddTabButtonVisible = true, TabWidthMode = S.CompactTabs ? TabViewWidthMode.Compact : TabViewWidthMode.SizeToContent, CloseButtonOverlayMode = S.TabButtonsOnInactive ? TabViewCloseButtonOverlayMode.Always : TabViewCloseButtonOverlayMode.OnPointerOver, CanDragTabs = !S.LockTabs, CanReorderTabs = !S.LockTabs, AllowDropTabs = true, VerticalAlignment = VerticalAlignment.Top };
             Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(_tabs, "Documents");
-            _tabs.AddTabButtonClick += (_, _) => { _view.Main.Focused(_view); _view.Main.Execute(Cmd.IDM_FILE_NEW); };
+            _tabs.AddTabButtonClick += (_, _) => { _view.Main.Focused(_view); _view.Main.Execute(CommandId.NewFile); };
             _tabs.TabCloseRequested += async (_, e) => { if (e.Tab.Tag is DocBuffer b) await App.Run(() => _view.Main.CloseAsync(b, _view)); };
             _tabs.SelectionChanged += (_, _) => Picked();
             _tabs.TabDragStarting += (_, e) => { if (e.Tab.Tag is DocBuffer b) { e.Data.SetData(DragFormat, $"{_view.Index}:{b.Id}"); e.Data.RequestedOperation = DataPackageOperation.Move; } };
@@ -53,7 +53,7 @@ public sealed partial class DocTabs : Grid
     void Dbl(object s, DoubleTappedRoutedEventArgs e)
     {
         for (var o = e.OriginalSource as DependencyObject; o != null && o != this; o = VisualTreeHelper.GetParent(o)) { if (o is Button) return; if (o is TabViewItem or ListViewItem or GridViewItem) { if (S.DoubleClickClosesTab && _view.Current is { } b) _ = App.Run(() => _view.Main.CloseAsync(b, _view)); return; } }
-        _view.Main.Focused(_view); _view.Main.Execute(Cmd.IDM_FILE_NEW);
+        _view.Main.Focused(_view); _view.Main.Execute(CommandId.NewFile);
     }
     void Reordered(IEnumerable<FrameworkElement> items)
     {

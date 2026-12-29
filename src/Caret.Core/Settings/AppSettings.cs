@@ -15,7 +15,7 @@ public sealed class AppSettings
     // Appearance
     [JsonConverter(typeof(JsonStringEnumConverter<ThemeMode>))] public ThemeMode Theme { get; set; } = ThemeMode.System;
     [JsonConverter(typeof(JsonStringEnumConverter<Backdrop>))] public Backdrop Backdrop { get; set; } = Backdrop.Mica;
-    public string LightEditorTheme { get; set; } = "Default"; public string DarkEditorTheme { get; set; } = "DarkModeDefault"; public double EditorOpacity { get; set; } = 0; public bool OverrideFg { get; set; } public bool OverrideBg { get; set; } public bool OverrideFont { get; set; } public bool OverrideSize { get; set; } public bool OverrideBold { get; set; } public bool OverrideItalic { get; set; } public bool OverrideUnderline { get; set; } public bool KeepBackdropWhenInactive { get; set; }
+    public string LightEditorTheme { get; set; } = "Default"; public string DarkEditorTheme { get; set; } = "Dark"; public double EditorOpacity { get; set; } = 0; public bool OverrideFg { get; set; } public bool OverrideBg { get; set; } public bool OverrideFont { get; set; } public bool OverrideSize { get; set; } public bool OverrideBold { get; set; } public bool OverrideItalic { get; set; } public bool OverrideUnderline { get; set; } public bool KeepBackdropWhenInactive { get; set; }
     // Tab bar
     public bool HideTabBar { get; set; } public bool TabsMultiLine { get; set; } public bool TabsVertical { get; set; } public bool CompactTabs { get; set; } public bool LockTabs { get; set; } public bool DoubleClickClosesTab { get; set; } public bool ShowTabCloseButton { get; set; } = true; public bool ShowTabPinButton { get; set; } public bool ExitOnLastTabClose { get; set; } public int TabMaxLabelLength { get; set; }
     // Editing

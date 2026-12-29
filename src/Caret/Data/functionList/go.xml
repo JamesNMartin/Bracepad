@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="go" id="go" commentExpr="/\*.*?\*/|//[^\n]*">
+      <function mainExpr="(?-i)^func\s*(?:\([^)]*\)\s*)?\w+(?:\[(?:[^\[\]]|\[(?:[^\[\]]|\[(?:[^\[\]]|\[[^\[\]]*\])*\])*\])*\])?\s*\(">
+        <functionName>
+          <nameExpr expr="(?-i)\w+(?=\s*(?:\[[^\]]*\])?\s*\($)"/>
+        </functionName>
+        <className>
+          <nameExpr expr="(?-i)^func\s*\([^)]*\)"/>
+          <nameExpr expr="\w+(?=\s*(?:\[[^\]]*\])?\s*\))"/>
+        </className>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

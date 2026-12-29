@@ -5,7 +5,6 @@ using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Input;
-using static Caret.Core.Cmd;
 using static Caret.Core.Sci;
 namespace Caret;
 
@@ -42,7 +41,7 @@ public sealed partial class MainWindow : CaretWindow
             if (_started) return; _started = true; LayOutEditors(); AppearanceChanged(); await RestoreAsync(a); if (S.PanelsInOtherInstances || App.FirstInstance && !a.NoSession && !a.MultiInstance) foreach (var p in S.OpenPanels.ToArray()) if (_panels.TryGetValue(p, out var x)) Dock.Show(x);
             if (Views.All(v => v.Docs.Count == 0)) NewDoc(); else if (S.OpenNewOnStartup && a.Files.Count == 0) NewDoc();
             StartTimers(); _ = Program.ListenAsync(c => DispatcherQueue.TryEnqueue(() => _ = App.Run(async () => { Show(); await OpenArgsAsync(c); }))); Active.FocusEditor(); UpdateAll(); NotifyPlugins(p => p.Ready());
-            if (a.SystemTray) MinimizeToTray(); if (a.AlwaysOnTop) Execute(IDM_VIEW_ALWAYSONTOP); if (S.LoadError != null) await InfoAsync("Settings", S.LoadError); if (App.KeysError != null) await InfoAsync("Shortcuts", App.KeysError);
+            if (a.SystemTray) MinimizeToTray(); if (a.AlwaysOnTop) Execute(CommandId.AlwaysOnTop); if (S.LoadError != null) await InfoAsync("Settings", S.LoadError); if (App.KeysError != null) await InfoAsync("Shortcuts", App.KeysError);
             if (a.Help) await InfoAsync("Command line arguments", CommandLine.HelpText); if (a.LoadingTime) await InfoAsync("Loading time", $"{Program.Clock.Elapsed.TotalSeconds:0.00} seconds"); if (a.QuickPrint) { await PrintAsync(false); await ExitAsync(); return; } GhostType(a); _ = Task.Run(DeleteOldUpdates); if (S.AutoUpdateCheck && Feed != "") _ = App.Run(() => CheckUpdateAsync(true));
         });
     }
@@ -87,7 +86,7 @@ public sealed partial class MainWindow : CaretWindow
     public async Task ExecuteAsync(int id)
     {
         if (_dynamic.TryGetValue(id, out var d)) { d(); UpdateMenuState(); return; } if (!_cmd.TryGetValue(id, out var f)) { Flash($"Command {id} is not available."); return; } if (_enabled.TryGetValue(id, out var en) && !en()) return;
-        if (_recording && id is not (IDM_MACRO_STARTRECORDINGMACRO or IDM_MACRO_STOPRECORDINGMACRO)) { _macro.Add(new(2, 0, id, 0, "")); _suppressRecord++; try { await App.Run(f); } finally { _suppressRecord--; } } else await App.Run(f);
+        if (_recording && id is not (CommandId.StartRecording or CommandId.StopRecording)) { _macro.Add(new(2, 0, id, 0, "")); _suppressRecord++; try { await App.Run(f); } finally { _suppressRecord--; } } else await App.Run(f);
         if (!IsClosed) UpdateMenuState();
     }
     void OnPreviewKey(object s, KeyRoutedEventArgs e)
@@ -109,11 +108,28 @@ public sealed partial class MainWindow : CaretWindow
     readonly List<(int id, KeyCombo key)> _dynamicKeys = [];
 
     // ---- menu --------------------------------------------------------------------------------------
-    sealed record MenuNode(string? Text, string? Key, int Id, string? Name, bool Sep, List<MenuNode>? Items); sealed record MenuRoot(List<MenuNode> Menu, List<MenuNode> FlatLanguages);
-    static MenuRoot? _def; static MenuRoot Def => _def ??= JsonSerializer.Deserialize<MenuRoot>(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "menu.json")), new JsonSerializerOptions(JsonSerializerDefaults.Web))!;
-    static (string text, string? key) Label(string t) { t = t.Replace("Notepad++", "Bracepad"); var sb = new StringBuilder(); string? k = null; for (int i = 0; i < t.Length; i++) { if (t[i] == '&' && i + 1 < t.Length) { if (t[i + 1] == '&') { sb.Append('&'); i++; } else k ??= char.ToUpperInvariant(t[i + 1]).ToString(); } else sb.Append(t[i]); } return (sb.ToString().Split('\t')[0], k); }
-    public static string CommandText(int id) { MenuNode? F(IEnumerable<MenuNode> l) { foreach (var n in l) { if (n.Id == id) return n; if (n.Items != null && F(n.Items) is { } x) return x; } return null; } return Label(App.Loc.Command(id, F(Def.Menu)?.Text ?? F(Def.FlatLanguages)?.Text ?? Cmd.ByName.FirstOrDefault(k => k.Value == id).Key ?? id.ToString())).text; }
-    public static IEnumerable<(string Path, int Id)> AllMenuCommands() { IEnumerable<(string, int)> F(IEnumerable<MenuNode> l, string p) { foreach (var n in l) if (n.Items != null) { foreach (var x in F(n.Items, p + Label(App.Loc.Menu(n.Key, n.Text!)).text + " › ")) yield return x; } else if (n.Id != 0) yield return (p + Label(App.Loc.Command(n.Id, n.Text!)).text, n.Id); } return F(Def.Menu, ""); }
+    sealed class MenuNode { public string? Text { get; set; } public string? Key { get; set; } public int Id; public List<MenuNode>? Items { get; set; } public bool Sep => Text == null; }
+    static List<MenuNode>? _def; static List<MenuNode> Def => _def ??= [.. System.Text.Json.Nodes.JsonNode.Parse(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "menu.json")))!.AsArray().SelectMany(n => ReadMenu(n!))];
+    /// <summary>One entry of menu.json: "-", a command, a submenu, or a place that is filled from the lists of languages or character sets.</summary>
+    static IEnumerable<MenuNode> ReadMenu(System.Text.Json.Nodes.JsonNode n)
+    {
+        static MenuNode Sub(string text, IEnumerable<MenuNode> items) => new() { Text = text, Items = [.. items] };
+        if (n is System.Text.Json.Nodes.JsonValue) return [new()];
+        if ((string?)n["fill"] == "charsets") return CharacterSets.All.GroupBy(c => c.Group).OrderBy(g => g.Key).Select(g => Sub(g.Key, g.Select(c => new MenuNode { Text = c.Name, Id = c.CommandId })));
+        if ((string?)n["fill"] == "languages") return [new() { Text = "", Key = "languages" }];
+        var m = new MenuNode { Text = (string)n["text"]!, Key = (string?)n["key"] }; if (n["command"] is { } c) m.Id = CommandId.ByName[(string)c!]; else m.Items = [.. n["items"]!.AsArray().SelectMany(x => ReadMenu(x!))]; return [m];
+    }
+    /// <summary>The languages of the menu, plain text first; in submenus by first letter if the user prefers that.</summary>
+    static IEnumerable<MenuNode> LanguageNodes(bool byLetter)
+    {
+        static MenuNode Of(LanguageInfo l) => new() { Text = l.Label.Replace("&", "&&"), Id = l.Command }; var all = App.Languages.All.Where(l => l.Command != 0 && l != App.Languages.Normal).OrderBy(l => l.Label, StringComparer.OrdinalIgnoreCase);
+        return new[] { Of(App.Languages.Normal), new() }.Concat(byLetter ? all.GroupBy(l => char.ToUpperInvariant(l.Label[0])).Select(g => new MenuNode { Text = $"&{g.Key}", Items = [.. g.Select(Of)] }) : all.Select(Of));
+    }
+    static IEnumerable<MenuNode> Expand(IEnumerable<MenuNode> nodes, bool byLetter = false) => nodes.SelectMany(n => n.Key == "languages" ? LanguageNodes(byLetter) : [n]);
+    static (string text, string? key) Label(string t) { var sb = new StringBuilder(); string? k = null; for (int i = 0; i < t.Length; i++) { if (t[i] == '&' && i + 1 < t.Length) { if (t[i + 1] == '&') { sb.Append('&'); i++; } else k ??= char.ToUpperInvariant(t[i + 1]).ToString(); } else sb.Append(t[i]); } return (sb.ToString().Split('\t')[0], k); }
+    public static string CommandText(int id) { MenuNode? F(IEnumerable<MenuNode> l) { foreach (var n in Expand(l)) { if (n.Id == id && !n.Sep) return n; if (n.Items != null && F(n.Items) is { } x) return x; } return null; } return Label(App.Loc.Menu(F(Def)?.Text ?? OutsideMenu.GetValueOrDefault(id) ?? CommandId.ByName.FirstOrDefault(k => k.Value == id).Key ?? id.ToString())).text; }
+    static readonly Dictionary<int, string> OutsideMenu = new() { [CommandId.ReopenClosed] = "Reopen the last closed file", [CommandId.OpenAllRecent] = "Open all recent files", [CommandId.ClearRecent] = "Clear the list of recent files", [CommandId.ManagePlugins] = "Manage plugins…", [CommandId.EditMacros] = "Edit macros…", [CommandId.EditRunCommands] = "Edit run commands…" };
+    public static IEnumerable<(string Path, int Id)> AllMenuCommands() { IEnumerable<(string, int)> F(IEnumerable<MenuNode> l, string p) { foreach (var n in Expand(l)) if (n.Items != null) { foreach (var x in F(n.Items, p + Label(App.Loc.Menu(n.Text!)).text + " › ")) yield return x; } else if (n.Id != 0) yield return (p + Label(App.Loc.Menu(n.Text!)).text, n.Id); } return F(Def, ""); }
     string KeyText(int id) => App.Keys.Menu.TryGetValue(id, out var k) && k.Keys.Count > 0 ? k.Keys[0].ToString() : _dynamicKeys.FirstOrDefault(d => d.id == id) is { id: not 0 } dk ? dk.key.ToString() : "";
     MenuFlyoutItem Leaf(int id, string text)
     {
@@ -121,45 +137,45 @@ public sealed partial class MainWindow : CaretWindow
     }
     void Fill(IList<MenuFlyoutItemBase> into, IEnumerable<MenuNode> nodes)
     {
-        foreach (var n in nodes)
+        foreach (var n in Expand(nodes, S.CompactLanguageMenu))
         {
             if (n.Sep) { if (into.Count > 0 && into[^1] is not MenuFlyoutSeparator) into.Add(new MenuFlyoutSeparator()); }
-            else if (n.Items != null) { var (t, a) = Label(App.Loc.Menu(n.Key, n.Text!)); var sub = new MenuFlyoutSubItem { Text = t }; if (a != null) sub.AccessKey = a; Fill(sub.Items, n.Items); if (sub.Items.Count > 0) into.Add(sub); }
+            else if (n.Items != null) { var (t, a) = Label(App.Loc.Menu(n.Text!)); var sub = new MenuFlyoutSubItem { Text = t }; if (a != null) sub.AccessKey = a; Fill(sub.Items, n.Items); if (sub.Items.Count > 0) into.Add(sub); }
             else if (n.Id is >= 46000 and < 47000 && App.Languages.ByMenu(n.Id) is { } l && S.DisabledLanguages.Contains(l.Name)) { }
-            else into.Add(Leaf(n.Id, App.Loc.Command(n.Id, n.Text!)));
+            else into.Add(Leaf(n.Id, App.Loc.Menu(n.Text!)));
         }
     }
     public void RebuildMenu()
     {
         _items.Clear(); _dynamic.Clear(); _dynamicKeys.Clear(); _menu.Items.Clear(); RegisterDynamic();
-        foreach (var top in Def.Menu)
+        foreach (var top in Def)
         {
-            var (t, a) = Label(App.Loc.Menu(top.Key, top.Text!)); var m = new MenuBarItem { Title = t }; if (a != null) m.AccessKey = a; var name = Label(top.Text!).text; var nodes = name == "Language" && !S.CompactLanguageMenu ? Def.FlatLanguages.Concat(top.Items!.Skip(top.Items!.FindLastIndex(i => i.Sep))) : top.Items!; Fill(m.Items, nodes); Extend(name, m.Items); _menu.Items.Add(m);
+            var (t, a) = Label(App.Loc.Menu(top.Text!)); var m = new MenuBarItem { Title = t }; if (a != null) m.AccessKey = a; Fill(m.Items, top.Items!); Extend(top.Key, m.Items); _menu.Items.Add(m);
         }
         RebuildKeys(); foreach (var (id, i) in _items) i.KeyboardAcceleratorTextOverride = KeyText(id); UpdateMenuState(); BuildToolbar();
     }
     MenuFlyoutItem Dyn(int id, string text, Action a, KeyCombo key = default, bool toggle = false) { _dynamic[id] = a; if (!key.IsEmpty) _dynamicKeys.Add((id, key)); MenuFlyoutItem m = toggle ? new ToggleMenuFlyoutItem() : new MenuFlyoutItem(); m.Text = text; m.KeyboardAcceleratorTextOverride = key.ToString(); m.Click += (_, _) => Execute(id); return m; }
-    void Extend(string menu, IList<MenuFlyoutItemBase> items)
+    void Extend(string? menu, IList<MenuFlyoutItemBase> items)
     {
         void Sep() { if (items.Count > 0 && items[^1] is not MenuFlyoutSeparator) items.Add(new MenuFlyoutSeparator()); }
         switch (menu)
         {
-            case "File":
-                if (S.RecentFiles.Count == 0) break; int at = items.Count - 1; IList<MenuFlyoutItemBase> host = items; if (S.RecentInSubmenu) { var sub = new MenuFlyoutSubItem { Text = "Recent Files" }; items.Insert(at++, sub); host = sub.Items; at = 0; }
+            case "file":
+                if (S.RecentFiles.Count == 0) break; int at = items.Count - 1; IList<MenuFlyoutItemBase> host = items; if (S.RecentInSubmenu) { var sub = new MenuFlyoutSubItem { Text = Ui_.L("Recent files") }; items.Insert(at++, sub); host = sub.Items; at = 0; }
                 foreach (var (f, i) in S.RecentFiles.Take(S.MaxRecentFiles).Select((f, i) => (f, i))) { int id = 60000 + i; var name = S.RecentDisplay == 1 ? f : S.RecentDisplay == 2 ? System.IO.Path.GetFileName(f) : Shorten(f, Math.Max(10, S.RecentMaxLength)); host.Insert(at++, Dyn(id, $"{i + 1}: {name}", () => _ = App.Run(() => OpenAsync([f])))); }
-                host.Insert(at++, new MenuFlyoutSeparator()); host.Insert(at++, Leaf(IDM_FILE_RESTORELASTCLOSEDFILE, "Restore Recent Closed File")); host.Insert(at++, Leaf(IDM_OPEN_ALL_RECENT_FILE, "Open All Recent Files")); host.Insert(at++, Leaf(IDM_CLEAN_RECENT_FILE_LIST, "Empty Recent Files List")); if (!S.RecentInSubmenu) host.Insert(at, new MenuFlyoutSeparator()); break;
-            case "Language":
+                host.Insert(at++, new MenuFlyoutSeparator()); host.Insert(at++, Leaf(CommandId.ReopenClosed, CommandText(CommandId.ReopenClosed))); host.Insert(at++, Leaf(CommandId.OpenAllRecent, CommandText(CommandId.OpenAllRecent))); host.Insert(at++, Leaf(CommandId.ClearRecent, CommandText(CommandId.ClearRecent))); if (!S.RecentInSubmenu) host.Insert(at, new MenuFlyoutSeparator()); break;
+            case "language":
                 Sep(); foreach (var (n, i) in App.Udls.Select(u => u.Name).Distinct().Select((n, i) => (n, i))) { var m = Dyn(61000 + i, n, () => SetUdl(n), default, true); m.Tag = n; _udlItems.Add(m); items.Add(m); } break;
-            case "Macro": Sep(); Grouped(items, App.Keys.Macros.Select((m, i) => (m.Name, m.Folder, 62000 + i, (Action)(() => PlayMacro(m.Steps)), m.Key))); break;
-            case "Run": Sep(); Grouped(items, App.Keys.Commands.Select((m, i) => (m.Name, m.Folder, 63000 + i, (Action)(() => RunCommandLine(m.Command)), m.Key))); break;
-            case "Plugins": ExtendPlugins(items); break;
-            case "Window": { Sep(); int i = 0; foreach (var v in Views) foreach (var b in v.Docs.Take(12)) { var m = Dyn(65000 + i, $"{++i}: {b.Name}{(b.Dirty ? "*" : "")}", () => Activate(b, v), default, true); m.Tag = b; _winItems.Add((m, v)); items.Add(m); } break; }
+            case "macro": Sep(); Grouped(items, App.Keys.Macros.Select((m, i) => (m.Name, m.Folder, 62000 + i, (Action)(() => PlayMacro(m.Steps)), m.Key))); break;
+            case "run": Sep(); Grouped(items, App.Keys.Commands.Select((m, i) => (m.Name, m.Folder, 63000 + i, (Action)(() => RunCommandLine(m.Command)), m.Key))); break;
+            case "plugins": ExtendPlugins(items); break;
+            case "window": { Sep(); int i = 0; foreach (var v in Views) foreach (var b in v.Docs.Take(12)) { var m = Dyn(65000 + i, $"{++i}: {b.Name}{(b.Dirty ? "*" : "")}", () => Activate(b, v), default, true); m.Tag = b; _winItems.Add((m, v)); items.Add(m); } break; }
         }
     }
     void Grouped(IList<MenuFlyoutItemBase> items, IEnumerable<(string name, string folder, int id, Action act, KeyCombo key)> l)
     {
         var subs = new Dictionary<string, MenuFlyoutSubItem>(); foreach (var (name, folder, id, act, key) in l) { var m = Dyn(id, Label(name).text, act, key); if (folder == "") items.Add(m); else { if (!subs.TryGetValue(folder, out var s)) { subs[folder] = s = new() { Text = folder }; items.Add(s); } s.Items.Add(m); } }
-        if (l.Any()) { items.Add(new MenuFlyoutSeparator()); items.Add(Ui_.Item("Modify Shortcut/Delete…", () => new ShortcutWindow(this, items == null ? 0 : l.First().id >= 63000 ? 2 : 1).Show())); }
+        if (l.Any()) { items.Add(new MenuFlyoutSeparator()); items.Add(Ui_.Item("Change or delete…", () => new ShortcutWindow(this, items == null ? 0 : l.First().id >= 63000 ? 2 : 1).Show())); }
     }
     readonly List<MenuFlyoutItem> _udlItems = []; readonly List<(MenuFlyoutItem, EditorView)> _winItems = [];
     static string Shorten(string f, int max) { if (f.Length <= max) return f; var n = System.IO.Path.GetFileName(f); int keep = max - n.Length - 4; return keep < 4 ? "…\\" + n : f[..keep] + "…\\" + n; }
@@ -175,11 +191,11 @@ public sealed partial class MainWindow : CaretWindow
     }
 
     // ---- toolbar -----------------------------------------------------------------------------------
-    public static readonly (int id, string glyph)[] ToolDefs = [(IDM_FILE_NEW, "\uE8A5"), (IDM_FILE_OPEN, "\uE838"), (IDM_FILE_SAVE, "\uE74E"), (IDM_FILE_SAVEALL, "\uEA35"), (IDM_FILE_CLOSE, "\uE8BB"), (IDM_FILE_CLOSEALL, "\uE8E6"), (IDM_FILE_PRINT, "\uE749"), (0, ""), (IDM_EDIT_CUT, "\uE8C6"), (IDM_EDIT_COPY, "\uE8C8"), (IDM_EDIT_PASTE, "\uE77F"), (0, ""), (IDM_EDIT_UNDO, "\uE7A7"), (IDM_EDIT_REDO, "\uE7A6"), (0, ""), (IDM_SEARCH_FIND, "\uE721"), (IDM_SEARCH_REPLACE, "\uE8AB"), (0, ""), (IDM_VIEW_ZOOMIN, "\uE8A3"), (IDM_VIEW_ZOOMOUT, "\uE71F"), (0, ""), (IDM_VIEW_SYNSCROLLV, "\uE8CB"), (IDM_VIEW_SYNSCROLLH, "\uE8AB"), (0, ""), (IDM_VIEW_WRAP, "\uE751"), (IDM_VIEW_ALL_CHARACTERS, "\uE8D2"), (IDM_VIEW_INDENT_GUIDE, "\uE8E4"), (0, ""), (IDM_LANG_USER_DLG, "\uE8F2"), (IDM_VIEW_DOC_MAP, "\uE707"), (IDM_VIEW_DOCLIST, "\uE8FD"), (IDM_VIEW_FUNC_LIST, "\uE943"), (IDM_VIEW_FILEBROWSER, "\uE8B7"), (0, ""), (IDM_VIEW_MONITORING, "\uE7B3"), (0, ""), (IDM_MACRO_STARTRECORDINGMACRO, "\uE7C8"), (IDM_MACRO_STOPRECORDINGMACRO, "\uE71A"), (IDM_MACRO_PLAYBACKRECORDEDMACRO, "\uE768"), (IDM_MACRO_RUNMULTIMACRODLG, "\uEB9D"), (IDM_MACRO_SAVECURRENTMACRO, "\uE78C")];
+    public static readonly (int id, string glyph)[] ToolDefs = [(CommandId.NewFile, "\uE8A5"), (CommandId.OpenFile, "\uE838"), (CommandId.Save, "\uE74E"), (CommandId.SaveAll, "\uEA35"), (CommandId.CloseFile, "\uE8BB"), (CommandId.CloseAll, "\uE8E6"), (CommandId.Print, "\uE749"), (0, ""), (CommandId.Cut, "\uE8C6"), (CommandId.Copy, "\uE8C8"), (CommandId.Paste, "\uE77F"), (0, ""), (CommandId.Undo, "\uE7A7"), (CommandId.Redo, "\uE7A6"), (0, ""), (CommandId.Find, "\uE721"), (CommandId.Replace, "\uE8AB"), (0, ""), (CommandId.ZoomIn, "\uE8A3"), (CommandId.ZoomOut, "\uE71F"), (0, ""), (CommandId.SyncVertical, "\uE8CB"), (CommandId.SyncHorizontal, "\uE8AB"), (0, ""), (CommandId.WordWrap, "\uE751"), (CommandId.ShowEverything, "\uE8D2"), (CommandId.IndentGuides, "\uE8E4"), (0, ""), (CommandId.DefineLanguage, "\uE8F2"), (CommandId.DocumentMap, "\uE707"), (CommandId.DocumentList, "\uE8FD"), (CommandId.FunctionList, "\uE943"), (CommandId.WorkspacePanel, "\uE8B7"), (0, ""), (CommandId.FollowFile, "\uE7B3"), (0, ""), (CommandId.StartRecording, "\uE7C8"), (CommandId.StopRecording, "\uE71A"), (CommandId.PlayMacro, "\uE768"), (CommandId.RepeatMacro, "\uEB9D"), (CommandId.SaveMacro, "\uE78C")];
     public void BuildToolbar()
     {
         _tools.Children.Clear(); _toolButtons.Clear(); bool sep = true; double size = S.LargeToolbar ? 20 : 16;
-        void Add(int id, string glyph, string tip, Action act) { var b = Ui_.Icon(glyph, tip, act, size); b.Padding = new(S.LargeToolbar ? 9 : 7); b.IsTabStop = false; b.AllowFocusOnInteraction = false; if (id == IDM_MACRO_STARTRECORDINGMACRO) ((FontIcon)b.Content).Foreground = Ui_.Brush(0xD13438); _tools.Children.Add(b); if (!_toolButtons.TryGetValue(id, out var l)) _toolButtons[id] = l = []; l.Add(b); sep = false; }
+        void Add(int id, string glyph, string tip, Action act) { var b = Ui_.Icon(glyph, tip, act, size); b.Padding = new(S.LargeToolbar ? 9 : 7); b.IsTabStop = false; b.AllowFocusOnInteraction = false; if (id == CommandId.StartRecording) ((FontIcon)b.Content).Foreground = Ui_.Brush(0xD13438); _tools.Children.Add(b); if (!_toolButtons.TryGetValue(id, out var l)) _toolButtons[id] = l = []; l.Add(b); sep = false; }
         foreach (var (id, g) in ToolDefs)
         {
             if (id == 0) { if (!sep) _tools.Children.Add(new Border { Width = 1, Height = 18, Margin = new(4, 0, 4, 0), Background = Ui_.Brush(0x808080, 90), VerticalAlignment = VerticalAlignment.Center }); sep = true; continue; }
@@ -194,9 +210,9 @@ public sealed partial class MainWindow : CaretWindow
     {
         Button B(int col, string name, Action? click) { var b = new Button { Style = (Style)Application.Current.Resources["StatusButton"] }; Microsoft.UI.Xaml.Automation.AutomationProperties.SetAutomationId(b, name); if (click != null) b.Click += (_, _) => click(); Grid.SetColumn(b, col); _status.Children.Add(b); return b; }
         foreach (var w in new[] { new GridLength(1, GridUnitType.Star), GridLength.Auto, GridLength.Auto, GridLength.Auto, GridLength.Auto, GridLength.Auto }) _status.ColumnDefinitions.Add(new() { Width = w });
-        _sType = B(0, "StatusType", null); _sType.HorizontalAlignment = HorizontalAlignment.Left; _sSize = B(1, "StatusSize", () => Execute(IDM_VIEW_SUMMARY)); _sPos = B(2, "StatusPosition", () => Execute(IDM_SEARCH_GOTOLINE)); _sEol = B(3, "StatusEol", null); _sEnc = B(4, "StatusEncoding", null); _sIns = B(5, "StatusInsert", () => { Ed.Send(SCI_EDITTOGGLEOVERTYPE); UpdateStatus(); });
-        _status.Children.Add(_flash); MenuFlyout F(string menu, bool sub = false) { var f = new MenuFlyout(); f.Opening += (_, _) => { f.Items.Clear(); int n = _items.Count; Fill(f.Items, sub ? Def.Menu.First(m => Label(m.Text!).text == "Edit").Items!.First(i => i.Key == menu).Items! : Def.Menu.First(m => Label(m.Text!).text == menu).Items!); UpdateMenuState(); _items.RemoveRange(n, _items.Count - n); }; return f; }
-        _sEol.Flyout = F("edit-eolConversion", true); _sEnc.Flyout = F("Encoding"); _sType.Flyout = F("Language");
+        _sType = B(0, "StatusType", null); _sType.HorizontalAlignment = HorizontalAlignment.Left; _sSize = B(1, "StatusSize", () => Execute(CommandId.Statistics)); _sPos = B(2, "StatusPosition", () => Execute(CommandId.GoToLine)); _sEol = B(3, "StatusEol", null); _sEnc = B(4, "StatusEncoding", null); _sIns = B(5, "StatusInsert", () => { Ed.Send(SCI_EDITTOGGLEOVERTYPE); UpdateStatus(); });
+        _status.Children.Add(_flash); MenuFlyout F(string menu) { var f = new MenuFlyout(); f.Opening += (_, _) => { f.Items.Clear(); int n = _items.Count; Fill(f.Items, Def.Concat(Def.SelectMany(m => m.Items!)).First(m => m.Key == menu).Items!); UpdateMenuState(); _items.RemoveRange(n, _items.Count - n); }; return f; }
+        _sEol.Flyout = F("lineEnds"); _sEnc.Flyout = F("encoding"); _sType.Flyout = F("language");
     }
     public void Flash(string m, bool error = false)
     {
@@ -207,7 +223,7 @@ public sealed partial class MainWindow : CaretWindow
     bool _statusQueued; public void QueueStatus() { if (_statusQueued) return; _statusQueued = true; DispatcherQueue.TryEnqueue(() => { _statusQueued = false; UpdateStatus(); }); }
     public void UpdateStatus()
     {
-        if (Active.Current is not { } d) return; var e = Ed; long p = e.Pos; int l = e.LineOf(p); _sType.Content = d.Udl != null ? "User Defined language file - " + d.Udl.Name : d.Lang.Desc != "" ? d.Lang.Desc : d.Lang.Short; _sSize.Content = $"length : {e.Length:N0}    lines : {e.LineCount:N0}";
+        if (Active.Current is not { } d) return; var e = Ed; long p = e.Pos; int l = e.LineOf(p); _sType.Content = d.Udl != null ? "User Defined language file - " + d.Udl.Name : d.Lang.Label; _sSize.Content = $"length : {e.Length:N0}    lines : {e.LineCount:N0}";
         string sel = ""; if (e.HasSelection || e.SelCount > 1)
         {
             if (e.SelCount > 1 && !e.IsRect) sel = $"    Sel : {e.SelCount} selections"; else if (e.IsRect) { int a = e.LineOf(e.SelStart), b = e.LineOf(e.SelEnd); long ch = Enumerable.Range(0, Math.Min(e.SelCount, 100000)).Sum(i => e.Send(SCI_COUNTCHARACTERS, e.Send(SCI_GETSELECTIONNSTART, i), e.Send(SCI_GETSELECTIONNEND, i))); sel = $"    Sel : {ch:N0} | {b - a + 1}"; }
@@ -260,7 +276,7 @@ public sealed partial class MainWindow : CaretWindow
         if (!v.Docs.Contains(b)) return; bool change = v.Current != b || Active != v; if (v.Current is { } old && old != b) old.LastActive = DateTime.UtcNow; Active = v; v.Attach(b); v.Tabs.Refresh(); if (!change) return; v.FocusEditor(); UpdateAll(); ActiveChanged(); if (S.CheckChangesAllFiles == false) _ = App.Run(CheckDiskAsync);
     }
     void ActiveChanged() { foreach (var p in _panels.Values) p.DocActivated(); if (Active.Current is { } d) NotifyPlugins(p => p.DocumentActivated(d.FullName)); }
-    bool Escape() { if (Ed.Send(SCI_AUTOCACTIVE) != 0 || Ed.Send(SCI_CALLTIPACTIVE) != 0) return false; if (_bars.Children.Count > 0) { CloseIncremental(); return true; } if (DistractionFree) { Execute(IDM_VIEW_DISTRACTIONFREE); return true; } if (_postIt) { Execute(IDM_VIEW_POSTIT); return true; } if (_fullScreen) { Execute(IDM_VIEW_FULLSCREENTOGGLE); return true; } return false; }
+    bool Escape() { if (Ed.Send(SCI_AUTOCACTIVE) != 0 || Ed.Send(SCI_CALLTIPACTIVE) != 0) return false; if (_bars.Children.Count > 0) { CloseIncremental(); return true; } if (DistractionFree) { Execute(CommandId.FocusMode); return true; } if (_postIt) { Execute(CommandId.NoteMode); return true; } if (_fullScreen) { Execute(CommandId.FullScreen); return true; } return false; }
     /// <summary>Runs an action on a document in whichever editor shows it, or in the hidden worker.</summary>
     public T With<T>(DocBuffer d, Func<SciEditor, T> f)
     {

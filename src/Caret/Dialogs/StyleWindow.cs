@@ -9,9 +9,9 @@ public sealed partial class StyleWindow : ToolWindow
 {
     readonly ListView _langs = new() { SelectionMode = ListViewSelectionMode.Single }, _styles = new() { SelectionMode = ListViewSelectionMode.Single }; readonly ContentControl _edit = new() { HorizontalContentAlignment = HorizontalAlignment.Stretch }; readonly DispatcherQueueTimer _live; bool _dirty, _done; readonly string _oldLight = S.LightEditorTheme, _oldDark = S.DarkEditorTheme; readonly bool[] _oldOver = Over(); ComboBox _theme = null!; ThemeFile T => App.Themes.Current;
     static bool[] Over() => [S.OverrideFg, S.OverrideBg, S.OverrideFont, S.OverrideSize, S.OverrideBold, S.OverrideItalic, S.OverrideUnderline];
-    public StyleWindow(MainWindow m) : base("Style Configurator", 960, 680, m)
+    public StyleWindow(MainWindow m) : base("Styles and themes", 960, 680, m)
     {
-        _live = Timer(150, () => { foreach (var v in M.Views) v.Relex(); M.SettingsApplied(false); }); var names = ThemeService.Names().ToList();
+        _live = Timer(150, () => { foreach (var v in M.Views) v.Relex(); M.SettingsApplied(false); }); var names = App.Themes.Names().ToList();
         _theme = Combo(IsDark ? "Theme for dark mode" : "Theme for light mode", names, names.IndexOf(App.Themes.CurrentName), i => { App.Themes.Select(names[i]); _dirty = false; Load(); Live(); }); var g = new Grid { ColumnSpacing = 14, RowSpacing = 10 }; foreach (var w in new[] { new GridLength(210), new(210), new(1, GridUnitType.Star) }) g.ColumnDefinitions.Add(new() { Width = w }); foreach (var h in new[] { GridLength.Auto, GridLength.Auto, new(1, GridUnitType.Star) }) g.RowDefinitions.Add(new() { Height = h });
         void Put(FrameworkElement e, int r, int c, int cs = 1) { Grid.SetRow(e, r); Grid.SetColumn(e, c); Grid.SetColumnSpan(e, cs); g.Children.Add(e); } Put(_theme, 0, 0, 3); Put(Head("Language"), 1, 0); Put(Head("Style"), 1, 1); Put(_langs, 2, 0); Put(_styles, 2, 1); Put(Scroll(_edit), 2, 2);
         _langs.SelectionChanged += (_, _) => Styles_(); _styles.SelectionChanged += (_, _) => Edit(); Layout(g, Btn("Save and close", () => { if (_dirty) App.Themes.SaveCurrent(); _done = true; App.SaveSettings(); Close(); }, true), Btn("Cancel", Close)); Closed += (_, _) => { if (!_done) Revert(); }; Load();
@@ -35,7 +35,7 @@ public sealed partial class StyleWindow : ToolWindow
         if (Lex is { } l)
         {
             var li = App.Languages.ByName(l.Name); p.Children.Add(Cols("*,*", 12, new TextBox { Header = Ui_.L("Default extensions"), Text = string.Join(' ', li?.Extensions ?? []), IsReadOnly = true }, Box("Extra extensions", l.UserExt, v => { l.UserExt = v; _dirty = true; })));
-            if (s.KeywordClass is { Length: > 0 } kc) { TextBox A(string h, string t, bool ro) => new() { Header = h, Text = t, IsReadOnly = ro, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 130, IsSpellCheckEnabled = false }; var u = A("Your own keywords", s.UserKeywords, false); u.TextChanged += (_, _) => { s.UserKeywords = u.Text.Replace('\r', ' ').Trim(); Touch(); }; p.Children.Add(Cols("*,*", 12, A("Default keywords", li?.Keywords.GetValueOrDefault(kc, "") ?? "", true), u)); }
+            if (s.KeywordClass is { Length: > 0 } kc) { TextBox A(string h, string t, bool ro) => new() { Header = h, Text = t, IsReadOnly = ro, AcceptsReturn = true, TextWrapping = TextWrapping.Wrap, Height = 130, IsSpellCheckEnabled = false }; var u = A("Your own keywords", s.UserKeywords, false); u.TextChanged += (_, _) => { s.UserKeywords = u.Text.Replace('\r', ' ').Trim(); Touch(); }; p.Children.Add(Cols("*,*", 12, A("Default keywords", li?.Words(kc) ?? "", true), u)); }
         }
         _edit.Content = p; ColorButton Color_(string n, uint v, Action<uint> set) { var c = new ColorButton(n, v); c.Picked += x => { set(x); Touch(); }; return c; }
     }

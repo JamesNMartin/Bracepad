@@ -2,7 +2,6 @@ using System.Runtime.InteropServices;
 using Caret;
 using Caret.Core;
 using Caret.PluginApi;
-using static Caret.Core.Cmd;
 namespace CaretUiTests;
 
 /// <summary>Takes pictures of Bracepad's own windows when CARET_SHOTS names a folder.</summary>
@@ -28,12 +27,12 @@ public sealed partial class Shots : ICaretPlugin
         await Task.Delay(800); foreach (var b in Enum.GetValues<Backdrop>()) foreach (var t in new[] { ThemeMode.Light, ThemeMode.Dark }) { await Look(b, t); await Shoot($"main-{b}-{t}", M); }
         foreach (var t in new[] { ThemeMode.Light, ThemeMode.Dark })
         {
-            await Look(Backdrop.Mica, t); foreach (int id in new[] { IDM_VIEW_FUNC_LIST, IDM_VIEW_DOC_MAP, IDM_VIEW_DOCLIST }) await M.ExecuteAsync(id); M.FindAll(new() { Find = "tabs" }, [M.Doc], false); await Task.Delay(1200); await Shoot($"panels-{t}", M); foreach (int id in new[] { IDM_VIEW_FUNC_LIST, IDM_VIEW_DOC_MAP, IDM_VIEW_DOCLIST }) await M.ExecuteAsync(id);
-            foreach (var (n, id) in new[] { ("find", IDM_SEARCH_FIND), ("replace", IDM_SEARCH_REPLACE), ("infiles", IDM_SEARCH_FINDINFILES), ("mark", IDM_SEARCH_MARK), ("prefs", IDM_SETTING_PREFERENCE), ("style", IDM_LANGSTYLE_CONFIG_DLG), ("keys", IDM_SETTING_SHORTCUT_MAPPER), ("udl", IDM_LANG_USER_DLG), ("run", IDM_EXECUTE), ("hash", IDM_TOOL_MD5_GENERATE), ("column", IDM_EDIT_COLUMNMODE), ("windows", IDM_WINDOW_WINDOWS), ("plugins", IDM_SETTING_PLUGINADM) }) await Dialog($"{n}-{t}", id);
+            await Look(Backdrop.Mica, t); foreach (int id in new[] { CommandId.FunctionList, CommandId.DocumentMap, CommandId.DocumentList }) await M.ExecuteAsync(id); M.FindAll(new() { Find = "tabs" }, [M.Doc], false); await Task.Delay(1200); await Shoot($"panels-{t}", M); foreach (int id in new[] { CommandId.FunctionList, CommandId.DocumentMap, CommandId.DocumentList }) await M.ExecuteAsync(id);
+            foreach (var (n, id) in new[] { ("find", CommandId.Find), ("replace", CommandId.Replace), ("infiles", CommandId.FindInFiles), ("mark", CommandId.MarkMatches), ("prefs", CommandId.Preferences), ("style", CommandId.StyleSettings), ("keys", CommandId.Shortcuts), ("udl", CommandId.DefineLanguage), ("run", CommandId.Run), ("hash", CommandId.Md5Text), ("column", CommandId.ColumnEditor), ("windows", CommandId.WindowList), ("plugins", CommandId.ManagePlugins) }) await Dialog($"{n}-{t}", id);
         }
         await Look(Backdrop.Mica, ThemeMode.Dark); var menu = Find<Microsoft.UI.Xaml.Controls.MenuBarItem>(M.Root).ElementAt(2); ((Microsoft.UI.Xaml.Automation.Provider.IExpandCollapseProvider)Microsoft.UI.Xaml.Automation.Peers.FrameworkElementAutomationPeer.CreatePeerForElement(menu).GetPattern(Microsoft.UI.Xaml.Automation.Peers.PatternInterface.ExpandCollapse)).Expand(); await Task.Delay(400); await Shoot("menu", M); foreach (var p in Microsoft.UI.Xaml.Media.VisualTreeHelper.GetOpenPopupsForXamlRoot(M.Root.XamlRoot)) p.IsOpen = false;
         foreach (var p in PreferencesWindow.PageNames) { var w = new PreferencesWindow(M, p); w.Show(); await Task.Delay(500); await Shoot("pref-" + string.Concat(p.Where(char.IsLetterOrDigit)), w); w.Close(); }
-        await M.ExecuteAsync(IDM_VIEW_CLONE_TO_ANOTHER_VIEW); await Task.Delay(400); await Shoot("split", M); M.Execute(IDM_FILE_PRINT); await Task.Delay(6000); await Shoot("print", M); File.WriteAllText(Path.Combine(_dir, "print.txt"), $"preview pages requested: {M.PreviewedPages}\n");
+        await M.ExecuteAsync(CommandId.CloneToOtherView); await Task.Delay(400); await Shoot("split", M); M.Execute(CommandId.Print); await Task.Delay(6000); await Shoot("print", M); File.WriteAllText(Path.Combine(_dir, "print.txt"), $"preview pages requested: {M.PreviewedPages}\n");
     }
     static IEnumerable<T> Find<T>(Microsoft.UI.Xaml.DependencyObject o) where T : class { for (int i = 0; i < Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChildrenCount(o); i++) { var c = Microsoft.UI.Xaml.Media.VisualTreeHelper.GetChild(o, i); if (c is T t) yield return t; foreach (var x in Find<T>(c)) yield return x; } }
 }

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="objc" id="objc" commentExpr="/\*.*?\*/|//[^\n]*">
+      <classRange mainExpr="(?-i)^@(?:implementation|interface|protocol)\s+\w+.*?^@end">
+        <className>
+          <nameExpr expr="(?-i)@\w+\s+\K\w+"/>
+        </className>
+        <function mainExpr="(?-i)^[ \t]*[-+]\s*\([^)\n]*\)[^;{]*(?=\s*[;{])">
+          <functionName>
+            <funcNameExpr expr="\)\s*\K.*"/>
+          </functionName>
+        </function>
+      </classRange>
+      <function mainExpr="(?-i)^[ \t]*[-+]\s*\([^)\n]*\)[^;{]*(?=\s*[;{])|(?:^|(?&lt;=[{};]))[ \t]*(?!(?:else|return|typedef|new|delete|throw|case|goto|#)\b)(?:template\s*&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;\s*)?(?:[A-Za-z_][\w:]*(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?(?:::[\w:]+)?[\s*&amp;]+)*(?!(?:if|for|foreach|while|switch|catch|return|else|new|throw|using|lock|fixed|sizeof|delete|do|case|goto|await|yield|synchronized|when|and|or|not|in|is|as|typeof|function|assert|defined)\b)(?:[A-Za-z_~][\w]*(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?::)*(?:~?[A-Za-z_]\w*|operator\s*(?:\(\)|[^\s(]+|[\w ]+))\s*\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)\s*(?:const|noexcept(?:\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\))?|override|final|volatile|&amp;&amp;?|-&gt;\s*[\w:&lt;&gt;*&amp; ,]+|\s)*(?::\s*(?:[\w:]+(?:&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;(?:[^&lt;&gt;]|&lt;[^&lt;&gt;]*&gt;)*&gt;)*&gt;)*&gt;)?\s*(?:\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()&quot;\']++|&quot;(?:\\.|[^&quot;\\\n])*&quot;|'(?:\\.|[^'\\\n])*'|\((?:[^()]++|\([^()]*\))*+\)|[&quot;\'])*+\)|[&quot;\'])*+\)|\{[^{}]*\})(?:\.\.\.)?\s*,?\s*)+)?\{">
+        <functionName>
+          <nameExpr expr="(?-i)^\s*[-+]\s*\([^)\n]*\)\s*\K.*|[A-Za-z_]\w*(?=\s*\()"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

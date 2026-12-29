@@ -1,39 +1,22 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!-- ==========================================================================\
-|
-|   To learn how to make your own language parser, please check the following
-|   link:
-|       https://npp-user-manual.org/docs/function-list/
-|
-\=========================================================================== -->
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
-	<functionList>
-		<!-- ======================================================== [ Raku ] -->
-
-		<parser
-			displayName="Raku"
-			id         ="raku_function"
-			commentExpr="(?x)                                               # Utilize inline comments (see `RegEx - Pattern Modifiers`)
-							(?m-s:\x23.*$)                                  # Single Line Comment
-						"
-		>
-			<function
-				mainExpr="(?x)                                              # Utilize inline comments (see `RegEx - Pattern Modifiers`)
-						sub
-						\s+
-						[A-Za-z_]\w*
-						(\s*\([^()]*\))?                                    # prototype or signature
-						(\s*\:\s*[^{]+)?                                    # attributes
-						\s*\{                                               # start of class body
-					"
-			>
-				<functionName>
-					<nameExpr expr="(?:sub\s+)?\K[A-Za-z_]\w*" />
-				</functionName>
-				<className>
-					<nameExpr expr="[A-Za-z_]\w*(?=\s*:{2})" />
-				</className>
-			</function>
-		</parser>
-	</functionList>
+  <functionList>
+    <parser displayName="raku" id="raku" commentExpr="^=begin\b.*?^=end\b[^\n]*|#[^\n]*">
+      <classRange mainExpr="(?-i)^[ \t]*(?:(?:my|our)\s+)?(?:class|role|grammar|module|package)\s+[\w:'-]+[^;{]*\{" openSymbole="\{" closeSymbole="\}">
+        <className>
+          <nameExpr expr="(?:class|role|grammar|module|package)\s+\K[\w:'-]+"/>
+        </className>
+        <function mainExpr="(?-i)\b(?:(?:my|our|multi|proto|only)\s+)*(?:sub|method|submethod|token|rule|regex)\s+!?[\w'-]+">
+          <functionName>
+            <funcNameExpr expr="!?[\w'-]+$"/>
+          </functionName>
+        </function>
+      </classRange>
+      <function mainExpr="(?-i)^[ \t]*(?:(?:my|our|multi|proto|only)\s+)*(?:sub|method|submethod|token|rule|regex)\s+!?[\w'-]+">
+        <functionName>
+          <nameExpr expr="!?[\w'-]+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
 </NotepadPlus>

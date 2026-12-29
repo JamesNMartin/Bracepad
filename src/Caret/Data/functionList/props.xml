@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="props" id="props" commentExpr="^[ \t]*[;#!][^\n]*">
+      <function mainExpr="^[ \t]*\[[^\]\n]+\]">
+        <functionName>
+          <nameExpr expr="\[\K[^\]]+"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

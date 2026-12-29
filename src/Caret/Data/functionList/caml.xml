@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="caml" id="caml" commentExpr="\(\*.*?\*\)">
+      <function mainExpr="(?-i)^[ \t]*(?:let(?:\s+rec)?|and)\s+[a-z_][\w']*(?=\s+[^=:\s]|\s*=\s*fun\b)">
+        <functionName>
+          <nameExpr expr="[\w']+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

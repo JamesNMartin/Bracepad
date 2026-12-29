@@ -5,7 +5,7 @@ namespace Caret;
 public partial class App : Application
 {
     public static AppSettings Settings = new(); public static CommandLine Args = new(); public static bool FirstInstance; public static MainWindow Main { get; private set; } = null!;
-    public static ThemeService Themes { get; } = new(); public static LanguageCatalog Languages { get; private set; } = null!; public static ShortcutMap Keys { get; private set; } = null!; public static Localization Loc { get; private set; } = Localization.English;
+    static ThemeService? _themes; public static ThemeService Themes => _themes ??= new(); public static LanguageCatalog Languages { get; private set; } = null!; public static ShortcutMap Keys { get; private set; } = null!; public static Localization Loc { get; private set; } = Localization.English;
     public static List<UdlDefinition> Udls { get; } = []; public static FunctionListCatalog Functions { get; private set; } = null!;
     public App()
     {
@@ -23,7 +23,7 @@ public partial class App : Application
     }
     public static string? KeysError; public static void LoadKeys()
     {
-        Keys = new(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "shortcuts.default.json")));
+        Keys = new(File.ReadAllText(System.IO.Path.Combine(AppPaths.Data, "keys.json")));
         if (File.Exists(AppPaths.Shortcuts)) try { Keys.Load(AppPaths.Shortcuts); } catch (Exception e) when (e is System.Xml.XmlException or FormatException or IOException) { KeysError = $"shortcuts.xml could not be read, so the default shortcuts are in use. {e.Message}"; Log(KeysError); }
     }
     public static bool SaveKeys()
@@ -34,13 +34,13 @@ public partial class App : Application
     public static void LoadFunctions() => Functions = new(AppPaths.FunctionLists, System.IO.Path.Combine(AppPaths.Data, "functionList"));
     public static void LoadLocalization()
     {
-        Loc = Localization.English; var want = Args.UiLanguage ?? Settings.UiLanguage; if (string.IsNullOrEmpty(want) || want == "english") return;
-        foreach (var d in new[] { AppPaths.Languages, System.IO.Path.Combine(AppPaths.Data, "localization") }) { var f = System.IO.Path.Combine(d, want + ".xml"); if (File.Exists(f)) try { Loc = Localization.Load(f); Loc.Pair(System.IO.Path.Combine(AppPaths.Data, "localization", "english.xml"), f); return; } catch (System.Xml.XmlException e) { Log(e.Message); } }
+        Loc = Localization.English; var want = Args.UiLanguage ?? Settings.UiLanguage; if (string.IsNullOrEmpty(want)) return;
+        var f = System.IO.Path.Combine(AppPaths.Languages, want + ".json"); if (File.Exists(f)) try { Loc = Localization.Load(f); } catch (Exception e) when (e is System.Text.Json.JsonException or IOException) { Log($"{f}: {e.Message}"); }
     }
     public static void LoadUdls()
     {
         Udls.Clear(); IEnumerable<string> F(string d) => Directory.Exists(d) ? Directory.GetFiles(d, "*.xml") : [];
-        foreach (var f in new[] { AppPaths.LegacyUdl }.Where(File.Exists).Concat(F(AppPaths.Udls)).Concat(F(System.IO.Path.Combine(AppPaths.Data, "userDefineLangs"))))
+        foreach (var f in new[] { AppPaths.LegacyUdl }.Where(File.Exists).Concat(F(AppPaths.Udls)))
             try { foreach (var u in UdlDefinition.Load(f)) if (!Udls.Any(x => x.Name == u.Name && x.DarkModeTheme == u.DarkModeTheme)) Udls.Add(u); } catch (Exception e) when (e is System.Xml.XmlException or IOException) { Log($"{f}: {e.Message}"); }
     }
     /// <summary>Definitions can exist once per mode under the same name; the one matching the current theme wins.</summary>

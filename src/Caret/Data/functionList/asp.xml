@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="asp" id="asp" commentExpr="'[^\n]*|^[ \t]*rem\b[^\n]*">
+      <classRange mainExpr="^[ \t]*(?:(?:public|private|friend|protected|partial|mustinherit|notinheritable|shadows)\s+)*(class|module|structure|interface)\s+\w+.*?^[ \t]*end\s+\1\b">
+        <className>
+          <nameExpr expr="(?:class|module|structure|interface)\s+\K\w+"/>
+        </className>
+        <function mainExpr="^[ \t]*(?:(?:public|private|friend|protected|shared|overrides|overridable|overloads|static|async|default|readonly|partial|shadows|mustoverride|notoverridable|iterator)\s+)*(?:sub|function|property(?:\s+(?:get|let|set))?|operator)\s+\w+">
+          <functionName>
+            <funcNameExpr expr="\w+$"/>
+          </functionName>
+        </function>
+      </classRange>
+      <function mainExpr="^[ \t]*(?:(?:public|private|friend|protected|shared|overrides|overridable|overloads|static|async|default|readonly|partial|shadows|mustoverride|notoverridable|iterator)\s+)*(?:sub|function|property(?:\s+(?:get|let|set))?|operator)\s+\w+">
+        <functionName>
+          <nameExpr expr="\w+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

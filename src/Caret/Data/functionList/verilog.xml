@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="verilog" id="verilog" commentExpr="/\*.*?\*/|//[^\n]*">
+      <function mainExpr="^[ \t]*(?:module|macromodule|interface|program|package|class|(?:virtual\s+)?(?:static\s+|automatic\s+)?(?:task|function))\b(?!\s*;)[^;(#]*(?=[;(#])">
+        <functionName>
+          <nameExpr expr="\w+(?=\s*$)"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

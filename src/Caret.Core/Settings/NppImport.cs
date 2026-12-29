@@ -8,6 +8,9 @@ public static class NppImport
     /// <summary>Notepad++'s LangType order, used by NewDocDefaultSettings/lang.</summary>
     static readonly string[] Langs = "normal php c cpp cs objc java rc html xml makefile pascal batch ini nfo udf asp sql vb javascript css perl python lua tex fortran bash actionscript nsis tcl lisp scheme asm diff props postscript ruby smalltalk vhdl kix autoit caml ada verilog matlab haskell inno searchResult cmake yaml cobol gui4cli d powershell r jsp coffeescript json javascript.js fortran77 baanc srec ihex tehex swift asn1 avs blitzbasic purebasic freebasic csound erlang escript forth latex mmixal nim nncrontab oscript rebol registry rust spice txt2tags visualprolog typescript json5 mssql gdscript hollywood go raku toml sas errorlist escseq".Split(' ');
 
+    /// <summary>The language that Notepad++ gives this number in its files.</summary>
+    public static string? LanguageAt(int number) => number >= 0 && number < Langs.Length ? Langs[number] : null;
+
     /// <summary>Applies the file to <paramref name="s"/> and returns how many values were read.</summary>
     public static int Apply(XDocument config, AppSettings s)
     {

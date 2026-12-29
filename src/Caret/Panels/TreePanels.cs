@@ -28,7 +28,7 @@ static class Trees
 
 public sealed class WorkspacePanel(MainWindow main) : CaretPanel(main)
 {
-    public override string Id => "FileBrowser"; public override string Title => "Folder as Workspace"; public override string Glyph => "\uE8B7"; public override int CommandId => Cmd.IDM_VIEW_FILEBROWSER;
+    public override string Id => "FileBrowser"; public override string Title => "Folder workspace"; public override string Glyph => "\uE8B7"; public override int CommandId => Caret.Core.CommandId.WorkspacePanel;
     readonly TreeView _t = Trees.Make(); readonly List<string> _roots = []; readonly Dictionary<string, FileSystemWatcher> _watch = new(StringComparer.OrdinalIgnoreCase); readonly HashSet<string> _dirty = new(StringComparer.OrdinalIgnoreCase); DispatcherQueueTimer? _timer; readonly TextBlock _empty = Ui_.Text("Drop a folder here, or right-click to add one.", "Subtle");
     public IReadOnlyList<string> Roots => _roots;
     protected override FrameworkElement Build()
@@ -76,7 +76,7 @@ public sealed class WorkspacePanel(MainWindow main) : CaretPanel(main)
 /// <summary>Project panel: a hand-made tree of projects, folders and files, saved in Notepad++'s workspace format.</summary>
 public sealed class ProjectPanel(MainWindow main, int n) : CaretPanel(main)
 {
-    public override string Id => "Project" + n; public override string Title => "Project Panel " + n; public override string Glyph => "\uE8F1"; public override int CommandId => Cmd.IDM_VIEW_PROJECT_PANEL_1 + n - 1;
+    public override string Id => "Project" + n; public override string Title => "Project Panel " + n; public override string Glyph => "\uE8F1"; public override int CommandId => Caret.Core.CommandId.Project1 + n - 1;
     readonly TreeView _t = Trees.Make(); List<ProjectNode> _model = []; string? _file; bool _dirty, _loaded; readonly TextBlock _name = Ui_.Styled("Workspace", "Subtle"); static AppSettings S => App.Settings;
     protected override FrameworkElement Build()
     {
@@ -123,7 +123,7 @@ public sealed class ProjectPanel(MainWindow main, int n) : CaretPanel(main)
 
 public sealed class FunctionPanel(MainWindow main) : CaretPanel(main)
 {
-    public override string Id => "Functions"; public override string Title => "Function List"; public override string Glyph => "\uE943"; public override string DefaultSide => "Right"; public override int CommandId => Cmd.IDM_VIEW_FUNC_LIST;
+    public override string Id => "Functions"; public override string Title => "Function List"; public override string Glyph => "\uE943"; public override string DefaultSide => "Right"; public override int CommandId => Caret.Core.CommandId.FunctionList;
     readonly TreeView _t = Trees.Make(); readonly TextBox _filter = new() { PlaceholderText = Ui_.L("Filter") }; readonly TextBlock _empty = Ui_.Styled("", "Subtle"); DispatcherQueueTimer? _timer; List<FunctionNode> _nodes = []; int _gen; bool _sort = App.Settings.FunctionListSort, _follow; (int id, long ver)? _for;
     protected override FrameworkElement Build()
     {

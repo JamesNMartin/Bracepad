@@ -4,7 +4,6 @@ using System.Text;
 using Caret.Core;
 using Caret.PluginApi;
 using Microsoft.UI.Xaml.Controls;
-using static Caret.Core.Cmd;
 using static Caret.Core.Sci;
 namespace Caret;
 
@@ -37,18 +36,18 @@ public sealed partial class MainWindow
             catch (BadImageFormatException) { PluginErrors.Add($"{name}: this is not a .NET plugin. Notepad++ plugins are native DLLs and don't work in Bracepad."); }
             catch (Exception e) { App.Log($"Plugin {name}: {e}"); PluginErrors.Add($"{name}: {(e.InnerException ?? e).Message}"); }
         }
-        if (PluginErrors.Count > 0) DispatcherQueue.TryEnqueue(() => Flash($"{PluginErrors.Count} plugin{(PluginErrors.Count == 1 ? "" : "s")} could not be loaded. See Plugins › Plugins Admin.", true));
+        if (PluginErrors.Count > 0) DispatcherQueue.TryEnqueue(() => Flash($"{PluginErrors.Count} plugin{(PluginErrors.Count == 1 ? "" : "s")} could not be loaded. See Plugins › Manage plugins.", true));
     }
     public static KeyCombo ParseKey(string s) { if (s == "") return default; var p = s.Split('+', StringSplitOptions.TrimEntries); bool H(string m) => p.Any(x => x.Equals(m, StringComparison.OrdinalIgnoreCase)); var k = KeyNames.All.FirstOrDefault(x => x.Value.Equals(p[^1], StringComparison.OrdinalIgnoreCase)); return k.Value == null ? default : new(H("Ctrl"), H("Alt"), H("Shift"), k.Key); }
     public void SetPluginKey(PluginMenuItem c, KeyCombo k) { c.Key = k; App.Keys.Plugins.RemoveAll(x => x.Module.Equals(c.Module, StringComparison.OrdinalIgnoreCase) && x.InternalId == c.Index); if (k != c.Default) App.Keys.Plugins.Add(new() { Module = c.Module, InternalId = c.Index, Key = k }); }
     void NotifyPlugins(Action<ICaretPlugin> a) { foreach (var p in _plugins) try { a(p.Plugin); } catch (Exception e) { App.Log($"{p.Plugin.Name}: {e}"); } }
     void ExtendPlugins(IList<MenuFlyoutItemBase> items)
     {
-        int id = 64000, at = 0; foreach (var g in _pluginCommands.GroupBy(c => c.Plugin)) { var sub = new MenuFlyoutSubItem { Text = g.Key }; foreach (var c in g) if (c.Run == null) sub.Items.Add(new MenuFlyoutSeparator()); else sub.Items.Add(Dyn(id++, c.Name, c.Run, c.Key)); items.Insert(at++, sub); } if (at > 0) items.Insert(at++, new MenuFlyoutSeparator()); items.Insert(at, Leaf(IDM_SETTING_PLUGINADM, "Plugins Admin..."));
+        int id = 64000, at = 0; foreach (var g in _pluginCommands.GroupBy(c => c.Plugin)) { var sub = new MenuFlyoutSubItem { Text = g.Key }; foreach (var c in g) if (c.Run == null) sub.Items.Add(new MenuFlyoutSeparator()); else sub.Items.Add(Dyn(id++, c.Name, c.Run, c.Key)); items.Insert(at++, sub); } if (at > 0) items.Insert(at++, new MenuFlyoutSeparator()); items.Insert(at, Leaf(CommandId.ManagePlugins, "Manage plugins…"));
     }
     async Task ImportPluginAsync()
     {
-        int n = 0; foreach (var f in await PickOpenAsync(true, [".dll"])) { var name = System.IO.Path.GetFileNameWithoutExtension(f); if (!await ConfirmAsync("Import plugin", $"A plugin runs with the same rights as Bracepad. Only import \"{name}\" if you trust where it came from.\n\nEvery file in its folder is copied.", "Import")) continue; var to = System.IO.Path.Combine(AppPaths.Plugins, name); if (Directory.Exists(to)) { await InfoAsync("Import plugin", $"\"{name}\" is already installed. Remove it in Plugins Admin first."); continue; } try { await Task.Run(() => CopyDir(System.IO.Path.GetDirectoryName(f)!, to, 0)); n++; } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { await InfoAsync("Import plugin", e.Message); } } if (n > 0) await InfoAsync("Import plugin", "Restart Bracepad to load the new plugin.");
+        int n = 0; foreach (var f in await PickOpenAsync(true, [".dll"])) { var name = System.IO.Path.GetFileNameWithoutExtension(f); if (!await ConfirmAsync("Import plugin", $"A plugin runs with the same rights as Bracepad. Only import \"{name}\" if you trust where it came from.\n\nEvery file in its folder is copied.", "Import")) continue; var to = System.IO.Path.Combine(AppPaths.Plugins, name); if (Directory.Exists(to)) { await InfoAsync("Import plugin", $"\"{name}\" is already installed. Remove it under Manage plugins first."); continue; } try { await Task.Run(() => CopyDir(System.IO.Path.GetDirectoryName(f)!, to, 0)); n++; } catch (Exception e) when (e is IOException or UnauthorizedAccessException) { await InfoAsync("Import plugin", e.Message); } } if (n > 0) await InfoAsync("Import plugin", "Restart Bracepad to load the new plugin.");
         static void CopyDir(string a, string b, int depth) { if (depth > 6) return; Directory.CreateDirectory(b); foreach (var x in Directory.GetFiles(a)) File.Copy(x, System.IO.Path.Combine(b, System.IO.Path.GetFileName(x)), true); foreach (var d in Directory.GetDirectories(a)) if (!System.IO.Path.GetFullPath(d).Equals(System.IO.Path.GetFullPath(b), StringComparison.OrdinalIgnoreCase)) CopyDir(d, System.IO.Path.Combine(b, System.IO.Path.GetFileName(d)), depth + 1); }
     }
     /// <summary>Colours, fonts and text of a range as the active editor shows them.</summary>

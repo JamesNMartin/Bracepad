@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="matlab" id="matlab" commentExpr="%\{.*?%\}|%[^\n]*">
+      <function mainExpr="^[ \t]*(?:function\s+(?:(?:\[[^\]]*\]|\w+)\s*=\s*)?[\w.]+|classdef\s+(?:\([^)]*\)\s*)?\w+)">
+        <functionName>
+          <nameExpr expr="[\w.]+$"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>

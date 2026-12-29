@@ -4,24 +4,23 @@ Bracepad is free software under the GNU General Public License, version 3 or lat
 
 Bracepad is an independent project. It is not made or endorsed by the Notepad++ project.
 
-## From Notepad++ (GPL-3.0-or-later, Copyright Don HO and contributors)
+## Notepad++
 
-https://github.com/notepad-plus-plus/notepad-plus-plus
+Bracepad works much like Notepad++ (https://github.com/notepad-plus-plus/notepad-plus-plus, GPL-3.0-or-later, Copyright Don HO and contributors) and can take over its settings, but it includes none of its files. For that import, Bracepad reads and writes the same file formats, and uses the same numbers for commands and the same names for styles and languages.
 
-Data and tests:
+Version 1.0.0 did include data files and some code from Notepad++, and so does the history of this repository before they were replaced in December 2026. For those, Notepad++'s licence and copyright keep applying.
 
-- `src/Caret/Data`: language and style models, themes, auto-completion lists, function list rules, user defined languages, menus, default shortcuts and menu translations. `tools/generate.py` copied them, or made them from Notepad++'s source files. Some were converted to another format, and "Courier New" was replaced by "Cascadia Mono" in the built-in themes.
-- `src/Caret.Core/Generated/Cmd.g.cs`: menu command names and numbers, made from Notepad++'s source files.
-- `tests/Caret.Core.Tests/fixtures`: test files.
+## Data
 
-Program code that follows Notepad++'s source closely, rewritten in C# and changed for Bracepad in December 2026:
+The texts are in `licenses`, next to those of the libraries.
 
-- `src/Caret.Core/Text/UrlScanner.cs`: finding links, after the URL functions in `Notepad_plus.cpp`.
-- `src/Caret.Core/Lang/FunctionList.cs`: the order in which zones, classes and functions are searched, after `functionParser.cpp`.
+| Data | Made from | Licence | Text |
+| --- | --- | --- | --- |
+| Languages and their keywords, style numbers | SciTE and Lexilla (Neil Hodgson), with additions for Bracepad | Historical Permission Notice and Disclaimer | `SciTE.txt` |
+| Colours of the themes other than Default and Dark | Base16 schemes from highlight.js | MIT, BSD 3-Clause | `Themes.txt`, which names each author |
+| Auto-completion lists | TypeScript, MDN data, VS Code's web data, .NET, Go, Python, PHP, CMake; names only for Java | Apache 2.0, CC0, MIT, BSD 3-Clause, PSF, PHP | `Completions.txt` |
 
-The rest of the program was written for Bracepad, but it follows Notepad++'s behavior closely, reads its file formats and uses some of its wording. The whole program is under the GPL.
-
-Several themes name their own author and terms at the top of the file: the MIT licence, Creative Commons Attribution 3.0, "GPL2" or "GNU Free License". Those comments are part of the files and have to stay in them.
+The menus, shortcuts, function list rules and test files were written for Bracepad. The scripts in `tools` make the data files again from their sources.
 
 ## Libraries
 

@@ -1,39 +1,12 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<!-- ==========================================================================\
-|
-|   To learn how to make your own language parser, please check the following
-|   link:
-|       https://npp-user-manual.org/docs/function-list/
-|
-\=========================================================================== -->
+<?xml version="1.0" encoding="UTF-8"?>
 <NotepadPlus>
-	<functionList>
-		<!-- ======================================================== [ VHDL ] -->
-		<!--
-		|   Derived from :
-		|       https://community.notepad-plus-plus.org/topic/11554/function-list-for-vhdl
-		\-->
-		<parser
-			displayName="VHDL"
-			id         ="vhdl_syntax"
-		>
-			<function
-				mainExpr="(?x)                                          # free-spacing (see `RegEx - Pattern Modifiers`)
-					  ^                                             # match at beginning of line
-					  \h*                                           # optional leading whitespace
-					  (\w+\h*:)?                                    # ID of process
-					  (?:\h(?!END)\w+\h)*                           # make sure this is not the end of a module
-					  \h*
-					  (?(1)(?:ENTITY|BLOCK|PROCESS)|                # keywords if ':' was detected before
-					  (?:ENTITY|COMPONENT|ARCHITECTURE))            # keywords else
-					  [\h\(]+                                       # expect at least one blank or parentheses
-					  [A-Za-z0-9_\(\)., ]+                          # ID or sensitivity list
-					  (?!\;)"
-			>
-				<functionName>
-					<nameExpr expr=".*" />
-				</functionName>
-			</function>
-		</parser>
-	</functionList>
+  <functionList>
+    <parser displayName="vhdl" id="vhdl" commentExpr="--[^\n]*">
+      <function mainExpr="^[ \t]*(?:entity\s+\w+|architecture\s+\w+\s+of\s+\w+|package(?:\s+body)?\s+\w+|(?:pure\s+|impure\s+)?function\s+\w+|procedure\s+\w+|component\s+\w+|\w+\s*:\s*(?:postponed\s+)?process\b)">
+        <functionName>
+          <nameExpr expr="^\s*(?:(?:entity|architecture|package(?:\s+body)?|(?:pure\s+|impure\s+)?function|procedure|component)\s+)?\K\w+"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
 </NotepadPlus>

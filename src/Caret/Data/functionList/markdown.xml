@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NotepadPlus>
+  <functionList>
+    <parser displayName="markdown" id="markdown" commentExpr="^(```+|~~~+)[^\n]*\n.*?^\1[`~]*[ \t]*$|&lt;!--.*?--&gt;">
+      <function mainExpr="^#{1,6}[ \t]+[^\n]+|^(?![-=&gt;#*+ \t])[^\n]+\n(?:=+|-+)[ \t]*$">
+        <functionName>
+          <nameExpr expr="^#*[ \t]*\K[^\n]+?(?=[ \t]*#*[ \t]*(?:\n|$))"/>
+        </functionName>
+      </function>
+    </parser>
+  </functionList>
+</NotepadPlus>
