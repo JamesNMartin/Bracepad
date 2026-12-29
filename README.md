@@ -22,7 +22,7 @@ You need Windows 10 2004 or later (Mica needs Windows 11), the .NET 11 SDK, and 
 
 Or from a terminal: `dotnet run --project src/Caret`
 
-For ARM64: `dotnet build src/Caret -c Release -p:Platform=ARM64`. This builds, but hasn't been run on an ARM64 PC.
+For ARM64: `dotnet build src/Caret -c Release -p:Platform=ARM64`. Every run of the build workflow installs, starts and uninstalls the ARM64 Setup and starts the ARM64 Portable copy on GitHub's hosted Windows 11 ARM64 machine, opening one C++ file in each. Nothing beyond that has been tested on ARM64.
 
 The profile **Bracepad (throwaway settings)** starts Bracepad without touching your own settings, which are in `%APPDATA%\Bracepad`. Put an empty `doLocalConf.xml` next to `Bracepad.exe` to keep settings beside the program.
 
@@ -59,6 +59,7 @@ The source folders, namespaces and plugin interface still have the old name, so 
 | `src/Caret.Setup` | The setup program: unpacks Bracepad and starts its setup window |
 | `tests/Caret.Core.Tests` | Unit tests, including Notepad++'s own fixtures |
 | `tests/Caret.UiTests` | Tests that drive the real window |
+| `tests/Packages` | A test of the finished setup program and portable archive |
 | `art/icons` | Five app icons as SVG, with rendered PNG and ICO |
 | `tools` | Data importer and icon renderer |
 
@@ -69,6 +70,8 @@ The source folders, namespaces and plugin interface still have the old name, so 
     pwsh tests/Caret.UiTests/extras.ps1
 
 `run.ps1` opens Bracepad, types into it and runs every menu command once. It takes several minutes; leave the keyboard alone. `extras.ps1` covers what closed windows leave behind, memory use, files up to 1.1 GB, the notification icon, file types, settings import and the print dialog. Both use their own settings folder.
+
+`tests/Packages/run.ps1` installs, starts and removes finished packages. It registers Caret for the account it runs on, so it is meant for a throwaway machine and stops if Caret is already there. The build workflow runs it on ARM64.
 
 ## App icon
 
