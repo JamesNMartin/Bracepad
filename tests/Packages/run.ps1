@@ -101,13 +101,13 @@ try {
     $command = Get-ItemPropertyValue $uninstallKey QuietUninstallString
     if ($command -notmatch '^"([^"]+)" (.+)$') { throw "Failed: unexpected QuietUninstallString $command" }
     Complete (Launch $Matches[1] $Matches[2].Split(' ')) 'uninstall' 60
-    # A helper deletes the files after Bracepad.exe has ended.
-    $clean = WaitUntil { -not (Compare-Object (FilesIn $installed) $mine) } 60
+    # A helper deletes the files after Bracepad.exe has ended. Listing a folder that it deletes at that moment fails, so look again then.
+    $clean = WaitUntil { try { -not (Compare-Object (FilesIn $installed) $mine) } catch { $false } } 60
     if (-not $clean) { Compare-Object (FilesIn $installed) $mine | Out-String }
     Check "uninstall removed Bracepad's files and left the user's" $clean
-    $folders = @(Get-ChildItem -LiteralPath $installed -Recurse -Directory | ForEach-Object Name)
-    if (-not (WaitUntil { @(Get-ChildItem -LiteralPath $installed -Recurse -Directory).Count -eq 1 } 15)) { "Left over: $($folders -join ', ')" }
-    Check "uninstall removed the program's empty folders" (@(Get-ChildItem -LiteralPath $installed -Recurse -Directory).Count -eq 1)
+    $emptied = WaitUntil { try { @(Get-ChildItem -LiteralPath $installed -Recurse -Directory).Count -eq 1 } catch { $false } } 15
+    if (-not $emptied) { "Left over: $(@(Get-ChildItem -LiteralPath $installed -Recurse -Directory -ErrorAction Ignore | ForEach-Object Name) -join ', ')" }
+    Check "uninstall removed the program's empty folders" $emptied
     Check 'uninstall kept the files next to the program and the settings' ((Test-Path $sample) -and (Test-Path "$Work\throwaway settings\config.json"))
     Check 'uninstall removed the registration, the shortcut and the Explorer entry' (-not ((Test-Path $uninstallKey) -or (Test-Path $shortcut) -or (Test-Path -LiteralPath $menuKey)))
 
