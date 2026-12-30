@@ -34,7 +34,7 @@ To build the setup programs and portable archives into `artifacts`:
 
 `.github/workflows/build.yml` builds and tests every push to `main` and every pull request, and keeps the packages with the run for a week.
 
-It publishes a release when `Version` in `Directory.Build.props` has none yet. So to publish, raise that number and push to `main`. Any other push only builds and tests.
+It publishes a release when `Version` in `Directory.Build.props` has none yet. So to publish, raise that number and push to `main`. To say what is new, add `release-notes/<version>.md`; its text opens the release notes. Any other push only builds and tests.
 
 `UpdateFeed` in the same file is where **Update Bracepad** looks for new versions. A copy published elsewhere needs its own address there, or none.
 

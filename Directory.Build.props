@@ -4,7 +4,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <!-- Pushing a new number here to main publishes a release with it. -->
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <!-- Where "Update Bracepad" looks, in the form of GitHub's "releases/latest". Empty for none. -->
     <UpdateFeed>https://api.github.com/repos/JamesNMartin/Caret/releases/latest</UpdateFeed>
     <Product>Bracepad</Product>
