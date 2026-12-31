@@ -7,7 +7,7 @@ namespace Caret.Core.Tests;
 public sealed class SafetyTests : IDisposable
 {
     readonly string _dir = Directory.CreateTempSubdirectory("bracepad-safety").FullName; public void Dispose() => Directory.Delete(_dir, true);
-    string Put(string name) { var p = Path.Combine(_dir, name); Directory.CreateDirectory(Path.GetDirectoryName(p)!); File.WriteAllText(p, "x"); return p; }
+    string Put(string name) { var p = Path.GetFullPath(Path.Combine(_dir, name)); Directory.CreateDirectory(Path.GetDirectoryName(p)!); File.WriteAllText(p, "x"); return p; }
 
     static RunLine Run(string command, string value, string program = @"C:\t\tool.exe") => RunLine.Parse(command, n => n == "V" ? value : null, _ => program);
     [Theory]
