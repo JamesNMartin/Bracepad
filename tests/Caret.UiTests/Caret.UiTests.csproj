@@ -6,7 +6,7 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="2.7.2" ExcludeAssets="runtime" />
-    <PackageReference Include="System.Drawing.Common" Version="11.0.*" ExcludeAssets="runtime" />
+    <PackageReference Include="System.Drawing.Common" Version="11.0.1" ExcludeAssets="runtime" />
     <Reference Include="Bracepad"><HintPath>..\..\src\Caret\bin\$(Configuration)\$(TargetFramework)\win-x64\Bracepad.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Caret.Core"><HintPath>..\..\src\Caret\bin\$(Configuration)\$(TargetFramework)\win-x64\Caret.Core.dll</HintPath><Private>false</Private></Reference>
     <Reference Include="Caret.PluginApi"><HintPath>..\..\src\Caret\bin\$(Configuration)\$(TargetFramework)\win-x64\Caret.PluginApi.dll</HintPath><Private>false</Private></Reference>

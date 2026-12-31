@@ -68,7 +68,7 @@ public sealed class WorkspacePanel(MainWindow main) : CaretPanel(main)
     {
         var m = new MenuFlyout(); void A(string t, Action a) => m.Items.Add(Ui_.Item(t, a)); void Sep() => m.Items.Add(new MenuFlyoutSeparator());
         if (n == null) { A("Add folder…", () => _ = App.Run(AddDialogAsync)); A("Remove all", () => { foreach (var r in _t.RootNodes.ToArray()) RemoveRoot(r); }); return m; } var p = Trees.Of(n).Path!; bool dir = IsDir(n), root = n.Depth == 0; var folder = dir ? p : System.IO.Path.GetDirectoryName(p)!;
-        if (!dir) { A("Open", () => OpenNode(n)); A("Run by system", () => _ = App.Run(() => { Outside.Start(new System.Diagnostics.ProcessStartInfo(p) { UseShellExecute = true }); return Task.CompletedTask; })); Sep(); } if (root) { A("Remove", () => RemoveRoot(n)); Sep(); }
+        if (!dir) { A("Open", () => OpenNode(n)); A("Run by system", () => _ = App.Run(() => Main.OpenBySystemAsync(p))); Sep(); } if (root) { A("Remove", () => RemoveRoot(n)); Sep(); }
         A("Copy path", () => Main.Clip(p)); A("Copy file name", () => Main.Clip(System.IO.Path.GetFileName(p))); Sep(); if (dir) A("Find in Files…", () => { Main.OpenFind(2); Main.FindDialog!.OpenInFolder(p); }); A("Explorer here", () => MainWindow.Launch("explorer.exe", dir ? $"\"{p}\"" : $"/select,\"{p}\"")); A("CMD here", () => MainWindow.LaunchIn("cmd.exe", folder)); A("PowerShell here", () => MainWindow.LaunchIn("powershell.exe", folder)); return m;
     }
 }
@@ -124,7 +124,7 @@ public sealed class ProjectPanel(MainWindow main, int n) : CaretPanel(main)
 public sealed class FunctionPanel(MainWindow main) : CaretPanel(main)
 {
     public override string Id => "Functions"; public override string Title => "Function List"; public override string Glyph => "\uE943"; public override string DefaultSide => "Right"; public override int CommandId => Caret.Core.CommandId.FunctionList;
-    readonly TreeView _t = Trees.Make(); readonly TextBox _filter = new() { PlaceholderText = Ui_.L("Filter") }; readonly TextBlock _empty = Ui_.Styled("", "Subtle"); DispatcherQueueTimer? _timer; List<FunctionNode> _nodes = []; int _gen; bool _sort = App.Settings.FunctionListSort, _follow; (int id, long ver)? _for;
+    readonly TreeView _t = Trees.Make(); readonly TextBox _filter = new() { PlaceholderText = Ui_.L("Filter") }; readonly TextBlock _empty = Ui_.Styled("", "Subtle"); DispatcherQueueTimer? _timer; List<FunctionNode> _nodes = []; int _gen; CancellationTokenSource? _parsing; bool _sort = App.Settings.FunctionListSort, _follow; (int id, long ver)? _for;
     protected override FrameworkElement Build()
     {
         _filter.TextChanged += (_, _) => Render(); _t.ItemInvoked += (_, e) => { if (e.InvokedItem is TreeViewNode n) Go(n); }; _empty.Margin = new(12); var body = new Grid(); body.Children.Add(_t); body.Children.Add(_empty); _empty.VerticalAlignment = VerticalAlignment.Top; var sort = new Microsoft.UI.Xaml.Controls.Primitives.ToggleButton { Content = new FontIcon { Glyph = "\uE8CB", FontSize = 12 }, IsChecked = _sort, Padding = new(7, 6, 7, 6), VerticalAlignment = VerticalAlignment.Center }; ToolTipService.SetToolTip(sort, "Sort by name"); Microsoft.UI.Xaml.Automation.AutomationProperties.SetName(sort, "Sort by name"); sort.Click += (_, _) => { _sort = App.Settings.FunctionListSort = sort.IsChecked == true; Render(); };
@@ -136,8 +136,8 @@ public sealed class FunctionPanel(MainWindow main) : CaretPanel(main)
     public override void CaretMoved() { if (IsVisible && _for?.id == Main.Active.Current?.Id && _for?.ver == Main.Active.Current?.Version) { _follow = true; Wait(150); } }
     async void Parse()
     {
-        if (Main.Active.Current is not { } d) return; if (_for == (d.Id, d.Version)) return; int g = ++_gen; var p = App.Functions.For(d.Lang, d.Udl?.Name); if (p == null || d.Large) { _nodes = []; _for = (d.Id, d.Version); _empty.Text = d.Large ? "The function list is off for large files." : "This language has no function list."; Render(); return; }
-        var t = Main.Active.Text().Text; var ver = d.Version; try { var r = await Task.Run(() => p.Parse(t)); if (g != _gen) return; _nodes = r; _for = (d.Id, ver); _empty.Text = r.Count == 0 ? "No functions found." : ""; Render(); Follow(); } catch (Exception e) { App.Log("Function list: " + e); if (g == _gen) { _nodes = []; _empty.Text = "The function list could not be read."; Render(); } }
+        if (Main.Active.Current is not { } d) return; if (_for == (d.Id, d.Version)) return; int g = ++_gen; _parsing?.Cancel(); var p = App.Functions.For(d.Lang, d.Udl?.Name); if (p == null || d.Large) { _nodes = []; _for = (d.Id, d.Version); _empty.Text = d.Large ? "The function list is off for large files." : "This language has no function list."; Render(); return; }
+        var t = Main.Active.Text().Text; var ver = d.Version; using var stop = _parsing = new(TimeSpan.FromSeconds(5)); try { var r = await Task.Run(() => p.Parse(t, stop.Token)); if (g != _gen) return; _nodes = r; _for = (d.Id, ver); _empty.Text = r.Count == 0 ? "No functions found." : ""; Render(); Follow(); } catch (OperationCanceledException) { if (g == _gen) { _nodes = []; _for = (d.Id, ver); _empty.Text = "Finding the functions of this file takes too long."; Render(); } } catch (Exception e) { App.Log("Function list: " + e); if (g == _gen) { _nodes = []; _empty.Text = "The function list could not be read."; Render(); } } finally { if (_parsing == stop) _parsing = null; }
     }
     void Render()
     {

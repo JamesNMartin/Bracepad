@@ -32,7 +32,7 @@ public sealed class FunctionListParser
     static PcreRegex? Compile(string? pattern)
     {
         if (string.IsNullOrWhiteSpace(pattern)) return null;
-        try { return new("(*ANYCRLF)" + RegexCompat.FromBoost(pattern), PcreOptions.MultiLine | PcreOptions.IgnoreCase | PcreOptions.DotAll | PcreOptions.Compiled); } catch (Exception e) when (e is PcreException or ArgumentException) { return null; }
+        try { return new("(*ANYCRLF)" + RegexCompat.FromBoost(pattern), PcreOptions.MultiLine | PcreOptions.IgnoreCase | PcreOptions.DotAll | PcreOptions.Compiled | PcreOptions.UseOffsetLimit); } catch (Exception e) when (e is PcreException or ArgumentException) { return null; }
     }
 
     public static FunctionListParser? Load(string file)
@@ -42,18 +42,19 @@ public sealed class FunctionListParser
         return XDocument.Parse(xml).Descendants("parser").FirstOrDefault() is { } p ? new(p) : null;
     }
 
-    public List<FunctionNode> Parse(string text)
+    /// <exception cref="OperationCanceledException">It was stopped. Rules can take very long for some texts.</exception>
+    public List<FunctionNode> Parse(string text, CancellationToken stop = default)
     {
-        var comments = new List<Span>(); if (_comment != null) for (int at = 0; at <= text.Length && Search(_comment, text, at) is { Success: true } m; at = m.EndIndex > m.Index ? m.EndIndex : m.EndIndex + 1) if (m.Length > 0) comments.Add(new(m.Index, m.EndIndex));
-        var root = new List<FunctionNode>(); var blocks = _blocks == null ? [] : FindBlocks(text, comments);
+        var comments = new List<Span>(); if (_comment != null) for (int at = 0; at <= text.Length && Search(_comment, text, at, stop) is { Success: true } m; at = m.EndIndex > m.Index ? m.EndIndex : m.EndIndex + 1) if (m.Length > 0) comments.Add(new(m.Index, m.EndIndex));
+        var root = new List<FunctionNode>(); var blocks = _blocks == null ? [] : FindBlocks(text, comments, stop);
         foreach (var b in blocks) root.Add(b.Node);
         if (_blocks?.Functions is { } inner)
         {
             int done = 0;   // blocks inside another one were searched with it
-            foreach (var b in blocks) if (b.All.End > done) { foreach (var (f, _) in Find(inner, text, comments, Math.Max(done, b.All.Start), b.All.End)) Innermost(blocks, f.Position)?.Node.Children.Add(f); done = b.All.End; }
+            foreach (var b in blocks) if (b.All.End > done) { foreach (var (f, _) in Find(inner, text, comments, Math.Max(done, b.All.Start), b.All.End, stop)) Innermost(blocks, f.Position)?.Node.Children.Add(f); done = b.All.End; }
         }
         if (_functions != null)
-            foreach (var (f, owner) in Find(_functions, text, comments, 0, text.Length))
+            foreach (var (f, owner) in Find(_functions, text, comments, 0, text.Length, stop))
             {
                 if (_blocks?.Functions != null && Innermost(blocks, f.Position) != null) continue;
                 if (owner == "") { root.Add(f); continue; }
@@ -62,50 +63,58 @@ public sealed class FunctionListParser
         return [.. root.OrderBy(n => n.Position)];
     }
 
-    List<Block> FindBlocks(string text, List<Span> comments)
+    List<Block> FindBlocks(string text, List<Span> comments, CancellationToken stop)
     {
         var found = new List<Block>();
-        foreach (var m in Matches(_blocks!.Header, text, comments, 0, text.Length, m => Cut(_blocks!.Name, text, m) is var (name, at) ? at + name.Length : m.End))
+        foreach (var m in Matches(_blocks!.Header, text, comments, 0, text.Length, m => Cut(_blocks!.Name, text, m) is var (name, at) ? at + name.Length : m.End, stop))
         {
             var (name, at) = Cut(_blocks.Name, text, m); if (name == "") continue;
-            found.Add(new(new(m.Start, _blocks.Open != null && _blocks.Close != null ? BlockEnd(text, comments, m) : m.End), new(name, at, true)));
+            found.Add(new(new(m.Start, _blocks.Open != null && _blocks.Close != null ? BlockEnd(text, comments, m, stop) : m.End), new(name, at, true)));
         }
         return found;
     }
 
     /// <summary>Follows the opening and closing marks. The header can already hold the first opening mark.</summary>
-    int BlockEnd(string text, List<Span> comments, Span header)
+    int BlockEnd(string text, List<Span> comments, Span header, CancellationToken stop)
     {
         int depth = 0, at = header.Start; bool opened = false; var none = new Span(text.Length + 1, text.Length + 1);
         Span? o = null, c = null;
         while (true)
         {
-            if (o == null || o.Value.Start < at) o = Next(_blocks!.Open!, text, comments, at) ?? none; if (c == null || c.Value.Start < at) c = Next(_blocks!.Close!, text, comments, at); if (c == null) return text.Length;
+            if (o == null || o.Value.Start < at) o = Next(_blocks!.Open!, text, comments, at, stop) ?? none; if (c == null || c.Value.Start < at) c = Next(_blocks!.Close!, text, comments, at, stop); if (c == null) return text.Length;
             if (o is { } open && open.Start <= c.Value.Start && open != c) { depth++; opened = true; at = Math.Max(open.End, at + 1); continue; }
             at = Math.Max(c.Value.End, at + 1); if (!opened) { if (c.Value.Start < header.End) continue; return c.Value.End; }
             if (--depth == 0) { if (at < header.End) { opened = false; continue; } return c.Value.End; }
         }
     }
     /// <summary>Text decoded from UTF-8 has no broken characters. Checking that again for each match would read the whole text every time.</summary>
-    static PcreMatch Search(PcreRegex r, string text, int from) => r.Match(text, from, PcreMatchOptions.NoUtfCheck);
-    static Span? Next(PcreRegex r, string text, List<Span> comments, int from)
+    static PcreMatch? Search(PcreRegex r, string text, int from, CancellationToken stop)
     {
-        while (from <= text.Length && Search(r, text, from) is { Success: true } m) { if (Covering(comments, m.Index) is { } c) from = c.End; else return new(m.Index, m.EndIndex); }
+        // One search can take very long by itself, so it goes piece by piece: a match has to begin in the piece but can end anywhere.
+        while (true)
+        {
+            stop.ThrowIfCancellationRequested(); int last = Math.Min(text.Length, from + 1024); if (last < text.Length && char.IsLowSurrogate(text[last])) last++; var m = r.Match(text, from, PcreMatchOptions.NoUtfCheck, null, new() { OffsetLimit = (uint)last });
+            if (m.Success) return m; if (last == text.Length) return null; from = last;
+        }
+    }
+    static Span? Next(PcreRegex r, string text, List<Span> comments, int from, CancellationToken stop)
+    {
+        while (from <= text.Length && Search(r, text, from, stop) is { Success: true } m) { if (Covering(comments, m.Index) is { } c) from = c.End; else return new(m.Index, m.EndIndex); }
         return null;
     }
 
-    static IEnumerable<(FunctionNode node, string owner)> Find(Rule rule, string text, List<Span> comments, int from, int to)
+    static IEnumerable<(FunctionNode node, string owner)> Find(Rule rule, string text, List<Span> comments, int from, int to, CancellationToken stop)
     {
-        foreach (var m in Matches(rule.Match, text, comments, from, to, m => m.End))
+        foreach (var m in Matches(rule.Match, text, comments, from, to, m => m.End, stop))
         {
             var (name, at) = Cut(rule.Name, text, m); if (name != "") yield return (new(name, at, false), rule.Owner.Count == 0 ? "" : Cut(rule.Owner, text, m, true).name);
         }
     }
 
     /// <summary>The matches that begin in the range and outside comments. <paramref name="next"/> says where to go on after one.</summary>
-    static IEnumerable<Span> Matches(PcreRegex r, string text, List<Span> comments, int from, int to, Func<Span, int> next)
+    static IEnumerable<Span> Matches(PcreRegex r, string text, List<Span> comments, int from, int to, Func<Span, int> next, CancellationToken stop)
     {
-        for (int at = from; at < to && Search(r, text, at) is { Success: true } m && m.Index < to;)
+        for (int at = from; at < to && Search(r, text, at, stop) is { Success: true } m && m.Index < to;)
         {
             // White space before a match can hold a comment, so what counts is where its text begins.
             int start = m.Index; while (start < m.EndIndex && char.IsWhiteSpace(text[start])) start++;

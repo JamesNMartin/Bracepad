@@ -11,6 +11,15 @@ public sealed class Session
 {
     public int ActiveView; public List<SessionFile>[] Views = [[], []]; public int[] ActiveIndex = [0, 0]; public List<string> WorkspaceRoots = [];
     public IEnumerable<SessionFile> All => Views[0].Concat(Views[1]);
+    /// <summary>
+    /// The file in the backup folder that a session names, or null. Only its name counts: the text of a backup is loaded and
+    /// the file is deleted later, which must not happen to files elsewhere.
+    /// </summary>
+    public static string? Backup(string saved, string folder)
+    {
+        var name = saved[(saved.LastIndexOfAny(['\\', '/']) + 1)..]; if (name.Trim(' ', '.') == "" || name.Contains(':')) return null;
+        var path = Path.Combine(folder, name); return File.Exists(path) ? path : null;
+    }
     static string YN(bool b) => b ? "yes" : "no";
     public void Save(string path)
     {
