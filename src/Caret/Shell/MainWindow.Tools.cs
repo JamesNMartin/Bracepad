@@ -10,7 +10,6 @@ public sealed partial class MainWindow
 {
     // ---- macros ------------------------------------------------------------------------------------------------
     bool _recording; int _suppressRecord; List<MacroStep> _macro = []; public bool IsPlayingMacro { get; private set; } public List<MacroStep> CurrentMacro => _macro;
-    static readonly HashSet<int> TextMsgs = [SCI_REPLACESEL, SCI_ADDTEXT, SCI_INSERTTEXT, SCI_APPENDTEXT, SCI_SEARCHNEXT, SCI_SEARCHPREV];
     void RegisterTools()
     {
         On(CommandId.StartRecording, () => { _macro = []; _recording = true; foreach (var v in Views) v.Ed.Send(SCI_STARTRECORD); Flash("Recording. Stop from the Macro menu or the toolbar."); }, null, () => !_recording && !Doc.ReadOnly); On(CommandId.StopRecording, () => { _recording = false; foreach (var v in Views) v.Ed.Send(SCI_STOPRECORD); Flash($"Recorded {_macro.Count} step{(_macro.Count == 1 ? "" : "s")}."); }, null, () => _recording);
@@ -22,26 +21,26 @@ public sealed partial class MainWindow
         On(CommandId.EditContextMenu, async () => { if (!File.Exists(AppPaths.ContextMenu)) File.WriteAllText(AppPaths.ContextMenu, DefaultContextMenu.Trim()); await OpenAsync([AppPaths.ContextMenu]); Flash("Save this file to change the right-click menu."); }); On(CommandId.ImportPlugin, ImportPluginAsync); On(CommandId.ImportTheme, async () => { int n = 0; foreach (var f in await PickOpenAsync(true, [".xml"])) try { if (new ThemeFile(f, "x").Globals.Count == 0) throw new InvalidDataException($"{System.IO.Path.GetFileName(f)} is not a theme."); Directory.CreateDirectory(AppPaths.Themes); var to = System.IO.Path.Combine(AppPaths.Themes, System.IO.Path.GetFileName(f)); if (File.Exists(to) && !await ConfirmAsync("Import", $"Replace the existing theme \"{System.IO.Path.GetFileNameWithoutExtension(f)}\"?", "Replace")) continue; File.Copy(f, to, true); n++; } catch (Exception e) when (e is IOException or System.Xml.XmlException or InvalidDataException) { await InfoAsync("Import", e.Message); } if (n > 0) { App.Themes.Reload(); Flash($"{n} theme{(n == 1 ? "" : "s")} imported. Choose it in Settings › Styles and themes."); } });
         On(CommandId.PluginFolder, () => { Directory.CreateDirectory(AppPaths.Plugins); Shell("explorer.exe", $"\"{AppPaths.Plugins}\""); }); On(CommandId.ManagePlugins, () => new PluginWindow(this).Show());
         On(CommandId.DefineLanguage, () => new UdlWindow(this).Show()); On(CommandId.LanguageFolder, () => { Directory.CreateDirectory(AppPaths.Udls); Shell("explorer.exe", $"\"{AppPaths.Udls}\""); }); On(CommandId.LanguageCollection, () => OpenUrl("https://github.com/notepad-plus-plus/userDefinedLanguages"));
-        On(CommandId.CommandLineHelp, () => InfoAsync("Command line arguments", CommandLine.HelpText)); On(CommandId.ProjectSite, () => OpenUrl("https://github.com/JamesNMartin/Caret"));
+        On(CommandId.CommandLineHelp, () => InfoAsync("Command line arguments", CommandLine.HelpText)); On(CommandId.ProjectSite, () => OpenUrl("https://github.com/JamesNMartin/Bracepad"));
         On(CommandId.CheckForUpdate, () => CheckUpdateAsync(false)); On(CommandId.UpdateProxy, async () => { if (await PromptAsync("Updater proxy", "Proxy address, such as http://proxy:8080 (empty for none)", S.UpdateProxy, "OK", v => v == "" || Uri.TryCreate(v, UriKind.Absolute, out var u) && u.Scheme is "http" or "https" && v != "" ? null : "Enter an http or https address.") is { } p) { S.UpdateProxy = p; App.SaveSettings(); } }); On(CommandId.DebugInfo, async () => { var t = DebugInfo(); if (await DialogAsync("Debug info", t, "Copy", null, "Close") == ContentDialogResult.Primary) Clip(t); }); On(CommandId.About, AboutAsync);
     }
     string DebugInfo() => $"Bracepad {Version} ({RuntimeInformation.ProcessArchitecture})\nPath: {Environment.ProcessPath}\nCommand line: {string.Join(' ', Environment.GetCommandLineArgs().Skip(1))}\nAdministrator: {(IsAdmin ? "ON" : "OFF")}\nPortable mode: {(AppPaths.Portable ? "ON" : "OFF")}\nSettings folder: {AppPaths.Config}\nPeriodic backup: {(S.SnapshotBackup ? "ON" : "OFF")}\nTheme: {(IsDark ? "Dark" : "Light")}, backdrop {S.Backdrop}\nEditor theme: {App.Themes.CurrentName}\nScintilla: {ScintillaVersion}\n.NET: {RuntimeInformation.FrameworkDescription}\nOS: {RuntimeInformation.OSDescription}\nANSI code page: {Encodings.SystemAnsi.CodePage}\nPlugins:{(_plugins.Count == 0 ? " none" : string.Concat(_plugins.Select(p => $"\n    {p.Plugin.Name} ({p.Version})")))}";
     public static string Version => typeof(App).Assembly.GetName().Version!.ToString(3); static string ScintillaVersion => "5.6.3 (WinUIEdit)";
     Task AboutAsync() => InfoAsync("About Bracepad", $"Bracepad {Version}\nBuilt on .NET {Environment.Version} and WinUI 3.\n\nA text and source code editor for Windows. NOTICE.md in the program's folder names everything it builds on. Editing is done by Scintilla and Lexilla by Neil Hodgson, through the WinUIEdit control by Breece Walker.\n\nBracepad is free software under the GNU General Public License, version 3 or later. It comes with no warranty. Bracepad is not affiliated with the Notepad++ project.");
 
-    public unsafe void RecordMacro(int msg, long w, long l) { if (!_recording || _suppressRecord > 0) return; if (TextMsgs.Contains(msg) && l != 0) { var s = msg is SCI_ADDTEXT or SCI_APPENDTEXT ? Encoding.UTF8.GetString((byte*)l, (int)w) : Marshal.PtrToStringUTF8((nint)l) ?? ""; if (msg == SCI_REPLACESEL && _macro.Count > 0 && _macro[^1] is { Message: SCI_REPLACESEL } p && p.SParam.Length < 200 && s.Length < 3) _macro[^1] = p with { SParam = p.SParam + s }; else _macro.Add(new(1, msg, w, 0, s)); } else _macro.Add(new(0, msg, w, l, "")); }
+    public unsafe void RecordMacro(int msg, long w, long l) { if (!_recording || _suppressRecord > 0) return; if (MacroRules.Text.Contains(msg) && l != 0) { var s = msg is SCI_ADDTEXT or SCI_APPENDTEXT ? Encoding.UTF8.GetString((byte*)l, (int)w) : Marshal.PtrToStringUTF8((nint)l) ?? ""; if (msg == SCI_REPLACESEL && _macro.Count > 0 && _macro[^1] is { Message: SCI_REPLACESEL } p && p.SParam.Length < 200 && s.Length < 3) _macro[^1] = p with { SParam = p.SParam + s }; else _macro.Add(new(1, msg, w, 0, s)); } else _macro.Add(new(0, msg, w, l, "")); }
     public void RecordSearch(IEnumerable<MacroStep> s) { if (_recording) _macro.AddRange(s); }
     public void WithoutRecording(Action a) { _suppressRecord++; try { a(); } finally { _suppressRecord--; } }
     public void PlayMacro(IReadOnlyList<MacroStep> steps) => _ = App.Run(() => PlayAsync(steps));
     async Task PlayAsync(IReadOnlyList<MacroStep> steps)
     {
-        if (IsPlayingMacro || Doc.ReadOnly) return; IsPlayingMacro = true; string find = "", repl = ""; int mode = 0, flags = 0; var d = Doc; Ed.Send(SCI_BEGINUNDOACTION); bool open = true; try
+        if (IsPlayingMacro || Doc.ReadOnly) return; IsPlayingMacro = true; string find = "", repl = ""; int mode = 0, flags = 0, skipped = 0; var bound = App.Keys.Editor.Select(b => b.Msg).ToHashSet(); var d = Doc; Ed.Send(SCI_BEGINUNDOACTION); bool open = true; try
         {
-            foreach (var s in steps) switch (s.Type)
+            foreach (var s in steps) if (!MacroRules.Allows(s, bound)) skipped++; else switch (s.Type)
                 {
                     case 0: Ed.Send(s.Message, s.WParam, s.LParam); break;
-                    case 1: { var b = Encoding.UTF8.GetBytes(s.SParam); if (s.Message is SCI_ADDTEXT or SCI_APPENDTEXT) Ed.SendBytes(s.Message, b.Length, b); else Ed.Send(s.Message, s.WParam, s.SParam); break; }
-                    case 2: if (s.WParam is > 41000 and < 42000 && open) { Ed.Send(SCI_ENDUNDOACTION); open = false; } if (_cmd.TryGetValue((int)s.WParam, out var c)) await c(); else if (_dynamic.TryGetValue((int)s.WParam, out var dy)) dy(); break;   // file commands may change the document, so the undo group ends first
+                    case 1: { var b = Encoding.UTF8.GetBytes(s.SParam); if (s.Message is SCI_ADDTEXT or SCI_APPENDTEXT) Ed.SendBytes(s.Message, b.Length, b); else Ed.Send(s.Message, s.Message == SCI_INSERTTEXT ? Math.Clamp(s.WParam, -1, Ed.Length) : s.WParam, s.SParam); break; }
+                    case 2: if (Elevated && s.WParam is CommandId.OpenWithDefaultApp or >= 63000 and < 64000) { skipped++; break; } if (s.WParam is > 41000 and < 42000 && open) { Ed.Send(SCI_ENDUNDOACTION); open = false; } if (_cmd.TryGetValue((int)s.WParam, out var c)) await c(); else if (_dynamic.TryGetValue((int)s.WParam, out var dy)) dy(); break;   // file commands may change the document, so the undo group ends first
                     case 3:
                         switch (s.Message)
                         {
@@ -54,7 +53,7 @@ public sealed partial class MainWindow
                         break;
                 }
         }
-        finally { if (open && AllDocs.Contains(d)) With(d, e => e.Send(SCI_ENDUNDOACTION)); IsPlayingMacro = false; UpdateAll(); }
+        finally { if (open && AllDocs.Contains(d)) With(d, e => e.Send(SCI_ENDUNDOACTION)); IsPlayingMacro = false; UpdateAll(); if (skipped > 0) Flash($"{skipped} step{(skipped == 1 ? "" : "s")} of the macro can't be played and {(skipped == 1 ? "was" : "were")} skipped.", true); }
     }
     async Task MultiMacroAsync()
     {
@@ -63,14 +62,23 @@ public sealed partial class MainWindow
     }
 
     // ---- run ----------------------------------------------------------------------------------------------------
-    public string Expand(string s)
+    string? Variable(string name)
     {
-        var e = Ed; int col = (int)e.Send(SCI_GETCOLUMN, e.Pos); var d = Doc; var name = d.IsUntitled ? d.UntitledName : System.IO.Path.GetFileName(d.Path); foreach (var (k, v) in new (string, Func<string>)[] { ("FULL_CURRENT_PATH", () => d.FullName), ("CURRENT_DIRECTORY", () => d.Directory ?? ""), ("FILE_NAME", () => name), ("NAME_PART", () => System.IO.Path.GetFileNameWithoutExtension(name)), ("EXT_PART", () => System.IO.Path.GetExtension(name)), ("CURRENT_WORD", () => e.HasSelection ? e.Selected : WordAtCaret()), ("CURRENT_LINE", () => e.CurLine.ToString()), ("CURRENT_COLUMN", () => col.ToString()), ("CURRENT_LINESTR", () => e.LineText(e.CurLine)), ("NPP_DIRECTORY", () => AppPaths.Exe.TrimEnd('\\')), ("NPP_FULL_FILE_PATH", () => Environment.ProcessPath!) }) if (s.Contains($"$({k})")) s = s.Replace($"$({k})", v()); return Environment.ExpandEnvironmentVariables(s);
+        var e = Ed; var d = Doc; var file = d.IsUntitled ? d.UntitledName : System.IO.Path.GetFileName(d.Path); return name switch
+        {
+            "FULL_CURRENT_PATH" => d.FullName, "CURRENT_DIRECTORY" => d.Directory ?? "", "FILE_NAME" => file, "NAME_PART" => System.IO.Path.GetFileNameWithoutExtension(file), "EXT_PART" => System.IO.Path.GetExtension(file),
+            "CURRENT_WORD" => e.HasSelection ? e.Selected : WordAtCaret(), "CURRENT_LINE" => e.CurLine.ToString(), "CURRENT_COLUMN" => e.Send(SCI_GETCOLUMN, e.Pos).ToString(), "CURRENT_LINESTR" => e.LineText(e.CurLine),
+            "NPP_DIRECTORY" => AppPaths.Exe.TrimEnd('\\'), "NPP_FULL_FILE_PATH" => Environment.ProcessPath!, _ => null,
+        };
     }
-    public void RunCommandLine(string raw)
+    /// <param name="saved">Whether the command comes from the settings, not from what the user just typed.</param>
+    public void RunCommandLine(string raw, bool saved = false) => _ = App.Run(() => RunCommandAsync(raw, saved));
+    async Task RunCommandAsync(string raw, bool saved)
     {
-        var s = Expand(raw).Trim(); if (s == "") return; string exe, args; if (s[0] == '"') { int q = s.IndexOf('"', 1); if (q < 0) q = s.Length; exe = s[1..q]; args = q + 1 < s.Length ? s[(q + 1)..].Trim() : ""; } else if (File.Exists(s) || Directory.Exists(s)) { exe = s; args = ""; } else { int sp = s.IndexOf(' '); exe = sp < 0 ? s : s[..sp]; args = sp < 0 ? "" : s[(sp + 1)..].Trim(); }
-        try { Outside.Start(new ProcessStartInfo(exe, args) { UseShellExecute = true, WorkingDirectory = Doc.Directory ?? "" }); } catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { _ = InfoAsync("Run", $"{s}\n\n{e.Message}"); }
+        RunLine line; try { line = RunLine.Parse(raw, Variable, p => Programs.Find(p, Doc.Directory)); } catch (Exception e) when (e is FormatException or ArgumentException) { await InfoAsync("Run", e.Message); return; }
+        if (ProgramFinder.Impostor(line.Program) is { } other) { await InfoAsync("Run", Mistaken(line.Program, other)); return; }
+        if (saved && Elevated && !await ConfirmAsync("Run", $"Bracepad runs as administrator, so this command will too:\n\n{line.Program} {line.Arguments}", "Run")) return;
+        try { Outside.Start(new ProcessStartInfo(line.Program, line.Arguments) { UseShellExecute = true, WorkingDirectory = Doc.Directory ?? "" }); } catch (Exception e) when (e is System.ComponentModel.Win32Exception or FileNotFoundException) { await InfoAsync("Run", $"{line.Program} {line.Arguments}\n\n{e.Message}"); }
     }
 
     // ---- notification area ----------------------------------------------------------------------------------------
@@ -85,14 +93,15 @@ public sealed partial class MainWindow
 
     // ---- updates, ghost typing ---------------------------------------------------------------------------------------
     /// <summary>The address in Preferences, or the one this copy was built with.</summary>
-    static string Feed => S.UpdateFeed != "" ? S.UpdateFeed : System.Reflection.CustomAttributeExtensions.GetCustomAttributes<System.Reflection.AssemblyMetadataAttribute>(typeof(App).Assembly).FirstOrDefault(a => a.Key == "UpdateFeed")?.Value ?? "";
+    static string Feed => S.UpdateFeed != "" ? S.UpdateFeed : OwnFeed;
+    static string OwnFeed => System.Reflection.CustomAttributeExtensions.GetCustomAttributes<System.Reflection.AssemblyMetadataAttribute>(typeof(App).Assembly).FirstOrDefault(a => a.Key == "UpdateFeed")?.Value ?? "";
     async Task CheckUpdateAsync(bool quiet)
     {
         if (Feed == "") { if (await DialogAsync("Update Bracepad", "Bracepad has no update feed set, so it can't look for new versions. A feed is a web address that returns JSON such as {\"version\":\"1.2.0\",\"url\":\"https://…\"}.\n\nYou can set one in Preferences › MISC.", "Open Preferences", null, "Close") == ContentDialogResult.Primary) new PreferencesWindow(this, "MISC.").Show(); return; }
         try
         {
             if (!Uri.TryCreate(Feed, UriKind.Absolute, out var feed) || feed.Scheme != "https") throw new InvalidDataException("The update feed has to be an https address.");
-            UpdateOffer offer; using (var h = UpdateClient()) offer = UpdateOffer.Read(await h.GetStringAsync(feed), RuntimeInformation.ProcessArchitecture);
+            UpdateOffer offer; using (var h = UpdateClient()) offer = UpdateOffer.Read(await h.GetStringAsync(feed), RuntimeInformation.ProcessArchitecture, Feed == OwnFeed ? UpdateOffer.RepositoryOf(Feed) : null);
             if (offer.Version <= System.Version.Parse(Version)) { if (!quiet) await InfoAsync("Update Bracepad", $"Bracepad {Version} is the latest version."); return; }
             var news = $"Bracepad {offer.Version} is available; you have {Version}.";
             // A portable copy, or one built from the source, is not what the setup program would update.

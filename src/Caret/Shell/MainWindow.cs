@@ -167,7 +167,7 @@ public sealed partial class MainWindow : CaretWindow
             case "language":
                 Sep(); foreach (var (n, i) in App.Udls.Select(u => u.Name).Distinct().Select((n, i) => (n, i))) { var m = Dyn(61000 + i, n, () => SetUdl(n), default, true); m.Tag = n; _udlItems.Add(m); items.Add(m); } break;
             case "macro": Sep(); Grouped(items, App.Keys.Macros.Select((m, i) => (m.Name, m.Folder, 62000 + i, (Action)(() => PlayMacro(m.Steps)), m.Key))); break;
-            case "run": Sep(); Grouped(items, App.Keys.Commands.Select((m, i) => (m.Name, m.Folder, 63000 + i, (Action)(() => RunCommandLine(m.Command)), m.Key))); break;
+            case "run": Sep(); Grouped(items, App.Keys.Commands.Select((m, i) => (m.Name, m.Folder, 63000 + i, (Action)(() => RunCommandLine(m.Command, true)), m.Key))); break;
             case "plugins": ExtendPlugins(items); break;
             case "window": { Sep(); int i = 0; foreach (var v in Views) foreach (var b in v.Docs.Take(12)) { var m = Dyn(65000 + i, $"{++i}: {b.Name}{(b.Dirty ? "*" : "")}", () => Activate(b, v), default, true); m.Tag = b; _winItems.Add((m, v)); items.Add(m); } break; }
         }
@@ -237,6 +237,8 @@ public sealed partial class MainWindow : CaretWindow
         if (Active.Current is not { } d) return; var n = (d.Dirty ? "*" : "") + (S.ShowOnlyFileNameInTitle ? d.Name : d.FullName) + (d.ReadOnly ? " [Read Only]" : "") + " - Bracepad" + (IsAdmin ? " [Administrator]" : "") + (App.Args.TitleAdd is { } t ? " - " + t : ""); if (Title != n) { Title = n; Bar.Title = n; }
     }
     static readonly bool IsAdmin = new System.Security.Principal.WindowsPrincipal(System.Security.Principal.WindowsIdentity.GetCurrent()).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
+    /// <summary>Settings are files that every program of the user can write, so what they can start is limited while this is set.</summary>
+    public static readonly bool Elevated = Native.IsElevated();
     public void UpdateAll() { UpdateTitle(); UpdateStatus(); UpdateMenuState(); foreach (var v in Views) v.Tabs.Refresh(); }
 
     // ---- appearance --------------------------------------------------------------------------------

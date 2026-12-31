@@ -19,6 +19,17 @@ public class FunctionListTests
         return data;
     }
 
+    [Fact] public async Task A_slow_search_can_be_stopped()
+    {
+        var p = new FunctionListCatalog(Rules).For(Languages.ByName("html")!, null)!; using var stop = new CancellationTokenSource(300); var text = string.Concat(Enumerable.Repeat("<a ", 200_000));
+        var work = Task.Run(() => p.Parse(text, stop.Token)); Assert.Same(work, await Task.WhenAny(work, Task.Delay(20_000))); await Assert.ThrowsAnyAsync<OperationCanceledException>(() => work);
+    }
+    [Fact] public void Finds_functions_far_apart()
+    {
+        // Searches go in pieces of about a thousand characters, and a surrogate pair may lie on the border.
+        for (int gap = 1010; gap < 1040; gap++) { var code = string.Concat(Enumerable.Repeat("\U0001F600", gap)) + "\ndef one():\n    pass\n" + new string('\n', 5000) + "def two():\n    pass\n"; Assert.Equal("one | two", Show(new FunctionListCatalog(Rules).For(Languages.ByName("python")!, null)!.Parse(code))); }
+    }
+
     [Theory, MemberData(nameof(Samples))]
     public void FindsWhatIsInTheSample(string language, string code, string want)
     {

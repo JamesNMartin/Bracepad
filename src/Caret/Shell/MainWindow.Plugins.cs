@@ -31,7 +31,7 @@ public sealed partial class MainWindow
         foreach (var p in new ICaretPlugin[] { new Caret.Plugins.ExportPlugin(), new Caret.Plugins.MimePlugin(), new Caret.Plugins.ConverterPlugin() }) if (!S.DisabledPlugins.Contains(p.Name)) Start(p, p.GetType().Name, Version, true);
         if (App.Args.NoPlugins) return; foreach (var f in PluginFiles())
         {
-            var name = System.IO.Path.GetFileNameWithoutExtension(f); if (S.DisabledPlugins.Contains(name)) continue;
+            var name = System.IO.Path.GetFileNameWithoutExtension(f); if (S.DisabledPlugins.Contains(name)) continue; if (Elevated) { PluginErrors.Add($"{name}: only Bracepad's own plugins are loaded when it runs as administrator."); continue; }
             try { var a = new PluginContext(f).LoadFromAssemblyPath(f); var t = a.GetExportedTypes().Where(t => typeof(ICaretPlugin).IsAssignableFrom(t) && !t.IsAbstract).ToList(); if (t.Count == 0) throw new InvalidDataException("It has no public class that implements ICaretPlugin."); foreach (var x in t) Start((ICaretPlugin)Activator.CreateInstance(x)!, name, a.GetName().Version?.ToString(3) ?? "", false); }
             catch (BadImageFormatException) { PluginErrors.Add($"{name}: this is not a .NET plugin. Notepad++ plugins are native DLLs and don't work in Bracepad."); }
             catch (Exception e) { App.Log($"Plugin {name}: {e}"); PluginErrors.Add($"{name}: {(e.InnerException ?? e).Message}"); }

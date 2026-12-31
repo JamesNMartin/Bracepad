@@ -13,7 +13,7 @@ public sealed partial class MainWindow
     {
         bool Named() => !Doc.IsUntitled; bool Saveable() => !App.Args.FullReadOnlySavingForbidden;
         On(CommandId.NewFile, () => { NewDoc(); }); On(CommandId.OpenFile, OpenDialogAsync); On(CommandId.ShowInExplorer, () => Shell("explorer.exe", $"/select,\"{Doc.Path}\""), null, Named); On(CommandId.CommandPromptHere, () => ShellIn("cmd.exe", Doc.Directory!), null, Named); On(CommandId.PowerShellHere, () => ShellIn("powershell.exe", Doc.Directory!), null, Named);
-        On(CommandId.ParentFolderWorkspace, () => Workspace.Add(Doc.Directory!), null, Named); On(CommandId.OpenWorkspace, async () => { if (await PickFolderAsync() is { } f) Workspace.Add(f); }); On(CommandId.OpenWithDefaultApp, () => Outside.Start(new ProcessStartInfo(Doc.Path) { UseShellExecute = true }), null, Named);
+        On(CommandId.ParentFolderWorkspace, () => Workspace.Add(Doc.Directory!), null, Named); On(CommandId.OpenWorkspace, async () => { if (await PickFolderAsync() is { } f) Workspace.Add(f); }); On(CommandId.OpenWithDefaultApp, () => OpenBySystemAsync(Doc.Path), null, Named);
         On(CommandId.Reload, async () => { if (Doc.Dirty && !await ConfirmAsync("Reload", "Reload the file from disk and lose the changes made in Bracepad?", "Reload")) return; await ReloadAsync(Doc); }, null, Named);
         On(CommandId.Save, async () => { await SaveAsync(Doc); }, null, () => Saveable() && (Doc.Dirty || Doc.IsUntitled)); On(CommandId.SaveAs, async () => { await SaveAsAsync(Doc); }, null, Saveable); On(CommandId.SaveCopy, () => SaveCopyAsync(Doc), null, Saveable);
         On(CommandId.SaveAll, async () => { var l = AllDocs.Where(d => d.Dirty).ToList(); if (S.ConfirmSaveAll && l.Count > 1 && !await ConfirmAsync("Save All", $"Save {l.Count} modified documents?", "Save all")) return; foreach (var d in l) if (!await SaveAsync(d)) break; }, null, () => Saveable() && AllDocs.Any(d => d.Dirty));
@@ -34,7 +34,10 @@ public sealed partial class MainWindow
     }
 
     // ---- small helpers --------------------------------------------------------------------------------
-    static void Shell(string exe, string args) => Outside.Start(new ProcessStartInfo(exe, args) { UseShellExecute = true }); static void ShellIn(string exe, string dir) => Outside.Start(new ProcessStartInfo(exe) { UseShellExecute = true, WorkingDirectory = dir });
+    static void Shell(string exe, string args) => Outside.Start(new ProcessStartInfo(Programs.OfWindows(exe), args) { UseShellExecute = true }); static void ShellIn(string exe, string dir) => Outside.Start(new ProcessStartInfo(Programs.OfWindows(exe)) { UseShellExecute = true, WorkingDirectory = dir });
+    /// <summary>Opens a file the way a double click does.</summary>
+    public async Task OpenBySystemAsync(string path) { if (ProgramFinder.Impostor(path) is { } other) await InfoAsync("Open", Mistaken(path, other)); else Outside.Start(new ProcessStartInfo(path) { UseShellExecute = true }); }
+    static string Mistaken(string path, string other) => $"{path} was not opened, because Windows could start \"{System.IO.Path.GetFileName(other)}\" in the same folder instead. If you don't know that file, delete it.";
     public DocBuffer? Find(string path) => AllDocs.FirstOrDefault(d => d.Path.Equals(path, StringComparison.OrdinalIgnoreCase));
     static readonly string[] SessionTypes = [".xml", "*"];
     string? StartDir() { var d = S.DefaultDirectoryMode switch { 1 => S.LastDirectory, 2 => Environment.ExpandEnvironmentVariables(S.DefaultDirectory), _ => Active.Current?.Directory ?? S.LastDirectory }; return Directory.Exists(d) ? d : null; }
@@ -261,12 +264,12 @@ public sealed partial class MainWindow
             {
                 if (!by.TryGetValue(f.Path, out var d))
                 {
-                    bool untitled = !System.IO.Path.IsPathRooted(f.Path), backup = own && f.BackupPath != "" && File.Exists(f.BackupPath); if (!untitled && Find(f.Path) is { } open) d = open; else if (untitled && !backup) continue;
+                    bool untitled = !System.IO.Path.IsPathRooted(f.Path), backup = own && Session.Backup(f.BackupPath, AppPaths.Backup) != null; if (!untitled && Find(f.Path) is { } open) d = open; else if (untitled && !backup) continue;
                     else if (!backup && !File.Exists(f.Path)) { missing.Add(f.Path); continue; }
                     else
                     {
-                        d = new DocBuffer { Path = untitled ? "" : f.Path, UntitledName = untitled ? f.Path : "", Lang = App.Languages.Normal }; if (!await LoadInto(d, backup ? f.BackupPath : f.Path, backup ? null : f.Encoding > 0 ? FromId(f.Encoding) : null, true)) { missing.Add(f.Path); continue; }
-                        if (backup) { d.BackupPath = f.BackupPath; d.BackupVersion = 0; d.ForceDirty = true; if (FromId(f.Encoding) is { } fe) d.Encoding = fe; if (!untitled) { Stamp(d); if (f.OriginalTime != 0) d.DiskTime = DateTime.FromFileTimeUtc(f.OriginalTime); } }
+                        d = new DocBuffer { Path = untitled ? "" : f.Path, UntitledName = untitled ? f.Path : "", Lang = App.Languages.Normal }; if (!await LoadInto(d, backup ? Session.Backup(f.BackupPath, AppPaths.Backup)! : f.Path, backup ? null : f.Encoding > 0 ? FromId(f.Encoding) : null, true)) { missing.Add(f.Path); continue; }
+                        if (backup) { d.BackupPath = Session.Backup(f.BackupPath, AppPaths.Backup); d.BackupVersion = 0; d.ForceDirty = true; if (FromId(f.Encoding) is { } fe) d.Encoding = fe; if (!untitled) { Stamp(d); if (f.OriginalTime != 0) d.DiskTime = DateTime.FromFileTimeUtc(f.OriginalTime); } }
                         if (f.Lang.StartsWith("udf - ")) d.Udl = App.Udl(f.Lang[6..]); else if (App.Languages.ByName(f.Lang) is { } l && !(l == App.Languages.Normal && !untitled)) { d.Lang = l; d.Udl = null; }
                     }
                     d.UserReadOnly = f.ReadOnly; d.Pinned = f.Pinned; d.TabColor = f.TabColor; d.Rtl = f.Rtl; if (f.Wrap) d.Wrap = true; d.Renamed = f.Renamed; by[f.Path] = d; if (f.Bookmarks.Count > 0) With(d, e => { foreach (int m in f.Bookmarks) if (m < e.LineCount) e.Send(SCI_MARKERADD, m, Styler.MarkBookmark); });

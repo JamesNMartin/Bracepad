@@ -6,7 +6,7 @@ Every window, title bar, menu and dialog is WinUI 3. Pick Mica, Mica Alt, Acryli
 
 ## Download
 
-The [latest release](https://github.com/JamesNMartin/Caret/releases/latest) has two kinds of files, for x64 and for ARM64. Both bring everything they need.
+The [latest release](https://github.com/JamesNMartin/Bracepad/releases/latest) has two kinds of files, for x64 and for ARM64. Both bring everything they need.
 
 - **Setup** installs Bracepad for your account, without administrator rights, and updates an earlier version. Uninstall it in Windows Settings. For scripts: `--silent` asks nothing and `--folder <folder>` chooses the place.
 - **Portable** runs from any folder and keeps its settings there, in `Settings`.
@@ -36,7 +36,7 @@ To build the setup programs and portable archives into `artifacts`:
 
 It publishes a release when `Version` in `Directory.Build.props` has none yet. So to publish, raise that number and push to `main`. To say what is new, add `release-notes/<version>.md`; its text opens the release notes. Any other push only builds and tests.
 
-`UpdateFeed` in the same file is where **Update Bracepad** looks for new versions. A copy published elsewhere needs its own address there, or none.
+`UpdateFeed` in the same file is where **Update Bracepad** looks for new versions. A copy published elsewhere needs its own address there, or none. Bracepad only installs files from the releases of the repository named there.
 
 ## Coming from Caret 1.0.0
 
@@ -91,7 +91,7 @@ Texts that are missing stay in English.
     pwsh tests/Caret.UiTests/run.ps1
     pwsh tests/Caret.UiTests/extras.ps1
 
-`run.ps1` opens Bracepad, types into it and runs every menu command once. It takes several minutes; leave the keyboard alone. `extras.ps1` covers what closed windows leave behind, memory use, files up to 1.1 GB, the notification icon, file types, settings import and the print dialog. Both use their own settings folder.
+`run.ps1` opens Bracepad, types into it and runs every menu command once. It takes several minutes; leave the keyboard alone. `extras.ps1` covers what closed windows leave behind, memory use, files up to 1.1 GB, the notification icon, file types, settings import and the print dialog. Both use their own settings folder. Start them without administrator rights: the tests are a plugin, and Bracepad then loads only its own.
 
 `tests/Packages/run.ps1` installs, starts and removes finished packages. It registers Bracepad for the account it runs on, so it is meant for a throwaway machine and stops if Bracepad is already there. The build workflow runs it on ARM64.
 
@@ -101,11 +101,12 @@ Set `CaretIcon` in `src/Caret/Caret.csproj` to `braces`, `carrot`, `keycap`, `pa
 
 ## Differences from Notepad++
 
-- **Plugins.** Notepad++ plugins are native DLLs that talk to its Win32 windows, so they can't load here. Bracepad has its own .NET plugin interface. Export, MIME Tools and Converter are rewritten and included. Plugins Admin manages installed plugins; there is no online catalogue.
+- **Plugins.** Notepad++ plugins are native DLLs that talk to its Win32 windows, so they can't load here. Bracepad has its own .NET plugin interface. Export, MIME Tools and Converter are rewritten and included. Plugins Admin manages installed plugins; there is no online catalogue. When Bracepad runs as administrator, it loads only the included ones, because any program can write to the plugin folder.
+- **Run commands.** What a variable such as `$(CURRENT_WORD)` holds stays one argument. Programs are found through `PATH` and the registered apps, not in the folder of the document; for one there, write `.\` in front of its name. Commands for `cmd`, batch files and PowerShell are refused when a variable holds characters they would act on.
 - **Interface language.** Bracepad is in English. You can add a translation, see above.
 - **Themes, languages and auto-completion.** The built-in ones are Bracepad's own, so names and colours differ. Themes, auto-completion files, function list rules and user defined languages made for Notepad++ work here.
 - **File associations.** Windows doesn't let programs make themselves the default. Bracepad adds itself to "Open with", and you choose it in Windows Settings.
-- **Updates.** **Update Bracepad** looks at the releases on GitHub. After you agree, an installed Bracepad downloads the setup program, checks it against `SHA256SUMS.txt`, closes with the usual questions about unsaved work, updates itself in the same folder and opens again. A portable copy, or a feed without these files, only gets the download page, which is also offered when something fails. Checking at start-up is off unless you turn it on under Preferences > MISC.
+- **Updates.** **Update Bracepad** looks at the releases on GitHub. After you agree, an installed Bracepad downloads the setup program, checks it against `SHA256SUMS.txt`, closes with the usual questions about unsaved work, updates itself in the same folder and opens again. It never installs a file whose checksum is missing or wrong. A portable copy, a feed set under Preferences, or a release without these files only gets the download page, which is also offered when something fails. Checking at start-up is off unless you turn it on under Preferences > MISC.
 - **Preferences.** Not carried over: dark mode tones, toolbar icon sets and colours, tab accent colours, the dialog font and the text rendering mode.
 - **Document peeker.** The previews of a tab and of the document map show plain text.
 - **Large files.** Files over 2 GB can't be opened. In a document over 1 GB you can edit, save and find plain text, but not use regular expressions, Count, Mark or Replace All.

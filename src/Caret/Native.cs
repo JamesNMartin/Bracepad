@@ -3,6 +3,12 @@ namespace Caret;
 
 static partial class Native
 {
+    [DllImport("advapi32.dll")] static extern bool GetTokenInformation(nint token, int kind, out int value, int size, out int needed);
+    /// <summary>
+    /// Whether the user agreed to run Bracepad as administrator while their other programs run without those rights. Where
+    /// Windows doesn't tell the two apart, other programs have the same rights anyway and there is nothing to protect.
+    /// </summary>
+    public static bool IsElevated() { using var me = System.Security.Principal.WindowsIdentity.GetCurrent(); return GetTokenInformation(me.Token, 18, out int type, 4, out _) && type == 2; }   // TokenElevationType, TokenElevationTypeFull
     [DllImport("user32.dll")] public static extern nint SetWindowLongPtrW(nint h, int i, nint v);
     [DllImport("user32.dll")] public static extern nint GetWindowLongPtrW(nint h, int i);
     [DllImport("user32.dll")] public static extern uint GetDpiForWindow(nint h);
